@@ -57,6 +57,7 @@ describe("web search keys over the Session Protocol", () => {
     { id: "brave", configured: false },
     { id: "perplexity", configured: false },
     { id: "exa", configured: false },
+    { id: "keenable", configured: false },
     { id: "firecrawl", configured: false },
   ];
 
@@ -109,7 +110,7 @@ describe("web search keys on a Cloud computer that keeps nothing of its person's
     expect(out.refused).toEqual({ reason: "unsupported", message: OUTSIDE_WEB_KEY });
     // The refused key went nowhere: only the first was ever sent to a provider, and only it is kept.
     expect(checked).toEqual([KEY]);
-    expect(out.status.providers).toEqual([{ id: "brave", configured: true, hint: "...abcd" }, { id: "perplexity", configured: false }, { id: "exa", configured: false }, { id: "firecrawl", configured: false }]);
+    expect(out.status.providers).toEqual([{ id: "brave", configured: true, hint: "...abcd" }, { id: "perplexity", configured: false }, { id: "exa", configured: false }, { id: "keenable", configured: false }, { id: "firecrawl", configured: false }]);
     expect(out.cleared.providers[0]).toEqual({ id: "brave", configured: false });
   });
 });
@@ -150,6 +151,7 @@ describe("web search keys belong to the runtime's owner", () => {
         { id: "brave", configured: true, hint: "...abcd" },
         { id: "perplexity", configured: false },
         { id: "exa", configured: false },
+        { id: "keenable", configured: false },
         { id: "firecrawl", configured: false },
       ],
     });

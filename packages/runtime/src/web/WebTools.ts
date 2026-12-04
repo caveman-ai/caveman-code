@@ -254,7 +254,7 @@ interface CachedPage {
 const refuse = (code: WebToolRefusal["code"], message: string) => new WebToolRefusal({ code, message });
 
 const NO_KEY =
-  "Web search is not set up. The person turns on Caveman credits in Settings > Account, or adds a Brave Search, Perplexity or Exa API key in Settings > Models & keys > Web search. web_fetch still reads a link the person writes in this chat.";
+  "Web search is not set up. The person turns on Caveman credits in Settings > Account, or adds a Brave Search, Perplexity, Exa or Keenable API key in Settings > Models & keys > Web search. web_fetch still reads a link the person writes in this chat.";
 
 /** Where a search can run, in the order tried: the person's own keys, then Caveman credits. */
 interface SearchSource {

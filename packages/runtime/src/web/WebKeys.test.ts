@@ -26,6 +26,7 @@ describe("web keys", () => {
         { id: "brave", configured: true, hint: "...abcd" },
         { id: "perplexity", configured: false },
         { id: "exa", configured: false },
+        { id: "keenable", configured: false },
         { id: "firecrawl", configured: false },
       ]);
       yield* clearWebKey("brave");
