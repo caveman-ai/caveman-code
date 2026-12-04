@@ -1,4 +1,4 @@
-// ), apps/server/src/vcs/GitVcsDriver.ts @ ab3a3cd1; perf from e2cc34f1e4, 67e05acf81, 55ba1baa55, ce87dc79fb, 87ae8d5815.
+// Ported from T3 Code (MIT), apps/server/src/vcs/GitVcsDriver.ts @ ab3a3cd1; perf from e2cc34f1e4, 67e05acf81, 55ba1baa55, ce87dc79fb, 87ae8d5815.
 import * as NodeBuffer from "node:buffer";
 
 import * as Context from "effect/Context";

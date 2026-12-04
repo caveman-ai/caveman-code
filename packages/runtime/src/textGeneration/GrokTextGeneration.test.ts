@@ -1,4 +1,4 @@
-// ), apps/server/src/textGeneration/GrokTextGeneration.test.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), apps/server/src/textGeneration/GrokTextGeneration.test.ts @ 13aa882c22.
 // @effect-diagnostics nodeBuiltinImport:off
 import * as NodePath from "node:path";
 import * as NodeOS from "node:os";

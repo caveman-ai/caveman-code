@@ -2,7 +2,7 @@
 // main panel lying over the sidebar it slides aside to show (DrawerLayout.tsx). A screen with room for two columns, the
 // Duo unfolded (890 by 626 on its side, 626 by 890 upright), keeps the sidebar standing beside the panel instead, as
 // the desktop does. The space decides, never the device's name, so a Duo running two apps in Split View, each in a
-// narrow window, gets the phone's shell. upstream phone app sets its columns the same way (apps/mobile/src/lib/
+// narrow window, gets the phone's shell. T3 Code's phone app sets its columns the same way (apps/mobile/src/lib/
 // layout.ts, which reads the Duo's own geometry through a native module); these numbers are ours.
 //
 // On its side the Duo runs iOS 27's vertical bar: the status bar sits in the trailing top corner and an app's bar

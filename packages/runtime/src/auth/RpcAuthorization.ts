@@ -1,4 +1,4 @@
-// ), apps/server/src/auth/RpcAuthorization.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/auth/RpcAuthorization.ts @ ab3a3cd1.
 import {
   CLIENT_GUARDED_RPC_SCOPES,
   clientRpcRequiredScopes,

@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/ProviderInstanceRegistryHydration.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/provider/ProviderInstanceRegistryHydration.test.ts @ ab3a3cd1.
 import {
   DEFAULT_SERVER_SETTINGS,
   ProjectId,

@@ -1,4 +1,4 @@
-// ), packages/shared/src/claudeCompaction.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/claudeCompaction.ts @ ab3a3cd1.
 /**
  * Copy for Claude's resume compaction dialog, shared by the server adapter
  * (which asks the question) and the web client (which recognizes the

@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/Drivers/AntigravityDriver.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), apps/server/src/provider/Drivers/AntigravityDriver.ts @ 13aa882c22.
 import { withAgentDeviceEnvironment } from "@caveman-app/engine-core/server/mcpSession";
 import * as McpProviderSessions from "@caveman-app/engine-core/server/McpProviderSessions";
 import { AntigravitySettings, ProviderDriverKind, ProviderSetupError } from "@caveman-app/protocol";

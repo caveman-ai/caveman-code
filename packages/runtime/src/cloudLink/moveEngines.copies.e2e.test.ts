@@ -1067,7 +1067,7 @@ withCloudComputers(
         await waitReply(away, sessionId, /^smoke ok: history: [^\n]*remember upsilon/, 90_000),
       ).at(-1),
     ).toContain("remember tau");
- // What the new session there was handed: upstream budgeted selection of whole items, saying how many it left out and
+    // What the new session there was handed: T3's budgeted selection of whole items, saying how many it left out and
     // naming thread_read for them, never items cut to a length (decision 28).
     const handed = fs
       .readFileSync(path.join(path.dirname(away.log), "claude-trace.jsonl"), "utf8")

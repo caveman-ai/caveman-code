@@ -1,4 +1,4 @@
-// ), apps/server/src/mcp/advertisedJsonSchema.ts @ ed44f251d8.
+// Ported from T3 Code (MIT), apps/server/src/mcp/advertisedJsonSchema.ts @ ed44f251d8.
 import * as Effect from "effect/Effect";
 import * as Predicate from "effect/Predicate";
 import { McpSchema, McpServer, Tool, type Toolkit } from "effect/ai";

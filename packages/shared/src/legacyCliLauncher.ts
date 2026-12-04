@@ -1,4 +1,4 @@
-// ), packages/shared/src/legacyCliLauncher.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/legacyCliLauncher.ts @ ab3a3cd1.
 /**
  * `dist/bin.mjs` of the `t3` npm package: the entry point boot-service
  * launchers installed before 0.0.41 run with Node to start a new version they

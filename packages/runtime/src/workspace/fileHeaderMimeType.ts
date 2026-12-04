@@ -1,4 +1,4 @@
-// ), apps/server/src/workspace/fileHeaderMimeType.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/workspace/fileHeaderMimeType.ts @ ab3a3cd1.
 /** Formats whose headers give extensionless files a useful icon. This is a
  * presentation hint, never a validation of a file's contents or safety. */
 export function fileHeaderMimeType(bytes: Uint8Array): string | undefined {

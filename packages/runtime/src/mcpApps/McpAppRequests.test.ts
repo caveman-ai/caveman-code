@@ -1,4 +1,4 @@
-// ), apps/server/src/mcpApps/McpAppRequests.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/mcpApps/McpAppRequests.test.ts @ ab3a3cd1.
 import {
   ProviderSessionId,
   ProviderThreadId,

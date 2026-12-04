@@ -1,4 +1,4 @@
-// ), packages/secret-provider-core/src/server/SecretResolver.ts @ 81899ce04c
+// Ported from T3 Code (MIT), packages/secret-provider-core/src/server/SecretResolver.ts @ 81899ce04c
 // (#27746) and apps/server/src/secrets/SecretResolver.ts @ 97e35bcf23 (#27115).
 /**
  * SecretResolver - reads the secrets settings point at (`SecretReference`) through a configured
@@ -13,7 +13,7 @@
  * Every value read joins the egress scrub (`secretProviderValues`), as provider keys do, and
  * stays there until the runtime exits: a process started with it may still hold it.
  *
- * Caveman's additions to upstream resolver: a failed read keeps why (`explain`), so Settings can say
+ * Caveman's additions to T3's resolver: a failed read keeps why (`explain`), so Settings can say
  * "locked" rather than nothing; `check` asks a provider whether it is signed in without reading
  * a secret; a provider's own credential (a service account token) is attached here, by the
  * broker, never taken from settings or the environment.

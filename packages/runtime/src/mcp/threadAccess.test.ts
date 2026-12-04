@@ -1,4 +1,4 @@
-// ), apps/server/src/mcp/threadAccess.test.ts @ b260a7cf69.
+// Ported from T3 Code (MIT), apps/server/src/mcp/threadAccess.test.ts @ b260a7cf69.
 import { expect, it } from "@effect/vitest";
 import { EnvironmentId, ThreadId } from "@caveman-app/protocol";
 import * as Effect from "effect/Effect";

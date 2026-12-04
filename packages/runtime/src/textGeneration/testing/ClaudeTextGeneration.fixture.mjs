@@ -1,4 +1,4 @@
-// ), apps/server/src/textGeneration/testing/ClaudeTextGeneration.fixture.mjs @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/textGeneration/testing/ClaudeTextGeneration.fixture.mjs @ ab3a3cd1.
 import * as NodeFS from "node:fs";
 
 const argv = process.argv.slice(2);

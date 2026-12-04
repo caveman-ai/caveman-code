@@ -1,7 +1,7 @@
 // Session Protocol v1 state in the runtime's SQLite: workspaces, the
 // per-session event journal (gap-free cursors within its epoch), request_id
 // receipts, mail, claims, ports and settings. Event appends commit in one
-// transaction with whatever they derive from (upstream projection discipline) and
+// transaction with whatever they derive from (T3's projection discipline) and
 // publish after the commit, in commit order. A journal rewritten under a new
 // epoch (an adopted chat, a rebuild from Cloud's copy) says so on `resets`
 // before its events publish, so no reader mixes two epochs.

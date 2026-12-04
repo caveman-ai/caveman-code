@@ -1,4 +1,4 @@
-// ), packages/shared/src/mcpApp.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/mcpApp.ts @ ab3a3cd1.
 import * as Predicate from "effect/Predicate";
 
 /**

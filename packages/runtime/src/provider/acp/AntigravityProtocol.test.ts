@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/acp/AntigravityProtocol.test.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), apps/server/src/provider/acp/AntigravityProtocol.test.ts @ 13aa882c22.
 import { describe, expect, it } from "vitest";
 import * as Schema from "effect/Schema";
 import type * as EffectAcpSchema from "@caveman-app/effect-acp/compat";

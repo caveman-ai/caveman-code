@@ -1,4 +1,4 @@
-// ), packages/shared/src/t3McpToolPresentation.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/t3McpToolPresentation.ts @ ab3a3cd1.
 export type CavemanMcpToolLogo = "caveman-code";
 
 export interface CavemanMcpToolPresentation {

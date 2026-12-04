@@ -1,4 +1,4 @@
-// ), packages/source-control-github/src/server/gitHubPullRequestJson.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/source-control-github/src/server/gitHubPullRequestJson.ts @ ab3a3cd1.
 import * as Cause from "effect/Cause";
 import * as Exit from "effect/Exit";
 import * as Result from "effect/Result";
@@ -132,7 +132,7 @@ const RawListItemSchema = Schema.Struct({
   labels: Schema.optional(Schema.Array(RawLabelSchema)),
   /**
    * Every check of the head commit, which is the only rollup `gh pr list --json` can give: there
- * is no field for the one-word verdict. Measured against `upstream`, asking for it costs
+   * is no field for the one-word verdict. Measured against `pingdotgg/t3code`, asking for it costs
    * 0.6s -> 7.9s at a hundred rows and 0.9s -> 2.1s at thirty, for 425 KB of checks a listing
    * reduces to one word. The listing pays it because the alternative is a request per row; the
    * cross-repository search below asks GitHub for the verdict itself instead.

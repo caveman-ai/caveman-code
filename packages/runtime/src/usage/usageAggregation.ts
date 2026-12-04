@@ -1,4 +1,4 @@
-// ), apps/server/src/usage/usageAggregation.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/usage/usageAggregation.ts @ ab3a3cd1.
 // @effect-diagnostics globalDate:off
 /**
  * Folds parsed transcript records into `(day, hourStart?, provider, model)`

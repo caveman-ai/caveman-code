@@ -1,4 +1,4 @@
-// ), apps/server/src/usage/UsageService.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/usage/UsageService.ts @ ab3a3cd1.
 /**
  * UsageService - reads every driver's usage history and returns priced usage
  * buckets.

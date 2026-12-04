@@ -1,4 +1,4 @@
-// ), packages/shared/src/Struct.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/Struct.ts @ ab3a3cd1.
 import * as P from "effect/Predicate";
 
 export type DeepPartial<T> = T extends readonly (infer U)[]

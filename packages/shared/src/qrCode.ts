@@ -1,4 +1,4 @@
-// ), packages/shared/src/qrCode.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/qrCode.ts @ ab3a3cd1.
 /* oxlint-disable eslint/no-useless-escape -- vendored Project Nayuki code, kept as upstream wrote it. */
 /*
  * QR Code generator library (TypeScript)

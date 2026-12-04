@@ -1,4 +1,4 @@
-// ), apps/server/src/sourceControl/builtInDrivers.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/sourceControl/builtInDrivers.ts @ ab3a3cd1.
 /**
  * The source control drivers this build ships with. Both registries, repository operations and
  * pull requests, iterate this list; a host with no driver here shows up as unsupported.

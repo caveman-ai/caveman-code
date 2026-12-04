@@ -1,4 +1,4 @@
-// ), packages/source-control-github/src/server/GitHubSourceControlProvider.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/source-control-github/src/server/GitHubSourceControlProvider.test.ts @ ab3a3cd1.
 import { SourceControlProviderKind } from "@caveman-app/protocol";
 import * as HostProcess from "@caveman-app/shared/HostProcess";
 import { assert, describe, it } from "@effect/vitest";

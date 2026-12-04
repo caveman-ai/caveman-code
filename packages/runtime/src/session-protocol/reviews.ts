@@ -1,4 +1,4 @@
-// The Review page's pr.* methods over upstream pull request services (pullRequest/*): what the page draws,
+// The Review page's pr.* methods over T3's pull request services (pullRequest/*): what the page draws,
 // mapped from the provider-neutral shapes the host's own CLI (gh, glab, ...) was read into. Reads and
 // writes go through PullRequestService, guides through PullRequestReviewGuideService; neither is
 // re-implemented here. pr.symbol alone reads this computer's own checkout, with git, never the host.

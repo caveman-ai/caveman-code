@@ -1,4 +1,4 @@
-// ), packages/provider-grok/src/server/acpSupport.test.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-grok/src/server/acpSupport.test.ts @ 13aa882c22.
 import { describe, expect, it } from "@effect/vitest";
 
 import * as Effect from "effect/Effect";

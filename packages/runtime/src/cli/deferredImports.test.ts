@@ -1,4 +1,4 @@
-// ), apps/server/src/cli/deferredImports.test.ts @ d01b92c061.
+// Ported from T3 Code (MIT), apps/server/src/cli/deferredImports.test.ts @ d01b92c061.
 // @effect-diagnostics nodeBuiltinImport:off - CLI integration uses temporary Node paths.
 import * as NodePath from "node:path";
 

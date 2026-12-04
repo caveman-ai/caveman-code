@@ -1,4 +1,4 @@
-// ), apps/server/src/usage/usageTestFormats.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/usage/usageTestFormats.ts @ ab3a3cd1.
 /**
  * The built-in transcript formats by provider, for engine and cache tests.
  *

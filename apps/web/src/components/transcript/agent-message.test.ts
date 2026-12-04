@@ -1,4 +1,4 @@
-// A message another chat's agent sent folds into one line, its first, until opened (upstream #23135); the person's
+// A message another chat's agent sent folds into one line, its first, until opened (T3 Code #23135); the person's
 // own messages stay whole bubbles.
 import type { SessionEvent } from "@caveman-app/session-protocol";
 import { createElement } from "react";

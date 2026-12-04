@@ -1,4 +1,4 @@
-// ), apps/server/src/processRunner.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/processRunner.ts @ ab3a3cd1.
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";

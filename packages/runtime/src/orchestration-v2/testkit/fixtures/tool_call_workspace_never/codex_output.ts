@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/testkit/fixtures/tool_call_workspace_never/codex_output.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/testkit/fixtures/tool_call_workspace_never/codex_output.ts @ ab3a3cd1.
 import { assert } from "@effect/vitest";
 import type { ProviderReplayTranscript } from "@caveman-app/protocol";
 

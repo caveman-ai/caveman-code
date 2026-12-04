@@ -1,4 +1,4 @@
-// ), apps/server/src/pullRequest/PullRequestReadCache.ts @ ab3a3cd1; perf from 1a684f0039.
+// Ported from T3 Code (MIT), apps/server/src/pullRequest/PullRequestReadCache.ts @ ab3a3cd1; perf from 1a684f0039.
 import * as Cache from "effect/Cache";
 import * as Clock from "effect/Clock";
 import * as Equal from "effect/Equal";

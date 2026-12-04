@@ -1,4 +1,4 @@
-// ), packages/provider-grok/src/server/skills.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-grok/src/server/skills.ts @ 13aa882c22.
 /**
  * Asking the CLI beats scanning the filesystem because the catalog honors Grok's own skill
  * config (ignore lists, disabled skills) and includes plugin skills, which live three levels

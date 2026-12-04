@@ -1,4 +1,4 @@
-// ), packages/contracts/src/keybindings.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/contracts/src/keybindings.ts @ ab3a3cd1.
 import * as Schema from "effect/Schema";
 import { ForwardCompatibleArray, TrimmedString } from "./baseSchemas.ts";
 
@@ -59,7 +59,7 @@ export type ModelPickerKeybindingCommand = (typeof MODEL_PICKER_KEYBINDING_COMMA
 
 /**
  * Caveman Code's own commands: the ones its web app dispatches (Settings >
- * Keyboard). Kept apart from upstream so upstream defaults never rebind the app.
+ * Keyboard). Kept apart from T3's so T3's defaults never rebind the app.
  */
 export const APP_KEYBINDING_COMMANDS = [
   "app.search",

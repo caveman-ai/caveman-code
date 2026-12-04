@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/assistantStreaming.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/assistantStreaming.ts @ ab3a3cd1.
 // Departs from T3 on purpose (README.md): T3 delivers finished paragraphs at most every 400 ms, so a
 // one-paragraph answer or a long first thought showed only when done. Here text goes out as it arrives and the
 // client keeps the unfinished tail's markdown from reshaping (packages/ui src/ai/streaming-markdown.ts).

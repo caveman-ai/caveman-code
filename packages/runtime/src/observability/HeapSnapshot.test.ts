@@ -1,4 +1,4 @@
-// ), apps/server/src/observability/HeapSnapshot.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/observability/HeapSnapshot.test.ts @ ab3a3cd1.
 // @effect-diagnostics nodeBuiltinImport:off - tests fake a failed write at the native v8 boundary.
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as NodeFS from "node:fs";

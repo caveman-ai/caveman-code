@@ -1,4 +1,4 @@
-// ), packages/contracts/src/scheduledTask.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/contracts/src/scheduledTask.test.ts @ ab3a3cd1.
 import { describe, expect, it } from "vitest";
 import * as Schema from "effect/Schema";
 
@@ -77,7 +77,7 @@ describe("schedules added after the first release", () => {
     }
   });
 
- // Ports upstream 4ac97be2b6 (#28104).
+  // Ports T3 Code 4ac97be2b6 (#28104).
   it("accepts a one-time run only with an offset", () => {
     for (const runAt of ["2026-11-03T09:00Z", "2026-11-03T09:00:00.000-08:00"]) {
       expect(decodeUpsertSchedule({ type: "once", runAt })).toEqual({ type: "once", runAt });

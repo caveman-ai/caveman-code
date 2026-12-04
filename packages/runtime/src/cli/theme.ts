@@ -1,4 +1,4 @@
-// ), apps/server/src/cli/theme.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/cli/theme.ts @ ab3a3cd1.
 // @effect-diagnostics nodeBuiltinImport:off - publish commits and rollbacks
 // move exact directory entries with rename, which the FileSystem service does
 // not expose atomically.

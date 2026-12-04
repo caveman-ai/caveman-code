@@ -1,4 +1,4 @@
-// ), apps/server/src/mcp/toolkits/html/tools.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/mcp/toolkits/html/tools.ts @ ab3a3cd1.
 import { OrchestratorMcpFailure } from "@caveman-app/protocol";
 import {
   HTML_RENDER_COLUMN_WIDTH,

@@ -1,4 +1,4 @@
-// ), apps/server/src/background/HostPowerMonitor.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/background/HostPowerMonitor.test.ts @ ab3a3cd1.
 import type { DesktopHostTelemetrySnapshot } from "@caveman-app/protocol";
 import { describe, expect, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";

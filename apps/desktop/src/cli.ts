@@ -4,7 +4,7 @@
 // ab3a3cd1): the packaged app keeps the launcher current in the Caveman Code
 // home (~/.caveman-code/bin, never on PATH, so it shadows nothing), and on the
 // person's say-so links it into /usr/local/bin. On Windows the launcher is
-// `caveman-code.cmd` (upstream DesktopCliShim.ts form), and installing adds its
+// `caveman-code.cmd` (T3's DesktopCliShim.ts form), and installing adds its
 // folder to the user's PATH (HKCU, no administrator; upstream
 // DesktopCliCommand.ts). The name is not `caveman`, which is the v4 CLI's
 // (@caveman-ai/cli).
@@ -40,7 +40,7 @@ export const renderLauncher = (runtimeDir: string, platform: NodeJS.Platform = p
 };
 
 /**
- * `caveman-code.cmd`, .cmd (DesktopCliShim.ts, MIT): CRLF, no delayed expansion (it would rewrite
+ * `caveman-code.cmd`, after T3 Code's t3.cmd (DesktopCliShim.ts, MIT): CRLF, no delayed expansion (it would rewrite
  * `!name!` in paths and arguments), and a goto rather than a parenthesized block, which "Program Files (x86)" would
  * close early. The file is UTF-8: only a runtime path outside ASCII switches the console to code page 65001 to read
  * it, and back after, since a Ctrl-C that ends the batch skips the restore.

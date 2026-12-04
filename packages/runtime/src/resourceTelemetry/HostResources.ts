@@ -1,4 +1,4 @@
-// ), apps/server/src/resourceTelemetry/HostResources.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/resourceTelemetry/HostResources.ts @ ab3a3cd1.
 import * as NodeOS from "node:os";
 import type { HostResourcesSnapshot } from "@caveman-app/protocol";
 import * as HostProcess from "@caveman-app/shared/HostProcess";

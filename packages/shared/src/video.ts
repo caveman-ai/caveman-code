@@ -1,4 +1,4 @@
-// ), packages/shared/src/video.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/video.ts @ ab3a3cd1.
 import { GENERIC_MIME_TYPES } from "./image.ts";
 
 const VIDEO_MIME_TYPE_BY_EXTENSION = new Map([

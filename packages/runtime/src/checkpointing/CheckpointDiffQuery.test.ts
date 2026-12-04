@@ -1,4 +1,4 @@
-// ), apps/server/src/checkpointing/CheckpointDiffQuery.test.ts @ ab3a3cd1; perf from 87ae8d5815.
+// Ported from T3 Code (MIT), apps/server/src/checkpointing/CheckpointDiffQuery.test.ts @ ab3a3cd1; perf from 87ae8d5815.
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it, vi } from "@effect/vitest";

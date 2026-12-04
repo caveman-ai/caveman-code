@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/Drivers/AntigravityUsage.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), apps/server/src/provider/Drivers/AntigravityUsage.ts @ 13aa882c22.
 import { type AntigravitySettings, UsageReadError } from "@caveman-app/protocol";
 import { expandHomePath } from "@caveman-app/engine-core/server/pathExpansion";
 import * as ProviderHost from "@caveman-app/engine-core/server/ProviderHost";

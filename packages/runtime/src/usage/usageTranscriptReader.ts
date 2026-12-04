@@ -1,4 +1,4 @@
-// ), apps/server/src/usage/usageTranscriptReader.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/usage/usageTranscriptReader.ts @ ab3a3cd1.
 // @effect-diagnostics nodeBuiltinImport:off
 /**
  * Raw filesystem access for transcript scanning.

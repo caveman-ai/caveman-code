@@ -1,4 +1,4 @@
-// ), packages/source-control-bitbucket/src/server/bitbucketPullRequests.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/source-control-bitbucket/src/server/bitbucketPullRequests.ts @ 13aa882c22.
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

@@ -1,4 +1,4 @@
-// ), apps/server/src/terminal/NodePtyAdapter.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/terminal/NodePtyAdapter.test.ts @ ab3a3cd1.
 import * as NodeEvents from "node:events";
 import * as NodeNet from "node:net";
 

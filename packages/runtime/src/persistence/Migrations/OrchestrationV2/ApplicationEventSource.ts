@@ -1,4 +1,4 @@
-// ), apps/server/src/persistence/Migrations/OrchestrationV2/ApplicationEventSource.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/persistence/Migrations/OrchestrationV2/ApplicationEventSource.ts @ ab3a3cd1.
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";

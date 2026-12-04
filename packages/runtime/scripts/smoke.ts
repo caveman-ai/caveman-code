@@ -4,7 +4,7 @@
 // Claude Agent pointed at scripts/smoke-claude.mjs (a deterministic stand-in
 // for the claude CLI), so no model is called and no login is read.
 //
-// The browser part runs upstream headless shell; a copy installed by the browser
+// The browser part runs T3's headless shell; a copy installed by the browser
 // test (CAVEMAN_TEST_BROWSER_HOME) is linked in, else the runtime downloads it.
 //
 //   node packages/runtime/scripts/smoke.ts
@@ -257,7 +257,7 @@ try {
   const diff = await reopened.call("fs.diff", { workspace_id: workspace.id });
   log(`fs.diff: ${diff.files.map((f) => `${f.path} ${f.status} +${f.additions}`).join(", ")}`);
 
- // The workspace's browser: upstream headless shell, driven over Session Protocol.
+  // The workspace's browser: T3's headless shell, driven over Session Protocol.
   const site = http.createServer((_request, response) => {
     response.writeHead(200, { "content-type": "text/html" });
     response.end(`<!doctype html><title>Smoke page</title><button onclick="document.title='Pressed'" style="position:fixed;inset:0">Press</button>`);

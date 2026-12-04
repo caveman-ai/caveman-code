@@ -1,4 +1,4 @@
-// ), apps/server/src/httpCors.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/httpCors.ts @ ab3a3cd1.
 import { ORCHESTRATION_PROTOCOL_HEADER } from "@caveman-app/protocol";
 
 export const browserApiCorsAllowedMethods = ["GET", "POST", "OPTIONS"] as const;

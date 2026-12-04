@@ -1,4 +1,4 @@
-// ), packages/shared/src/composerContextReferences.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/composerContextReferences.test.ts @ ab3a3cd1.
 import type { ComposerContextId, ComposerContextRecord } from "@caveman-app/protocol";
 import { describe, expect, it } from "vitest";
 

@@ -1,4 +1,4 @@
-// ), apps/server/src/assets/AttachmentUpload.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/assets/AttachmentUpload.ts @ ab3a3cd1.
 // @effect-diagnostics nodeBuiltinImport:off -- exclusive copy and streaming hashes are filesystem boundaries missing from Effect's API.
 import * as NodeCrypto from "node:crypto";
 import * as NodeFSP from "node:fs/promises";

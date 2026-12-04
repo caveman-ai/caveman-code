@@ -3,7 +3,7 @@
 // stages a build there and desktop-publish.yml makes it the one installed apps fetch), Nightly at /code/nightly/mac
 // or /code/nightly/win (.github/workflows/desktop-nightly.yml). The feeds are public files, so a check carries no
 // login and no token.
-// ), apps/desktop/src/updates/DesktopUpdates.ts @ 67eebaca23, without its Effect services:
+// Ported from T3 Code (MIT), apps/desktop/src/updates/DesktopUpdates.ts @ 67eebaca23, without its Effect services:
 // the state moves through updateMachine.ts, an update is offered only when it is on the channel picked and newer
 // than this build (never older, whichever channel), found updates download in the background, and they install on
 // the next quit or on "Restart to Update". macOS installs through Squirrel.Mac; Windows runs the NSIS installer
@@ -61,7 +61,7 @@ export const redact = (error: unknown): string =>
     .replace(/(authorization|token)(["':=\s]+)[^\s,"']+/gi, "$1$2<redacted>")
     .slice(0, 300);
 
-/** Ported from upstream getAutoUpdateDisabledReason: why this build does not update itself, or null. */
+/** Ported from T3's getAutoUpdateDisabledReason: why this build does not update itself, or null. */
 export const updateDisabledReason = (build: {
   packaged: boolean;
   smoke: boolean;
@@ -100,7 +100,7 @@ export class Updates {
   /**
    * Set by main.ts: Restart to Update (or Squirrel.Mac) is quitting the app to install. It runs synchronously,
    * before the app's own before-quit, which must then let the quit through: cancelling it to stop the runtime
- * first breaks the native updater's install and relaunch on macOS (upstream, app/DesktopLifecycle.ts).
+   * first breaks the native updater's install and relaunch on macOS (T3 Code, app/DesktopLifecycle.ts).
    */
   onQuitForUpdate: () => void = () => undefined;
   /**
@@ -211,7 +211,7 @@ export class Updates {
     });
     // On macOS electron-updater says "downloaded" before Squirrel.Mac has checked the new app's signature
     // against this one's; only Squirrel's own event means a restart will install it. Elsewhere there is no
- // such step: electron-updater's own event is the ready installer (upstream DesktopUpdates does the same).
+    // such step: electron-updater's own event is the ready installer (T3's DesktopUpdates does the same).
     if (process.platform === "darwin") {
       autoUpdater.on("update-downloaded", () => {
         if (this.state.status === "downloading") this.set(onDownloadProgress(this.state, 100));

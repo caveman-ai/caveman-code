@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/UsageLimitRecoveryWorker.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/UsageLimitRecoveryWorker.ts @ ab3a3cd1.
 import { CommandId, MessageId, type OrchestrationV2Command } from "@caveman-app/protocol";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

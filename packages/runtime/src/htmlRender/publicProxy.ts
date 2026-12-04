@@ -1,4 +1,4 @@
-// ), apps/server/src/htmlRender/publicProxy.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/htmlRender/publicProxy.ts @ ab3a3cd1.
 // @effect-diagnostics nodeBuiltinImport:off - Effect has no SOCKS proxy or address block list.
 import * as NodeDnsPromises from "node:dns/promises";
 import * as NodeNet from "node:net";

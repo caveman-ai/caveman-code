@@ -1,4 +1,4 @@
-// ), apps/server/src/cli/invocation.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/cli/invocation.test.ts @ ab3a3cd1.
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, expect, it } from "@effect/vitest";
 import * as HostProcess from "@caveman-app/shared/HostProcess";

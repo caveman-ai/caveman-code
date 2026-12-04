@@ -1,4 +1,4 @@
-// ), apps/server/src/preview/testing/DesktopPipeLifecycle.fixture.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/preview/testing/DesktopPipeLifecycle.fixture.ts @ ab3a3cd1.
 // @effect-diagnostics nodeBuiltinImport:off - Entry point for the inherited-pipe shutdown regression test.
 import * as NodeRuntime from "@effect/platform-node/NodeRuntime";
 import * as NodeServices from "@effect/platform-node/NodeServices";

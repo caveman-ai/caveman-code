@@ -1,4 +1,4 @@
-// ), packages/shared/src/chatList.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/chatList.ts @ ab3a3cd1.
 export const CHAT_LIST_ANCHOR_OFFSET = 16;
 
 export interface ChatListAnchoredEndSpace {

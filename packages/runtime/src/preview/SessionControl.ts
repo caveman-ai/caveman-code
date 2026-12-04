@@ -1,4 +1,4 @@
-// ), apps/server/src/preview/SessionControl.ts @ ab3a3cd1; perf from a946febd67.
+// Ported from T3 Code (MIT), apps/server/src/preview/SessionControl.ts @ ab3a3cd1; perf from a946febd67.
 import type { PreviewAutomationControlReason } from "@caveman-app/protocol";
 
 export class BrowserControlInterrupted extends Error {

@@ -1,4 +1,4 @@
-// ), packages/provider-testing/src/fakeCli.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/provider-testing/src/fakeCli.ts @ ab3a3cd1.
 // @effect-diagnostics nodeBuiltinImport:off preferSchemaOverJson:off - synchronous fixture writer used from plain and Effect tests alike.
 import * as NodeFS from "node:fs";
 import * as NodePath from "node:path";

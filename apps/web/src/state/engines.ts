@@ -107,7 +107,7 @@ export function setupHereMessage(message: string, setUpHere = true): string {
   return setUpHere ? message.replace(/ in Settings > Models & keys(?=[ .]|$)/, "") : message;
 }
 
-/** A harness (upstream other drivers: Cursor, ...): any engine that is not one of ours or an ACP agent. */
+/** A harness (T3 Code's other drivers: Cursor, ...): any engine that is not one of ours or an ACP agent. */
 export const isHarness = (id: string): boolean => !["caveman", "claude-agent", "codex"].includes(id) && !id.startsWith("acp:");
 
 /** What engine.scan found for one engine (Result<"engine.scan">). */

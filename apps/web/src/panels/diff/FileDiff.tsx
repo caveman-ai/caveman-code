@@ -1,4 +1,4 @@
-// One file of the Changes surface, drawn using compact styling, MIT,
+// One file of the Changes surface, drawn like MonoCode's unified diff (hardbeat920/monocode, MIT,
 // src/features/source-control/ui/UnifiedDiffView.tsx @ 26465c6): a sticky 36px frosted header (collapse, file mark,
 // name then its folder, +n −m, open the file) over syntax-coloured rows; a changed line is tinted at 10% of the diff
 // ink with a 3px bar at its edge, never a solid block, and the words that changed inside it a step deeper (compact

@@ -1,4 +1,4 @@
-// ), apps/server/src/project/T3ProjectFileLoader.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/project/T3ProjectFileLoader.ts @ ab3a3cd1.
 /**
  * T3ProjectFileLoader - Effect service that loads the checked-in `t3.json`
  * project file from a workspace root.

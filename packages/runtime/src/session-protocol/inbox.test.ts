@@ -141,7 +141,7 @@ test("seen reads a chat through its updated_at and unread puts it back; the next
   await client.call("workspace.inbox", { request_id: "inbox-read-3", workspace_id: w.id, action: { do: "done" } });
   const sent = Date.now();
   await client.call("turn.submit", { request_id: "inbox-read-4", session_id: w.session_id, kind: "followup", input: { text: PROMPT } });
- // The projector carries upstream unsettle onto the workspace.
+  // The projector carries T3's unsettle onto the workspace.
   await until(async () => (await client.call("workspace.get", { workspace_id: w.id })).inbox?.done_at === undefined);
   // That turn finished, so nothing waits to start (T3 refuses a snooze then).
   await until(async () => {

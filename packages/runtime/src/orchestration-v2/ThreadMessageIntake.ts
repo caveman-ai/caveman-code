@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/ThreadMessageIntake.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/ThreadMessageIntake.ts @ ab3a3cd1.
 import { remapComposerContextAttachments } from "@caveman-app/shared/composerContextReferences";
 import { appendUserInputAttachmentPaths } from "../provider/userInputAttachments.ts";
 import type { ChatAttachment, OrchestrationV2Command } from "@caveman-app/protocol";

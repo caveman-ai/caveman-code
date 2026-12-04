@@ -1,4 +1,4 @@
-// The phone's screens, one native stack (upstream phone app, Stack.tsx), the main panel in front of the sidebar
+// The phone's screens, one native stack (T3 Code's phone app, Stack.tsx), the main panel in front of the sidebar
 // (shell/DrawerLayout.tsx). Its root is what the sidebar opened: a new chat (Home), a chat or a Chief, with the sidebar's
 // button at its top left (`useIsRoot`); what you open from there is pushed over it, so Back goes where you came from,
 // and a subagent's chat is pushed over its parent's so Back returns to the parent. Sheets are not routes: they are

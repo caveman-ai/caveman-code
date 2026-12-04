@@ -1,4 +1,4 @@
-// ), packages/shared/src/markdownMath.ts @ cb0553ea39.
+// Ported from T3 Code (MIT), packages/shared/src/markdownMath.ts @ cb0553ea39.
 /// <reference types="mdast-util-to-hast" />
 import type { Root } from "mdast";
 import remarkMath from "remark-math";

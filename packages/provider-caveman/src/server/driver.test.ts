@@ -1,4 +1,4 @@
-// ), packages/provider-pi/src/server/driver.test.ts @ ab3a3cd1 (adapted for the in-process Caveman engine).
+// Ported from T3 Code (MIT), packages/provider-pi/src/server/driver.test.ts @ ab3a3cd1 (adapted for the in-process Caveman engine).
 /** Status snapshot, model list and text generation, all read from the runtime's key store. */
 import * as NodeHttp from "node:http";
 import type { AddressInfo } from "node:net";

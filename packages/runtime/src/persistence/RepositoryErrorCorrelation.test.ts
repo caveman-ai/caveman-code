@@ -1,4 +1,4 @@
-// ), apps/server/src/persistence/RepositoryErrorCorrelation.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/persistence/RepositoryErrorCorrelation.test.ts @ ab3a3cd1.
 import { AuthSessionId, ThreadId, type AuthEnvironmentScope } from "@caveman-app/protocol";
 import { assert, describe, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";

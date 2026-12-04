@@ -1,4 +1,4 @@
-// ), packages/shared/src/usageMerge.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/usageMerge.test.ts @ ab3a3cd1.
 import {
   USAGE_CONTRACT_VERSION,
   USAGE_MERGE_COMPATIBLE_SINCE,

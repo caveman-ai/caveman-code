@@ -1,4 +1,4 @@
-// ), packages/provider-testing/src/replayWorkspace.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/provider-testing/src/replayWorkspace.ts @ ab3a3cd1.
 // @effect-diagnostics nodeBuiltinImport:off - the workspace removal uses Node's own EBUSY retries and timers.
 import * as NodeFSP from "node:fs/promises";
 

@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/Adapters/OpenCode2AdapterV2.test.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/Adapters/OpenCode2AdapterV2.test.ts @ 13aa882c22.
 import * as NodeURL from "node:url";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
@@ -5190,7 +5190,7 @@ it.layer(McpProviderSessions.layer)("OpenCode2 adapter", (it) => {
         }),
         // Uncleared, OpenCode would commit the stage on the next prompt. The
         // clear wakes the session into an empty execution of its own, with no
- // turn of upstream running: it is no subagent's follow-up.
+        // turn of T3's running: it is no subagent's follow-up.
         out("session.revert.clear", { sessionID: SESSION }),
         reply("session.revert.clear", null),
         event("session.revert.cleared", { sessionID: SESSION }),

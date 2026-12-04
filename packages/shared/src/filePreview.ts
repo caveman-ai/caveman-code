@@ -1,4 +1,4 @@
-// ), packages/shared/src/filePreview.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/filePreview.ts @ ab3a3cd1.
 import { videoMimeType } from "./video.ts";
 
 const ICON_EXTENSION_BY_MIME_TYPE: Readonly<Record<string, string>> = {

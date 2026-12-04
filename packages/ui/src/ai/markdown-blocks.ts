@@ -11,7 +11,7 @@
 // written, can still fold back into the one above ("para\n#" is a paragraph and a heading, "para\n#x" one
 // paragraph), so only a block whose successor starts on a finished line counts as closed. Display math is the other
 // look-ahead: llm-math reads a `$$` or `\[` block only once its closer arrives (until then its lines are paragraphs),
-// so nothing from an unclosed opener on closes. (upstream markdown-incremental.ts keeps a closed prefix the same
+// so nothing from an unclosed opener on closes. (T3 Code's markdown-incremental.ts keeps a closed prefix the same
 // way, at closed code fences.)
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";

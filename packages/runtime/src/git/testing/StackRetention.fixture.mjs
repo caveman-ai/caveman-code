@@ -1,4 +1,4 @@
-// ), apps/server/src/git/testing/StackRetention.fixture.mjs @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/git/testing/StackRetention.fixture.mjs @ ab3a3cd1.
 import { Cache, Effect } from "effect";
 import { detachStackFrame } from "../detachStackFrame.ts";
 // `original` runs the bare Effect Cache to show the leak this helper prevents.

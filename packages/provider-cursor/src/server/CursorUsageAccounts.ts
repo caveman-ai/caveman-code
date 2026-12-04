@@ -1,4 +1,4 @@
-// ), packages/provider-cursor/src/server/CursorUsageAccounts.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-cursor/src/server/CursorUsageAccounts.ts @ 13aa882c22.
 import type { ProviderInstanceId } from "@caveman-app/protocol";
 import * as ProviderHost from "@caveman-app/engine-core/server/ProviderHost";
 import type { ProviderUsageScan } from "@caveman-app/engine-core/server/usage";

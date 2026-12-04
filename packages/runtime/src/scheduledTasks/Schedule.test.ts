@@ -1,4 +1,4 @@
-// ), apps/server/src/scheduledTasks/Schedule.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/scheduledTasks/Schedule.test.ts @ ab3a3cd1.
 import { describe, expect, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 
@@ -72,7 +72,7 @@ describe("scheduled task schedule calculation", () => {
   });
 
   it("compares schedules structurally", () => {
- // Ports upstream 4ac97be2b6 (#28104).
+    // Ports T3 Code 4ac97be2b6 (#28104).
     expect(
       isSameSchedule(
         { type: "once", runAt: "2026-11-01T03:00:00-05:00" },

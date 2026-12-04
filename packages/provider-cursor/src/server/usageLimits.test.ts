@@ -1,4 +1,4 @@
-// ), packages/provider-cursor/src/server/usageLimits.test.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-cursor/src/server/usageLimits.test.ts @ 13aa882c22.
 import { describe, expect, it } from "@effect/vitest";
 import { NodeServices } from "@effect/platform-node";
 import * as HostProcess from "@caveman-app/shared/HostProcess";

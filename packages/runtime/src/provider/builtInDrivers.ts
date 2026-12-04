@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/builtInDrivers.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/provider/builtInDrivers.ts @ ab3a3cd1.
 /**
  * BUILT_IN_DRIVERS — the static set of `ProviderDriver`s this build ships
  * with.

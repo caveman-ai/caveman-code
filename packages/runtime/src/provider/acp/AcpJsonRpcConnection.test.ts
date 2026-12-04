@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/acp/AcpJsonRpcConnection.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/provider/acp/AcpJsonRpcConnection.test.ts @ ab3a3cd1.
 // @effect-diagnostics nodeBuiltinImport:off
 import * as NodePath from "node:path";
 import * as NodeOS from "node:os";

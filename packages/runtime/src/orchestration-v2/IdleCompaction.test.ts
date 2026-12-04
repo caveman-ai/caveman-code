@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/IdleCompaction.test.ts @ 5d3875d703.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/IdleCompaction.test.ts @ 5d3875d703.
 import { describe, expect, it } from "@effect/vitest";
 import {
   DEFAULT_SERVER_SETTINGS,

@@ -1,4 +1,4 @@
-// ), apps/server/src/git/detachStackFrame.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/git/detachStackFrame.ts @ ab3a3cd1.
 import * as Effect from "effect/Effect";
 import * as References from "effect/References";
 

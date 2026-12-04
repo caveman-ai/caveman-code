@@ -1,4 +1,4 @@
-// ), packages/source-control-forgejo/src/server/forgejoPullRequestJson.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/source-control-forgejo/src/server/forgejoPullRequestJson.ts @ 13aa882c22.
 import * as Schema from "effect/Schema";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";

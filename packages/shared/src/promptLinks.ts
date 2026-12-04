@@ -1,4 +1,4 @@
-// ), packages/shared/src/promptLinks.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/promptLinks.ts @ ab3a3cd1.
 /**
  * Prompt links open Caveman Code from outside it with a prompt ready to send. They never send it:
  * a link from a stranger fills a draft, and the user reads it and presses Send. A link also

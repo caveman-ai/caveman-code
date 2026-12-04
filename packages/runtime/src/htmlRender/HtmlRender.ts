@@ -1,4 +1,4 @@
-// ), apps/server/src/htmlRender/HtmlRender.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/htmlRender/HtmlRender.ts @ ab3a3cd1.
 import type { ThreadId } from "@caveman-app/protocol";
 import * as McpProviderSessions from "@caveman-app/engine-core/server/McpProviderSessions";
 import * as HostProcess from "@caveman-app/shared/HostProcess";

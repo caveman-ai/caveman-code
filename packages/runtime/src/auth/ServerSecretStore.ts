@@ -1,4 +1,4 @@
-// ), apps/server/src/auth/ServerSecretStore.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/auth/ServerSecretStore.ts @ ab3a3cd1.
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";

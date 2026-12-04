@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/testkit/fixtures/pi_compaction/input.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/testkit/fixtures/pi_compaction/input.ts @ 13aa882c22.
 import type { OrchestratorFixtureInput } from "../shared.ts";
 
 export const PI_COMPACTION_MARKER = "compaction-marker-4Z7Q";

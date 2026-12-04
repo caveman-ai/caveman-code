@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/testkit/fixtures/malformed_session_update/input.ts @ 559c4b1f21.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/testkit/fixtures/malformed_session_update/input.ts @ 559c4b1f21.
 import type { OrchestratorFixtureInput } from "../shared.ts";
 
 export const MALFORMED_SESSION_UPDATE_PROMPT =

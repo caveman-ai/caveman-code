@@ -1,4 +1,4 @@
-// ), packages/provider-pi/src/server/driver.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-pi/src/server/driver.ts @ 13aa882c22.
 /**
  * Pi state (sessions, settings, extensions, auth) lives in the user's own
  * `~/.pi/agent`, so continuation identity uses the default instance grouping.

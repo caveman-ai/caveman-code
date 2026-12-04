@@ -1,4 +1,4 @@
-// ), packages/provider-core/src/server/maintenanceResolver.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/provider-core/src/server/maintenanceResolver.test.ts @ ab3a3cd1.
 // @effect-diagnostics nodeBuiltinImport:off
 import { expect, it } from "@effect/vitest";
 import * as NodeChildProcess from "node:child_process";

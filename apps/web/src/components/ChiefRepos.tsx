@@ -28,7 +28,7 @@ export function RepoMark({ repo, size }: { repo: Pick<ChiefRepo, "github">; size
 }
 
 /**
- * The repos a Chief works in, as chips beside its name (upstream header chips): each its GitHub mark or folder and
+ * The repos a Chief works in, as chips beside its name (T3's header chips): each its GitHub mark or folder and
  * name; past `max`, a count. Every project reads as one quiet chip. A click opens its settings at Projects.
  */
 export function RepoChips({ repos, max = 3, onOpen }: { repos: ReadonlyArray<ChiefRepo> | null; max?: number; onOpen: () => void }) {

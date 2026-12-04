@@ -1,4 +1,4 @@
-// ), apps/server/src/project/RepositoryIdentityResolver.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/project/RepositoryIdentityResolver.test.ts @ ab3a3cd1.
 import { SourceControlProviderKind } from "@caveman-app/protocol";
 // @effect-diagnostics nodeBuiltinImport:off - realpathSync.native resolves Windows 8.3 short names, which the Effect realPath does not.
 import * as NodeFS from "node:fs";

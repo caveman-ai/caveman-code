@@ -1,4 +1,4 @@
-// ), apps/server/src/persistence/testkit/SqliteRouting.ts @ aee76a8b47.
+// Ported from T3 Code (MIT), apps/server/src/persistence/testkit/SqliteRouting.ts @ aee76a8b47.
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";

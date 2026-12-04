@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/DocumentText.ts @ 888a3d47d3.
+// Ported from T3 Code (MIT), apps/server/src/provider/DocumentText.ts @ 888a3d47d3.
 // @effect-diagnostics nodeBuiltinImport:off -- the isolated parser process is an external runtime boundary.
 import * as NodeChildProcess from "node:child_process";
 import * as NodeURL from "node:url";

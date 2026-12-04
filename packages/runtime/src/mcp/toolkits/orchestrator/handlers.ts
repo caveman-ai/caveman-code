@@ -1,4 +1,4 @@
-// ), apps/server/src/mcp/toolkits/orchestrator/handlers.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/mcp/toolkits/orchestrator/handlers.ts @ ab3a3cd1.
 import { OrchestratorMcpFailure } from "@caveman-app/protocol";
 import { OrchestratorToolkit } from "./tools.ts";
 import * as Effect from "effect/Effect";

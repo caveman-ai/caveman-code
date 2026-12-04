@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/codexUsageLimits.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/provider/codexUsageLimits.test.ts @ ab3a3cd1.
 import * as CodexErrors from "@caveman-app/codex-app-server/errors";
 import { describe, expect, it } from "vitest";
 

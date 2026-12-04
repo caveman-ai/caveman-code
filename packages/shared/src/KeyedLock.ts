@@ -1,4 +1,4 @@
-// ), packages/shared/src/KeyedLock.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/KeyedLock.ts @ ab3a3cd1.
 import * as Effect from "effect/Effect";
 import * as Ref from "effect/Ref";
 import * as Semaphore from "effect/Semaphore";

@@ -1,4 +1,4 @@
-// ), apps/server/src/observability/Observability.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/observability/Observability.ts @ ab3a3cd1.
 import * as HostProcess from "@caveman-app/shared/HostProcess";
 import * as HttpObservability from "@caveman-app/shared/httpObservability";
 import { makeLocalFileTracer, makeTraceSink } from "@caveman-app/shared/observability";

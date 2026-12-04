@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/testkit/fixtures/subagent_v2/input.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/testkit/fixtures/subagent_v2/input.ts @ ab3a3cd1.
 import {
   SUBAGENT_V2_PROMPT,
   SUBAGENT_V2_NESTED_PROMPT,

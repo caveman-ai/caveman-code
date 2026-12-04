@@ -1,4 +1,4 @@
-// ), packages/provider-opencode/src/server/status.test.ts @ 13aa882c22; perf from c59ab7d92a, 502ce3cf65.
+// Ported from T3 Code (MIT), packages/provider-opencode/src/server/status.test.ts @ 13aa882c22; perf from c59ab7d92a, 502ce3cf65.
 import * as NodeAssert from "node:assert/strict";
 import * as NodePath from "node:path";
 import * as NodeSqlite from "node:sqlite";

@@ -1,4 +1,4 @@
-// ), packages/shared/src/projectSettings.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/projectSettings.ts @ ab3a3cd1.
 import {
   type ModelSelection,
   PROJECT_FILE_BACKED_SETTINGS,

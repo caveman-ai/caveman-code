@@ -1,4 +1,4 @@
-// ), packages/provider-core/src/server/pathExpansion.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/provider-core/src/server/pathExpansion.ts @ ab3a3cd1.
 // @effect-diagnostics nodeBuiltinImport:off
 import * as NodePath from "node:path";
 

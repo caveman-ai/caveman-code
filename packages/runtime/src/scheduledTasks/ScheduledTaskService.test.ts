@@ -1,4 +1,4 @@
-// ), apps/server/src/scheduledTasks/ScheduledTaskService.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/scheduledTasks/ScheduledTaskService.test.ts @ ab3a3cd1.
 import * as Scheduler from "../scheduling/Scheduler.ts";
 import * as NodeUtil from "node:util";
 

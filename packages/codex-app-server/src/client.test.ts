@@ -1,4 +1,4 @@
-// ), packages/effect-codex-app-server/src/client.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/effect-codex-app-server/src/client.test.ts @ ab3a3cd1.
 import * as Deferred from "effect/Deferred";
 import * as Exit from "effect/Exit";
 import * as Layer from "effect/Layer";

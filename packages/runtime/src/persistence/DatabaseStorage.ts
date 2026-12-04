@@ -1,4 +1,4 @@
-// ), apps/server/src/persistence/DatabaseStorage.ts @ 5752253818.
+// Ported from T3 Code (MIT), apps/server/src/persistence/DatabaseStorage.ts @ 5752253818.
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";

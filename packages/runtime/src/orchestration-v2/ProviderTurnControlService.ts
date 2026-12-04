@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/ProviderTurnControlService.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/ProviderTurnControlService.ts @ ab3a3cd1.
 import { projectComposerContextForProvider } from "@caveman-app/shared/composerContextReferences";
 import {
   MessageId,

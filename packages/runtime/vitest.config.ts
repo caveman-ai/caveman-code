@@ -1,4 +1,4 @@
-// ), apps/server/vite.config.ts (test block) @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/vite.config.ts (test block) @ ab3a3cd1.
 import * as NodeFS from "node:fs";
 import * as NodeOS from "node:os";
 import * as NodeURL from "node:url";
@@ -50,7 +50,7 @@ export default mergeConfig(
       setupFiles: [
         NodeURL.fileURLToPath(new URL("./src/testUtils/gitConfig.setup.ts", import.meta.url)),
       ],
- // upstream suite runs on Linux. On macOS the temp dir is a symlink
+      // T3's suite runs on Linux. On macOS the temp dir is a symlink
       // (/var -> /private/var), and realpath-based guards then disagree with
       // the paths the tests build. Hand the tests the resolved directory.
       // DISABLE_AUTOUPDATER: Claude Code's own opt-out, which the runtime honours (session-protocol/engineUpdates.ts).

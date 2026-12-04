@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/testUtils/providerRegistryMock.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/provider/testUtils/providerRegistryMock.ts @ ab3a3cd1.
 import * as ProviderInstanceRegistry from "../ProviderInstanceRegistry.ts";
 import * as ProviderRegistry from "../ProviderRegistry.ts";
 import type { ServerProvider } from "@caveman-app/protocol";

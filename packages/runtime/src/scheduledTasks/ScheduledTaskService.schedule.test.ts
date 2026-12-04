@@ -1,4 +1,4 @@
-// ), apps/server/src/scheduledTasks/ScheduledTaskService.schedule.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/scheduledTasks/ScheduledTaskService.schedule.test.ts @ ab3a3cd1.
 import * as Scheduler from "../scheduling/Scheduler.ts";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import { expect, it } from "@effect/vitest";

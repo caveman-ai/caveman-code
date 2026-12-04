@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/PullRequestSyncReactor.test.ts @ ab3a3cd1; perf from 8dec2ffef9.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/PullRequestSyncReactor.test.ts @ ab3a3cd1; perf from 8dec2ffef9.
 import { SourceControlProviderKind } from "@caveman-app/protocol";
 import * as Stream from "effect/Stream";
 import {

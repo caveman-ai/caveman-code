@@ -1,4 +1,4 @@
-// ), packages/shared/src/DrainableWorker.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/DrainableWorker.ts @ ab3a3cd1.
 /**
  * DrainableWorker - A queue-based worker that exposes a `drain()` effect.
  *

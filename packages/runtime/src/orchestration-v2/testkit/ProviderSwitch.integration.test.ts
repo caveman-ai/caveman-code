@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/testkit/ProviderSwitch.integration.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/testkit/ProviderSwitch.integration.test.ts @ ab3a3cd1.
 import { vi } from "vitest";
 import { historyResponseItems } from "@caveman-app/engine-core/server/handoffBudget";
 import { assert, describe, it } from "@effect/vitest";
@@ -3666,7 +3666,7 @@ describe("orchestration v2 provider switching", () => {
             CLAUDE_MODEL_SELECTION,
           );
           yield* waitForIdle(threadId);
- // The switch to Claude released the Codex session (upstream #23198), which drops its
+          // The switch to Claude released the Codex session (T3's #23198), which drops its
           // loaded native thread, so returning to Codex has to resume it (and fall back when
           // that fails).
           assert.isFalse(

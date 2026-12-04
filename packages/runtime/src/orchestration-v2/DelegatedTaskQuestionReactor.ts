@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/DelegatedTaskQuestionReactor.ts @ fdacb3a380.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/DelegatedTaskQuestionReactor.ts @ fdacb3a380.
 import {
   CommandId,
   MessageId,

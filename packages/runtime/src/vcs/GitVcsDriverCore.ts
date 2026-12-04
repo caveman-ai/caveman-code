@@ -1,4 +1,4 @@
-// ), apps/server/src/vcs/GitVcsDriverCore.ts @ ab3a3cd1; perf from d6888999db, e2cc34f1e4, b8d9637003, be21de48bc, cfbd463110, c1c6be8b87, 8de7e3502c.
+// Ported from T3 Code (MIT), apps/server/src/vcs/GitVcsDriverCore.ts @ ab3a3cd1; perf from d6888999db, e2cc34f1e4, b8d9637003, be21de48bc, cfbd463110, c1c6be8b87, 8de7e3502c.
 import * as Cache from "effect/Cache";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";

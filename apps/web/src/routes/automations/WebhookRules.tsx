@@ -1,4 +1,4 @@
-// An app-saved webhook automation's request rules (upstream #22194, #22234, #23282): which requests start a run
+// An app-saved webhook automation's request rules (T3 Code's #22194, #22234, #23282): which requests start a run
 // (filters, all of which must hold) and how it treats repeats and bursts (a replay key; a coalescing key and window).
 // It reads as sentences; Edit opens the rows, and Save sends only what changed (automation.set_webhook_rules), so the
 // rest of what it stores (its model, permissions, secret) stays as it is.

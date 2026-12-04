@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/Drivers/ClaudeHome.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/provider/Drivers/ClaudeHome.test.ts @ ab3a3cd1.
 import { spawnSync } from "node:child_process";
 import * as NodeOS from "node:os";
 

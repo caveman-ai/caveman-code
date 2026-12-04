@@ -1,4 +1,4 @@
-// turn.submit's attachments arrive inline (base64) on the Session Protocol. upstream engines read them from the
+// turn.submit's attachments arrive inline (base64) on the Session Protocol. T3's engines read them from the
 // runtime's attachment store: each becomes a file under the thread's own attachment id in attachmentsDir,
 // which the adapters send on (an image as image content, a file by its path, as T3 does).
 import * as fs from "node:fs";

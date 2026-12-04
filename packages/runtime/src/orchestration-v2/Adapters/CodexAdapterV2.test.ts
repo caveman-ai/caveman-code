@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.test.ts @ ab3a3cd1; perf from 07d38b8d17.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.test.ts @ ab3a3cd1; perf from 07d38b8d17.
 import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
 
@@ -534,7 +534,7 @@ describe("CodexAdapterV2 runtime policy", () => {
       assert.deepEqual(alone.additionalContext, {
         "mcp_app_todos_list_todos_item-1": { kind: "untrusted", value: "Filtered to overdue" },
       });
- // Alongside upstream own context, both are kept.
+      // Alongside T3's own context, both are kept.
       const withT3 = yield* CodexAdapterV2.buildCodexTurnStartParams({
         nativeThreadId: "native-app-context",
         codexInput: [{ type: "text", text: "what's on my list?" }],

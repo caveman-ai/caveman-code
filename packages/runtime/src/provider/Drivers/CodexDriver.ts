@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/Drivers/CodexDriver.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/provider/Drivers/CodexDriver.ts @ ab3a3cd1.
 /**
  * CodexDriver — first concrete `ProviderDriver` in the new per-instance model.
  *

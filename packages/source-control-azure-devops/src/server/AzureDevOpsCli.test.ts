@@ -1,4 +1,4 @@
-// ), packages/source-control-azure-devops/src/server/AzureDevOpsCli.test.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/source-control-azure-devops/src/server/AzureDevOpsCli.test.ts @ 13aa882c22.
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it, afterEach, describe, expect, vi } from "@effect/vitest";
 import * as Effect from "effect/Effect";

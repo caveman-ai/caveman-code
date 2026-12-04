@@ -1,5 +1,5 @@
 // The Changes tab's scope: everything the chat changed (fs.diff against the base), or one finished turn, from the
-// checkpoint taken as it began to the turn's own (upstream "Latest turn" / "Turn N", DiffPanel.tsx). For a turn the
+// checkpoint taken as it began to the turn's own (T3 Code's "Latest turn" / "Turn N", DiffPanel.tsx). For a turn the
 // runtime leaves out what a pull, rebase or merge in it brought in, so the tab lists what the turn's card lists.
 
 export type TurnCheckpoints = ReadonlyArray<{ readonly id: string; readonly own: boolean }>;

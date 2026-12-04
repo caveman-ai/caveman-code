@@ -1,4 +1,4 @@
-// ), packages/shared/src/orchestrationV2ThreadError.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/orchestrationV2ThreadError.ts @ ab3a3cd1.
 import type {
   OrchestrationV2ProviderFailure,
   OrchestrationV2Run,

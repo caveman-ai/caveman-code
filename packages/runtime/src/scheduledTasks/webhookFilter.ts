@@ -1,4 +1,4 @@
-// ), apps/server/src/scheduledTasks/webhookFilter.ts @ 0c85b0d997.
+// Ported from T3 Code (MIT), apps/server/src/scheduledTasks/webhookFilter.ts @ 0c85b0d997.
 import type { ScheduledTaskWebhookFilter } from "@caveman-app/protocol";
 
 import { webhookExpressionResolver, type WebhookRequest } from "./webhookTemplate.ts";

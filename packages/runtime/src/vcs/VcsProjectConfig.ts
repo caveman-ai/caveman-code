@@ -1,4 +1,4 @@
-// ), apps/server/src/vcs/VcsProjectConfig.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/vcs/VcsProjectConfig.ts @ ab3a3cd1.
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";

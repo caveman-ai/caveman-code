@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/documentTextWorker.ts @ 888a3d47d3; hidden parts from b8fb45eb4c, eb30336618.
+// Ported from T3 Code (MIT), apps/server/src/provider/documentTextWorker.ts @ 888a3d47d3; hidden parts from b8fb45eb4c, eb30336618.
 // @effect-diagnostics nodeBuiltinImport:off -- isolated CLI worker; no server runtime is loaded here.
 import * as NodeFSP from "node:fs/promises";
 import * as NodePath from "node:path";

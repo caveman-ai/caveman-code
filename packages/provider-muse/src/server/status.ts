@@ -1,4 +1,4 @@
-// ), packages/provider-muse/src/server/status.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-muse/src/server/status.ts @ 13aa882c22.
 import { ServerProviderModel } from "@caveman-app/protocol";
 import { MuseSettings } from "../settings.ts";
 import { resolveSpawnCommand } from "@caveman-app/shared/shell";

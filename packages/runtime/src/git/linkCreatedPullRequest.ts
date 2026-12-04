@@ -1,4 +1,4 @@
-// ), apps/server/src/git/linkCreatedPullRequest.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/git/linkCreatedPullRequest.ts @ ab3a3cd1.
 import { sourceControlRepositorySelector } from "@caveman-app/shared/sourceControl";
 import {
   type CommandId,

@@ -1,4 +1,4 @@
-// ), apps/server/src/observability/HeapAttribution.test.ts @ 2f4da5de4e.
+// Ported from T3 Code (MIT), apps/server/src/observability/HeapAttribution.test.ts @ 2f4da5de4e.
 import { assert, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";

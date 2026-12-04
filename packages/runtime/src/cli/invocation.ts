@@ -1,4 +1,4 @@
-// ), apps/server/src/cli/invocation.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/cli/invocation.ts @ ab3a3cd1.
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";

@@ -1,4 +1,4 @@
-// ), packages/source-control-gitlab/src/server/GitLabCli.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/source-control-gitlab/src/server/GitLabCli.ts @ 13aa882c22.
 import * as Cache from "effect/Cache";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";

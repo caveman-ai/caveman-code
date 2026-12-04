@@ -1,4 +1,4 @@
-// ), apps/server/src/background/BackgroundPolicy.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/background/BackgroundPolicy.ts @ ab3a3cd1.
 import {
   type AuthSessionId,
   type BackgroundPolicySnapshot,

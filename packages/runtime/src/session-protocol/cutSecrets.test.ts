@@ -50,7 +50,7 @@ afterAll(async () => {
   fs.rmSync(root, { recursive: true, force: true });
 });
 
-/** A finished Chief tool's item, written to upstream event log as its engine writes one. */
+/** A finished Chief tool's item, written to T3's event log as its engine writes one. */
 async function writeToolItem(
   threadId: ThreadId,
   providerInstanceId: unknown,

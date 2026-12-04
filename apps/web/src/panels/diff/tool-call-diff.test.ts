@@ -1,4 +1,4 @@
-// , apps/web/src/lib/toolCallDiff.test.ts @ 441a4ebd65), read through our
+// After T3 Code's toolCallDiff tests (MIT, apps/web/src/lib/toolCallDiff.test.ts @ 441a4ebd65), read through our
 // own patch reader instead of upstream renderer.
 import { describe, expect, test } from "vitest";
 import { linesOf } from "./parsePatch.ts";

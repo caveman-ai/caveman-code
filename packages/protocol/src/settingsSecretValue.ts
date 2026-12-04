@@ -1,4 +1,4 @@
-// ), packages/contracts/src/settingsSecretValue.ts @ 84537c4dd9.
+// Ported from T3 Code (MIT), packages/contracts/src/settingsSecretValue.ts @ 84537c4dd9.
 import * as Schema from "effect/Schema";
 import * as SchemaAST from "effect/SchemaAST";
 

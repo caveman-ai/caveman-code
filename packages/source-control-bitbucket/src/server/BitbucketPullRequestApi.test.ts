@@ -1,4 +1,4 @@
-// ), packages/source-control-bitbucket/src/server/BitbucketPullRequestApi.test.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/source-control-bitbucket/src/server/BitbucketPullRequestApi.test.ts @ 13aa882c22.
 import { afterEach, assert, expect, it, vi } from "@effect/vitest";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";

@@ -1,4 +1,4 @@
-// ), apps/server/src/cli/browser.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/cli/browser.ts @ ab3a3cd1.
 /**
  * `t3 browser setup` - prepares a Linux host for Caveman Code's headless browser, which
  * server browser tabs and HTML render previews share. It is the fix every

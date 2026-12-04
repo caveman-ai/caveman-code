@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/ProviderSessionTransitionPolicy.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/ProviderSessionTransitionPolicy.test.ts @ ab3a3cd1.
 import { assert, it } from "@effect/vitest";
 import { ProviderDriverKind, ProviderInstanceId } from "@caveman-app/protocol";
 

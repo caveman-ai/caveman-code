@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/CodexProvider.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/provider/CodexProvider.ts @ ab3a3cd1.
 import * as DateTime from "effect/DateTime";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";

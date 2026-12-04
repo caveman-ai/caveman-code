@@ -1,5 +1,5 @@
-// ), packages/source-control-github/src/server/GitHubSourceControlProvider.ts @ ab3a3cd1.
-// Ports upstream 84537c4dd9 (#27756): a saved token may name a secret provider reference.
+// Ported from T3 Code (MIT), packages/source-control-github/src/server/GitHubSourceControlProvider.ts @ ab3a3cd1.
+// Ports T3 Code 84537c4dd9 (#27756): a saved token may name a secret provider reference.
 import { settingsSecretLiteral, SourceControlProviderKind } from "@caveman-app/protocol";
 import * as Context from "effect/Context";
 import * as Data from "effect/Data";

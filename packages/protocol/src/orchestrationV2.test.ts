@@ -1,4 +1,4 @@
-// ), packages/contracts/src/orchestrationV2.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/contracts/src/orchestrationV2.test.ts @ ab3a3cd1.
 import { describe, expect, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 import * as Schema from "effect/Schema";

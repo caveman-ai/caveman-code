@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/antigravityAuthSupport.test.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), apps/server/src/provider/antigravityAuthSupport.test.ts @ 13aa882c22.
 // @effect-diagnostics-next-line nodeBuiltinImport:off
 import * as NodeChildProcess from "node:child_process";
 

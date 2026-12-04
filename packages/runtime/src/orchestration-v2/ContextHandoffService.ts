@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/ContextHandoffService.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/ContextHandoffService.ts @ ab3a3cd1.
 import {
   OrchestrationV2ContextHandoff,
   type OrchestrationV2TurnItem,

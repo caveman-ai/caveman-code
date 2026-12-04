@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/Drivers/antigravityUsageReader.test.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), apps/server/src/provider/Drivers/antigravityUsageReader.test.ts @ 13aa882c22.
 // @effect-diagnostics-next-line nodeBuiltinImport:off - Effect's File.Info has no ctime or sub-millisecond mtime, which the cache tests compare.
 import * as NodeFSP from "node:fs/promises";
 import * as NodeSqlite from "node:sqlite";

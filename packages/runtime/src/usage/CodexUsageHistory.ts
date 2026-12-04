@@ -1,4 +1,4 @@
-// ), apps/server/src/usage/CodexUsageHistory.ts @ d243b09296.
+// Ported from T3 Code (MIT), apps/server/src/usage/CodexUsageHistory.ts @ d243b09296.
 import { ModelSelection } from "@caveman-app/protocol";
 import type { UsageSpeed } from "@caveman-app/engine-core/server/usage";
 import * as NodeSqliteClient from "@caveman-app/shared/nodeSqliteClient";

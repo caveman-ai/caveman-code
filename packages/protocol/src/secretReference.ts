@@ -1,4 +1,4 @@
-// ), packages/contracts/src/secretReference.ts @ 97e35bcf23.
+// Ported from T3 Code (MIT), packages/contracts/src/secretReference.ts @ 97e35bcf23.
 /**
  * Where a credential setting points when its secret lives in a secret manager (1Password) instead
  * of in this runtime: the provider entry in `ServerSettings.secretProviders` and the provider's own

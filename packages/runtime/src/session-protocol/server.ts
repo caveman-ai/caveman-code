@@ -559,9 +559,9 @@ export const makeSessionProtocolServer = Effect.gen(function* () {
     });
   const terminalError = (error: { readonly message: string }) => new ProtocolError({ reason: "invalid_state", message: error.message });
 
- /** Live command output (upstream CommandOutputHub): what a running command printed, to the rows that show it. */
+  /** Live command output (T3 Code's CommandOutputHub): what a running command printed, to the rows that show it. */
   const commandOutput = yield* Effect.serviceOption(CommandOutputHub);
- /** Each chat's suggested next message (upstream prompt suggestions), held by the engines' session manager. */
+  /** Each chat's suggested next message (T3 Code's prompt suggestions), held by the engines' session manager. */
   const providerSessions = yield* Effect.serviceOption(ProviderSessionManagerV2);
 
   /** Methods that act on the connection itself. */

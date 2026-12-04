@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/ThreadLaunchService.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/ThreadLaunchService.ts @ ab3a3cd1.
 import * as WorktreeSetupTracker from "../project/WorktreeSetupTracker.ts";
 import * as ProjectCloneTracker from "../project/ProjectCloneTracker.ts";
 import * as TerminalManager from "../terminal/Manager.ts";
@@ -1133,7 +1133,7 @@ const make = Effect.gen(function* () {
     "ThreadLaunchService.prepareRun",
   )(function* (input) {
     const scheduled = yield* Effect.gen(function* () {
- // The run and its message only, never the whole thread (upstream #27105: 15x faster, 200x less memory).
+      // The run and its message only, never the whole thread (T3's #27105: 15x faster, 200x less memory).
       const { thread, runs } = yield* threads.getThreadRecords(input.threadId, ["runs"], {
         runIds: [input.runId],
       });

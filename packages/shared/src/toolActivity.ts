@@ -1,4 +1,4 @@
-// ), packages/shared/src/toolActivity.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/toolActivity.ts @ ab3a3cd1.
 import type { ToolLifecycleItemType } from "@caveman-app/protocol";
 
 function asRecord(value: unknown): Record<string, unknown> | undefined {

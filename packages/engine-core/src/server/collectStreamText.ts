@@ -1,4 +1,4 @@
-// ), packages/provider-core/src/server/collectStreamText.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/provider-core/src/server/collectStreamText.ts @ ab3a3cd1.
 import * as Effect from "effect/Effect";
 import * as Stream from "effect/Stream";
 import * as NodeBuffer from "node:buffer";

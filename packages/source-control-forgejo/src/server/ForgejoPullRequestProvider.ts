@@ -1,4 +1,4 @@
-// ), packages/source-control-forgejo/src/server/ForgejoPullRequestProvider.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/source-control-forgejo/src/server/ForgejoPullRequestProvider.ts @ 13aa882c22.
 import { SourceControlProviderKind } from "@caveman-app/protocol";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";

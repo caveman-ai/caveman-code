@@ -1,4 +1,4 @@
-// What a finished turn changed, using compact styling, upstream
+// What a finished turn changed, as Monocode draws it (MIT, hardbeat920/monocode
 // src/features/sessions/ui/SessionReview.tsx): "Changed 3 files" with the lines added and removed, Undo, Keep and
 // Review, then each file with its counts. Only the latest settled turn has the card (Transcript decides); Keep closes
 // it, Undo puts the files back (checkpoint.undo, which refuses when a file changed again since), Review and a file's

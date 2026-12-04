@@ -1,4 +1,4 @@
-// ), packages/provider-grok/src/server/acpSupport.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-grok/src/server/acpSupport.ts @ 13aa882c22.
 import type * as EffectAcpSchema from "@caveman-app/effect-acp/compat";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import {

@@ -1,4 +1,4 @@
-// ), apps/server/src/process/agentScope.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/process/agentScope.test.ts @ ab3a3cd1.
 // @effect-diagnostics nodeBuiltinImport:off -- fake systemd binaries live in a temp dir.
 import * as NodeFS from "node:fs";
 import * as NodeOS from "node:os";

@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/runtimeLayer.test.ts @ ab3a3cd1; perf from 965a366e57.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/runtimeLayer.test.ts @ ab3a3cd1; perf from 965a366e57.
 import { SourceControlProviderKind } from "@caveman-app/protocol";
 import { limitRecoveryCommand } from "./UsageLimitRecoveryWorker.ts";
 import * as McpProviderSessions from "@caveman-app/engine-core/server/McpProviderSessions";
@@ -5151,7 +5151,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
     }),
   );
 
- /** A thread of a project of its own that watches upstream as an agent starts one. */
+  /** A thread of a project of its own that watches pingdotgg/t3code#7, as an agent starts one. */
   const watchPullRequestSeven = (name: string) =>
     Effect.gen(function* () {
       const orchestrator = yield* Orchestrator.OrchestratorV2;

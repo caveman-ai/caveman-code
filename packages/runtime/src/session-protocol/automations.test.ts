@@ -136,7 +136,7 @@ describe("automations on the Session Protocol", () => {
 });
 
 describe("editing a signed webhook automation", () => {
- // automation.save's trigger, through scheduleFor, into upstream ScheduledTaskService (in-memory store).
+  // automation.save's trigger, through scheduleFor, into T3's ScheduledTaskService (in-memory store).
   const save = (service: ScheduledTaskService.ScheduledTaskService["Service"], trigger: Params<"automation.save">["trigger"], title = "Deploy hook") =>
     Schema.decodeUnknownEffect(ScheduledTaskUpsertInput)({
       id: "task-hook",
@@ -500,7 +500,7 @@ describe("an app-saved @caveman mention automation changed around its GitHub che
       Effect.gen(function* () {
         yield* at("2026-10-03T00:00:00.000Z");
         yield* check();
- // upstream own route for scheduled tasks turns it on.
+        // T3's own route for scheduled tasks turns it on.
         yield* service.setEnabled({ id: ScheduledTaskId.make("task-gh"), enabled: true });
         onGitHub.push(comment(3, "2026-10-03T09:00:00.000Z"));
         yield* at("2026-10-03T09:01:00.000Z");

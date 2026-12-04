@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/Drivers/CodexHomeLayout.ts @ ab3a3cd1; perf from 70e3174b77.
+// Ported from T3 Code (MIT), apps/server/src/provider/Drivers/CodexHomeLayout.ts @ ab3a3cd1; perf from 70e3174b77.
 // @effect-diagnostics-next-line nodeBuiltinImport:off - Effect's symlink has no type argument, and Windows needs a junction to link a directory without elevation.
 import * as NodeFSP from "node:fs/promises";
 

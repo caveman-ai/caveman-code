@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/CodexDeveloperInstructions.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/provider/CodexDeveloperInstructions.ts @ ab3a3cd1.
 import type { V2TurnStartParams__AdditionalContextEntry } from "@caveman-app/codex-app-server/schema";
 import { buildRuntimeInstructions } from "@caveman-app/engine-core/server/runtimeInstructions";
 

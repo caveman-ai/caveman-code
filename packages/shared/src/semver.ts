@@ -1,4 +1,4 @@
-// ), packages/shared/src/semver.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/semver.ts @ ab3a3cd1.
 interface ParsedSemver {
   readonly major: number;
   readonly minor: number;

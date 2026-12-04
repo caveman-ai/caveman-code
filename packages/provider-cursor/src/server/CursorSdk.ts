@@ -1,4 +1,4 @@
-// ), packages/provider-cursor/src/server/CursorSdk.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-cursor/src/server/CursorSdk.ts @ 13aa882c22.
 // @effect-diagnostics nodeBuiltinImport:off globalConsole:off -- The guard runs in Node's unhandled-rejection callback, outside an Effect runtime. stderr must match Node's default unhandled-rejection print.
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

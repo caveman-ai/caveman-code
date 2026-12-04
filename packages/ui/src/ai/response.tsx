@@ -63,7 +63,7 @@ export interface ResponseOptions {
   readonly file?: ((path: string, href: string) => React.ReactNode) | undefined;
   /** Audio or video `![]()` names, played in place (a file the host reads); without it only web addresses play. */
   readonly media?: ((src: string, kind: "audio" | "video", alt: string) => React.ReactNode) | undefined;
- /** Run a shell block's command in a terminal (upstream run-in-shell); no Run button without it. */
+  /** Run a shell block's command in a terminal (T3's run-in-shell); no Run button without it. */
   readonly onRun?: ((command: string) => void) | undefined;
   /** The type badge (an artifact Hugeicon) for a code block, table or image. */
   readonly badge?: ((kind: ResponseTargetKind) => React.ReactNode) | undefined;
@@ -202,14 +202,14 @@ const Block = React.memo(function Block({ text, offset, start, fade, fading, ope
   );
 });
 
-// upstream restricted directive parser restores invalid/incomplete directives as literal Markdown,
+// T3's restricted directive parser restores invalid/incomplete directives as literal Markdown,
 // and leaves escaped directives, inline code and fences untouched. A Windows path keeps its
 // backslashes (`C:\me\.t3` is not an escaped dot), and an image alone on its line under a
 // label (`**Palette**` then `![](…)`) keeps that line instead of sitting beside the label.
 const REMARK = [remarkGfm, remarkKeepAutolinkSuffixes, remarkKeepWindowsPaths, remarkCodexDirectives, remarkBreakAroundImageLines];
 /**
  * A block that may hold a formula (a `$`, `\(`, `\[` or a ```math fence) also reads LaTeX: the four delimiters
- * models write, with upstream tokenizer (llm-math, pnpm-workspace.yaml), so prices and `$HOME` stay prose. Typeset by
+ * models write, with T3's tokenizer (llm-math, pnpm-workspace.yaml), so prices and `$HOME` stay prose. Typeset by
  * MarkdownMath, which loads KaTeX only once a formula shows.
  */
 export const MATH: [typeof remarkMath, { singleDollarTextMath: boolean }] = [remarkMath, { singleDollarTextMath: true }];
@@ -229,7 +229,7 @@ const FILE_HREF = /^(?:file:\/\/|(?:[^\s:#?]*\/)?[^\s:#?/]+\.[A-Za-z0-9]+:\d+(?:
 
 /**
  * react-markdown's safe-URL rule, plus inline images (an engine's chart or screenshot as a data: URL), file links,
- * and Windows drive paths, which that rule reads as a `C:` scheme and empties (upstream isWindowsDrivePathHref).
+ * and Windows drive paths, which that rule reads as a `C:` scheme and empties (T3's isWindowsDrivePathHref).
  */
 export const urlTransform = (url: string, key: string) =>
   (key === "src" && /^data:image\/(png|jpe?g|gif|webp|svg\+xml);/i.test(url)) || (key === "href" && FILE_HREF.test(url)) || isWindowsDrivePathHref(url) ? url : defaultUrlTransform(url);
@@ -388,7 +388,7 @@ function ResponseCode({ code, language, meta, node, formula = false }: { code: s
   return <ResponseCodeBlock code={code} language={language} meta={meta} node={node} />;
 }
 
-/** Whether a fenced block's source (`text` at the node's offsets) ends in its closing fence. upstream isClosedCodeFence. */
+/** Whether a fenced block's source (`text` at the node's offsets) ends in its closing fence. T3's isClosedCodeFence. */
 export function closedFence(node: { position?: { start: { offset?: number }; end: { offset?: number } } } | undefined, text: string, code: string): boolean {
   const start = node?.position?.start.offset;
   const end = node?.position?.end.offset;
@@ -487,7 +487,7 @@ function ResponseTable({ node, className, ...props }: React.ComponentProps<"tabl
   );
 }
 
-// ── Table and code block extras (upstream: copy a table as Markdown or CSV, wrap a block, run a shell block) ──
+// ── Table and code block extras (T3's: copy a table as Markdown or CSV, wrap a block, run a shell block) ──
 
 const tableActionClass =
   "flex h-6 items-center gap-1.5 rounded-md px-1.5 text-[12px] text-muted-foreground outline-none transition-colors duration-75 hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring";

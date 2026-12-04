@@ -1,4 +1,4 @@
-// ), packages/shared/src/proposedPlanText.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/proposedPlanText.ts @ ab3a3cd1.
 export function proposedPlanTitle(planMarkdown: string): string | null {
   const heading = planMarkdown.match(/^\s{0,3}#{1,6}\s+(.+)$/m)?.[1]?.trim();
   return heading && heading.length > 0 ? heading : null;

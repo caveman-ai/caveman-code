@@ -1,4 +1,4 @@
-// ), apps/server/src/outboundHttp.ts @ 3ff452bd65.
+// Ported from T3 Code (MIT), apps/server/src/outboundHttp.ts @ 3ff452bd65.
 import * as NodeModule from "node:module";
 import * as NodeNet from "node:net";
 

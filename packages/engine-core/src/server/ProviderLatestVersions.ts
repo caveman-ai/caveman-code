@@ -1,4 +1,4 @@
-// ), packages/provider-core/src/server/ProviderLatestVersions.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/provider-core/src/server/ProviderLatestVersions.ts @ ab3a3cd1.
 /**
  * Memoizes "latest available version" lookups (npm registry, release
  * channels) for the version advisory. One instance is shared by every driver

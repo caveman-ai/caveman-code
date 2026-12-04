@@ -3,7 +3,7 @@
 // which transcribe the vendors' published assets (simple-icons geometry, the
 // GitHub brand toolkit). Never draw one from memory. 
 // vendor logos over monograms wherever we name a vendor (STYLE.md section 7).
-// The harness marks (Cursor, ...) are upstream (MIT) provider client icons,
+// The harness marks (Cursor, ...) are T3 Code's (MIT) provider client icons,
 // packages/provider-<id>/src/client.ts @ 13aa882c22, which carry each vendor's
 // published logo geometry; the same data ships in our provider packages.
 import { useId } from "react";
@@ -91,7 +91,7 @@ const MARKS: Record<BrandName, Mark> = {
   grok: { paths: [{ d: GROK_PATH }], fill: "currentColor", label: "Grok" },
   // Monochrome like Pi's own (#0F0F0F light, #F5F5F5 dark): the text colour.
   pi: { viewBox: "165.29 165.29 469.43 469.43", paths: [{ d: PI_PATH, fillRule: "evenodd" }], fill: "currentColor", label: "Pi" },
- // Antigravity's blue (upstream provider colour for it), the same in both themes.
+  // Antigravity's blue (T3 Code's provider colour for it), the same in both themes.
   antigravity: { paths: [{ d: ANTIGRAVITY_PATH }], fill: "#5B87BF", label: "Antigravity" },
   // Gemini's spark in Google's gradient, the same in both themes.
   gemini: { paths: [{ d: GEMINI_PATH, gradient: { x1: 2, y1: 4, x2: 22, y2: 20, stops: [[0, "#4285F4"], [0.5, "#9168C0"], [1, "#D96570"]] } }], fill: "none", label: "Gemini" },

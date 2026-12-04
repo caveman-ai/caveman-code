@@ -1,4 +1,4 @@
-// ), packages/provider-opencode/src/server/openCode2Catalog.test.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-opencode/src/server/openCode2Catalog.test.ts @ 13aa882c22.
 import { assert, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";

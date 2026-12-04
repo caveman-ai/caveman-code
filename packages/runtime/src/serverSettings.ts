@@ -1,5 +1,5 @@
-// ), apps/server/src/serverSettings.ts @ ab3a3cd1.
-// Ports upstream ee81ea4ce8 (#27044) and 97e35bcf23 (#27115): checked secret provider writes.
+// Ported from T3 Code (MIT), apps/server/src/serverSettings.ts @ ab3a3cd1.
+// Ports T3 Code ee81ea4ce8 (#27044) and 97e35bcf23 (#27115): checked secret provider writes.
 /**
  * ServerSettings - Server-authoritative settings service.
  *
@@ -164,7 +164,7 @@ export function redactServerSettingsForClient(settings: ServerSettings): ServerS
   return { ...redacted, secretProviders: withoutUnknownSecretProviderConfigs(redacted) };
 }
 
-// Ports upstream ee81ea4ce8 (#27044): a newer kind's config may hold credentials this build cannot
+// Ports T3 Code ee81ea4ce8 (#27044): a newer kind's config may hold credentials this build cannot
 // recognize, so it never leaves the server.
 function withoutUnknownSecretProviderConfigs(
   settings: ServerSettings,
@@ -178,7 +178,7 @@ function withoutUnknownSecretProviderConfigs(
   ) as ServerSettings["secretProviders"];
 }
 
-// Ports upstream 97e35bcf23 (#27115): rejects a kind this server has not loaded rather than storing
+// Ports T3 Code 97e35bcf23 (#27115): rejects a kind this server has not loaded rather than storing
 // a config it cannot check. The patch schema checks it too; this holds for callers that skip it.
 function ensureSecretProviderWritesAllowed(
   patch: ServerSettingsPatch,

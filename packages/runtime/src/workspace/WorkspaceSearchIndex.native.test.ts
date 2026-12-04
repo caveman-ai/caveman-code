@@ -1,4 +1,4 @@
-// ), apps/server/src/workspace/WorkspaceSearchIndex.native.test.ts @ 6e5322b6cf.
+// Ported from T3 Code (MIT), apps/server/src/workspace/WorkspaceSearchIndex.native.test.ts @ 6e5322b6cf.
 import * as NodeModule from "node:module";
 import type { Result } from "@ff-labs/fff-node";
 import * as NodeServices from "@effect/platform-node/NodeServices";

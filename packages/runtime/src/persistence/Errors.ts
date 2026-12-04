@@ -1,4 +1,4 @@
-// ), apps/server/src/persistence/Errors.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/persistence/Errors.ts @ ab3a3cd1.
 import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 import * as SchemaIssue from "effect/SchemaIssue";

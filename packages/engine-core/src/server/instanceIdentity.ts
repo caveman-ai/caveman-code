@@ -1,4 +1,4 @@
-// ), packages/provider-core/src/server/instanceIdentity.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/provider-core/src/server/instanceIdentity.ts @ ab3a3cd1.
 import type { ProviderDriverKind, ServerProvider } from "@caveman-app/protocol";
 
 import type { ProviderInstance } from "@caveman-app/engine-core/server/driver";

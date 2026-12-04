@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/CodexThreadRevert.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/provider/CodexThreadRevert.ts @ ab3a3cd1.
 import type * as CodexSchema from "@caveman-app/codex-app-server/schema";
 import type * as CodexClient from "@caveman-app/codex-app-server/client";
 import * as CodexErrors from "@caveman-app/codex-app-server/errors";

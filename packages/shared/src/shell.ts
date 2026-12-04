@@ -1,4 +1,4 @@
-// ), packages/shared/src/shell.ts @ ab3a3cd1; perf from 7f63b10275.
+// Ported from T3 Code (MIT), packages/shared/src/shell.ts @ ab3a3cd1; perf from 7f63b10275.
 // @effect-diagnostics nodeBuiltinImport:off
 import * as NodeOS from "node:os";
 import * as NodePath from "node:path";

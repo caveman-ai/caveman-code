@@ -1,4 +1,4 @@
-// ), packages/contracts/src/orchestratorMcp.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/contracts/src/orchestratorMcp.ts @ ab3a3cd1.
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

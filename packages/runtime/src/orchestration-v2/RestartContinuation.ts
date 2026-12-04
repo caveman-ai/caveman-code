@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/RestartContinuation.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/RestartContinuation.ts @ ab3a3cd1.
 import { runRanAfter } from "@caveman-app/shared/orchestrationV2ThreadError";
 import { resolveProjectSettings } from "@caveman-app/shared/projectSettings";
 import {

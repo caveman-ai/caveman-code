@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/testkit/fixtures/claude_background_monitor_wake/input.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/testkit/fixtures/claude_background_monitor_wake/input.ts @ ab3a3cd1.
 import { claudeBackgroundWakeResultLabel } from "../../../Adapters/ClaudeAdapterV2.testkit.ts";
 import type { OrchestratorFixtureInput } from "../shared.ts";
 

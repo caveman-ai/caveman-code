@@ -42,7 +42,7 @@ export function chatLink(href: string, root: string | null | undefined): ChatLin
     return { kind: "file", path: workspacePath(path, root), ...(line ? { line } : {}) };
   }
   // `~/…` is the home folder, never a folder named `~` in the chat's: it opens when it lands inside the chat's
- // folder (home inferred from the folder's own path, upstream rule) and, like any other host path, not otherwise (T3 #20950).
+  // folder (home inferred from the folder's own path, T3's rule) and, like any other host path, not otherwise (T3 #20950).
   const absolute = /^~[\\/]/.test(path) ? (root ? resolvePathLinkTarget(path.replace(/^~\\/, "~/"), root) : null) : path;
   if (absolute === null || /^~[\\/]/.test(absolute)) return null;
   let relative = path;

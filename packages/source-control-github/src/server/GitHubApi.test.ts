@@ -1,4 +1,4 @@
-// ), packages/source-control-github/src/server/GitHubApi.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/source-control-github/src/server/GitHubApi.test.ts @ ab3a3cd1.
 import { assert, describe, expect, it } from "@effect/vitest";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as Effect from "effect/Effect";

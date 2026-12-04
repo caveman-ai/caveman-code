@@ -3,7 +3,7 @@
 // document, so ⌘K, ⌘T, ⌘⇧B, ⌘⌥B or the browser bar's ⌘L, ⌘[ and ⌘] did
 // nothing once the person clicked into the page. Main stops the app's chords
 // in the guest and replays them in the app's page, where its handlers run as
-// for any key press (upstream forwards its keybindings from previews the same
+// for any key press (T3 Code forwards its keybindings from previews the same
 // way: preview/Manager.ts setForwardedShortcuts). Every other key, bare keys
 // included, stays the page's. Electron-free, so it tests without Electron.
 

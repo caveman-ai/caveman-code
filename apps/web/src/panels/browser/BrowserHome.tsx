@@ -1,4 +1,4 @@
-// ), apps/web/src/components/preview/PreviewEmptyState.tsx,
+// Ported from T3 Code (MIT), apps/web/src/components/preview/PreviewEmptyState.tsx,
 // PreviewLocalServerCard.tsx, PreviewRecentUrlCard.tsx, PreviewUnreachable.tsx
 // and apps/web/src/components/ui/discovery-list.tsx @ ab3a3cd1.
 // What a browser tab shows with no page (the computer's local servers and the

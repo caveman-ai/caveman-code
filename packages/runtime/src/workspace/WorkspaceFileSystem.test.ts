@@ -1,4 +1,4 @@
-// ), apps/server/src/workspace/WorkspaceFileSystem.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/workspace/WorkspaceFileSystem.test.ts @ ab3a3cd1.
 // @effect-diagnostics nodeBuiltinImport:off - FileSystem cannot create a FIFO.
 import * as NodeChildProcess from "node:child_process";
 

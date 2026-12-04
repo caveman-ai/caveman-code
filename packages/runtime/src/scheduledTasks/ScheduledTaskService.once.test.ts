@@ -1,5 +1,5 @@
 // One-time runs, missed runs, run counts and repeat anchors through the real service and its scheduler.
-// The first three tests port upstream 4ac97be2b6 (#28104), apps/server/src/scheduledTasks/ScheduledTaskService.interval.test.ts.
+// The first three tests port T3 Code 4ac97be2b6 (#28104), apps/server/src/scheduledTasks/ScheduledTaskService.interval.test.ts.
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import { expect, it } from "@effect/vitest";
 import { ScheduledTaskUpsertInput, ThreadId } from "@caveman-app/protocol";

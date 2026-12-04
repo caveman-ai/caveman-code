@@ -1,4 +1,4 @@
-// ), packages/source-control-core/src/server/discovery.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/source-control-core/src/server/discovery.ts @ ab3a3cd1.
 /**
  * Discovery specs: how each provider reports its CLI or API, and the shared probe that runs them.
  *

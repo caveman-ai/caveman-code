@@ -1,4 +1,4 @@
-// ), apps/server/src/scheduledTasks/webhookTemplate.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/scheduledTasks/webhookTemplate.ts @ ab3a3cd1.
 /**
  * Renders a webhook task's prompt from the request that triggered it. The
  * rendered prompt is the only thing the agent receives, so a user who wants

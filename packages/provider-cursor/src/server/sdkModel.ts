@@ -1,4 +1,4 @@
-// ), packages/provider-cursor/src/server/sdkModel.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-cursor/src/server/sdkModel.ts @ 13aa882c22.
 import type { ModelSelection as CursorSdkModelSelection, ModelParameterValue } from "@cursor/sdk";
 import type { ModelSelection, ServerProviderModel } from "@caveman-app/protocol";
 import { getProviderOptionCurrentValue } from "@caveman-app/shared/model";

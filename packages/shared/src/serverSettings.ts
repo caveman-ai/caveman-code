@@ -1,4 +1,4 @@
-// ), packages/shared/src/serverSettings.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/serverSettings.ts @ ab3a3cd1.
 import type { ModelPreferences } from "@caveman-app/protocol/settings";
 import {
   DEFAULT_MODEL_BY_PROVIDER,

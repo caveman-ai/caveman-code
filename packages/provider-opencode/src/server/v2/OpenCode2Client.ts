@@ -1,4 +1,4 @@
-// ), packages/provider-opencode/src/server/v2/OpenCode2Client.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-opencode/src/server/v2/OpenCode2Client.ts @ 13aa882c22.
 import { OpenCode, type OpenCodeClient } from "@opencode/client/effect";
 import { OpenCodeEvent } from "@opencode/protocol/groups/event";
 import * as Context from "effect/Context";

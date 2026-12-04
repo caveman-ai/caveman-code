@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/testkit/fixtures/muse_subagent_interrupt/input.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/testkit/fixtures/muse_subagent_interrupt/input.ts @ 13aa882c22.
 import type { OrchestratorFixtureInput } from "../shared.ts";
 
 const MUSE_SUBAGENT_INTERRUPT_PROMPT =

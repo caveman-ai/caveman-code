@@ -1,4 +1,4 @@
-// ), apps/server/src/cli/config.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/cli/config.test.ts @ ab3a3cd1.
 // @effect-diagnostics nodeBuiltinImport:off
 import * as NodeChildProcess from "node:child_process";
 import * as NodeEvents from "node:events";

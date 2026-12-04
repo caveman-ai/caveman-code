@@ -615,7 +615,7 @@ export const secretsNotice = (names: ReadonlyArray<string>): string =>
   `Values are hidden from you; they are set as environment variables in every command you run. ` +
   `Refer to them by name and never write their values into files.]`;
 
-// 1Password secret reference syntax (upstream 97e35bcf23, #27115): names outside this charset must be
+// 1Password secret reference syntax (T3 Code 97e35bcf23, #27115): names outside this charset must be
 // written as item ids. It also keeps `{{`, `}}` and line breaks out of the `op inject` template the
 // runtime builds from references.
 const ONE_PASSWORD_NAME = String.raw`[A-Za-z0-9._-](?:[A-Za-z0-9 ._-]*[A-Za-z0-9._-])?`;

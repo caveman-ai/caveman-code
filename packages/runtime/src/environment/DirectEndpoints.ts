@@ -1,4 +1,4 @@
-// ), apps/server/src/environment/DirectEndpoints.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/environment/DirectEndpoints.ts @ ab3a3cd1.
 /**
  * DirectEndpoints - the LAN and tailnet addresses this server listens on now.
  *

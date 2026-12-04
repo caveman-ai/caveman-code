@@ -1,4 +1,4 @@
-// ), apps/server/src/persistence/OrchestrationEventStore.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/persistence/OrchestrationEventStore.ts @ ab3a3cd1.
 /**
  * Historical name for the shared application event store.
  *

@@ -1,4 +1,4 @@
-// ), apps/server/src/cli/app.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/cli/app.ts @ ab3a3cd1.
 // @effect-diagnostics globalTimers:off -- The Node socket client owns its response deadline and clears it on every completion path.
 import * as NodeNet from "node:net";
 import * as NodeOS from "node:os";

@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/ProjectSettingsOverrideSweep.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/provider/ProjectSettingsOverrideSweep.ts @ ab3a3cd1.
 /**
  * Removes `projectSettingsOverrides` entries
  * whose project no longer exists.

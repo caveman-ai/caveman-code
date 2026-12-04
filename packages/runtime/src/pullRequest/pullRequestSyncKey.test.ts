@@ -1,4 +1,4 @@
-// ), apps/server/src/pullRequest/pullRequestSyncKey.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/pullRequest/pullRequestSyncKey.test.ts @ ab3a3cd1.
 import { ProjectId } from "@caveman-app/protocol";
 import { describe, expect, it } from "vitest";
 

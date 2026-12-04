@@ -1,4 +1,4 @@
-// ), apps/desktop/src/preload.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/desktop/src/preload.ts @ ab3a3cd1.
 // Sandboxed, context-isolated preload. It exposes exactly what the web client
 // reads, as typed in src/bridge.ts (CavemanDesktop; the exposed object `satisfies` it): window.cavemanDesktop.runtime, plus
 // onCloseRequest/closeWindow so ⌘W closes a side panel tab before the window,

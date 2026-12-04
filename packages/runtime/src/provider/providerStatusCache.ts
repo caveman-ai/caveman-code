@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/providerStatusCache.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/provider/providerStatusCache.ts @ ab3a3cd1.
 import {
   type ProviderInstanceId,
   type ServerProvider,

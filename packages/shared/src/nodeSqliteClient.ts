@@ -1,4 +1,4 @@
-// ), packages/shared/src/nodeSqliteClient.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/nodeSqliteClient.ts @ ab3a3cd1.
 /**
  * Port of `@effect/sql-sqlite-node` that uses the native `node:sqlite`
  * bindings instead of `better-sqlite3`.

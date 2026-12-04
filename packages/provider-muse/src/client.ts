@@ -1,4 +1,4 @@
-// ), packages/provider-muse/src/client.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-muse/src/client.ts @ 13aa882c22.
 import { ProviderDriverKind } from "@caveman-app/protocol";
 import { defineProviderClient } from "@caveman-app/engine-core/client";
 

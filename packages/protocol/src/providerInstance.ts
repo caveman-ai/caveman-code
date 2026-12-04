@@ -1,4 +1,4 @@
-// ), packages/contracts/src/providerInstance.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/contracts/src/providerInstance.ts @ ab3a3cd1.
 /**
  * Provider-instance contracts.
  *
@@ -104,7 +104,7 @@ export const ProviderInstanceEnvironmentVariableName = TrimmedNonEmptyString.che
 export type ProviderInstanceEnvironmentVariableName =
   typeof ProviderInstanceEnvironmentVariableName.Type;
 
-// Ports upstream 97e35bcf23 (#27115): a variable's value may be a secret provider reference.
+// Ports T3 Code 97e35bcf23 (#27115): a variable's value may be a secret provider reference.
 const ProviderInstanceEnvironmentVariableValue = Schema.Struct({
   name: ProviderInstanceEnvironmentVariableName,
   value: Schema.Union([Schema.String, SecretReference]),

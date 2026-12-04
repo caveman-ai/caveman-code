@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/testkit/ProjectionReplay.ts @ 550c5fa34b.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/testkit/ProjectionReplay.ts @ 550c5fa34b.
 import { ThreadId } from "@caveman-app/protocol";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";

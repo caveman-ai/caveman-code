@@ -56,7 +56,7 @@ export interface ThreadState {
     string,
     {
       status: string;
- /** upstream run ordinal; absent on runs remembered before it was kept. */
+      /** T3's run ordinal; absent on runs remembered before it was kept. */
       ordinal?: number;
       started: boolean;
       done: boolean;
@@ -113,7 +113,7 @@ export interface ThreadState {
   /** Grill rounds asked since the session entered grill mode (grill.ts). */
   grillRound?: number;
   /**
- * Native subagents' own threads (upstream provider-native child threads) -> their subagent item in this
+   * Native subagents' own threads (T3's provider-native child threads) -> their subagent item in this
    * thread and its turn: the daemon journals a child thread's events under that item (daemon.ts).
    */
   native?: Record<string, { item: string; turn?: string }>;
@@ -134,7 +134,7 @@ export interface ThreadState {
    */
   shapes?: Record<string, string>;
   /**
- * Approvals whose engine takes a note with a deny (upstream supportsFeedback, Claude Agent's), by request id: the
+   * Approvals whose engine takes a note with a deny (T3's supportsFeedback, Claude Agent's), by request id: the
    * runtime request comes just before its turn item, whose ask.user then says so. Dropped once it is answered.
    */
   feedback?: Record<string, true>;
@@ -186,7 +186,7 @@ export interface GeneratedMessage {
   readonly builders_result?: BuildersResult;
 }
 
-/** How a user message reached the engine, from upstream input intent: steered into a running turn, or a queued turn sent on. */
+/** How a user message reached the engine, from T3's input intent: steered into a running turn, or a queued turn sent on. */
 export const deliveryOf = (intent: string | undefined): "steer" | "queue" | undefined =>
   intent === "steer" || intent === "promoted_queued_to_steer" ? "steer" : intent === "queued_turn" ? "queue" : undefined;
 
@@ -383,7 +383,7 @@ const LIMIT_TEXT = /^\s*You(?:'|’)ve hit your\b[^\n]*\blimit\b/i;
 export function threadActivity(state: ThreadState): "working" | "needs_input" | "failed" | "idle" {
   if (Object.values(state.asks).includes("open")) return "needs_input";
   const runs = Object.values(state.runs);
- // A held input waits for the person, as upstream own activity reads it: a chat stopped with inputs queued is not working.
+  // A held input waits for the person, as T3's own activity reads it: a chat stopped with inputs queued is not working.
   if (runs.some((run) => ACTIVE_RUN.has(run.status) && !(run.status === "queued" && run.held))) return "working";
   // Runs keep the order they started in (their ids are never integer-like keys).
   return runs.filter((run) => run.done).at(-1)?.status === "failed" ? "failed" : "idle";
@@ -664,7 +664,7 @@ export function projectEvent(
     }
     case "message.updated": {
       const message = event.payload;
- // An automatic delivery (a delegated task's result, a background wake) is upstream notification item, never the
+      // An automatic delivery (a delegated task's result, a background wake) is T3's notification item, never the
       // person's bubble: closing it here keeps a user_message item for it from being emitted. Peer and scheduled messages show.
       const automatic = message.delegatedCompletion !== undefined || message.notification !== undefined;
       if (message.role === "user" && automatic && message.senderThreadId === undefined && message.scheduledTaskId === undefined) state.closed[message.id] = true;
@@ -714,7 +714,7 @@ export function projectEvent(
         const senderThreadId = item.senderThreadId ?? ctx.sentBy?.(item.messageId);
         const from = senderThreadId === undefined ? undefined : ctx.sender?.(senderThreadId);
         const delivery = deliveryOf(item.inputIntent);
- // A scheduled task's prompt: which task sent it (upstream #22638), its title looked up with this event too.
+        // A scheduled task's prompt: which task sent it (T3's #22638), its title looked up with this event too.
         const title = item.scheduledTaskId === undefined ? undefined : ctx.scheduledTask?.(item.scheduledTaskId);
         const scheduled = item.scheduledTaskId === undefined ? undefined : { task_id: item.scheduledTaskId, ...(title ? { title } : {}) };
         const generated = ctx.generated?.(item.messageId);
@@ -724,7 +724,7 @@ export function projectEvent(
         break;
       }
       if (item.type === "assistant_message") {
- // Codex streams an answer only on its turn item (upstream clients read streaming text there) and sends the
+        // Codex streams an answer only on its turn item (T3's clients read streaming text there) and sends the
         // message once, finished. Its text streams as message.delta under the message's id, sharing what was sent
         // with message.updated, so an engine that streams on both sends each piece once; message.done still closes it.
         const id = item.messageId;
@@ -895,7 +895,7 @@ export function projectEvent(
         break;
       }
       if (item.type === "secret_request") {
- // upstream request_secret: a card the client answers by storing the value (secret.set), never in the session.
+        // T3's request_secret: a card the client answers by storing the value (secret.set), never in the session.
         if (item.secretStatus === "pending" && !state.asks[item.id] && ctx.repo !== undefined) {
           state.asks[item.id] = "open";
           push(
@@ -1052,7 +1052,7 @@ export function projectEvent(
       if (checkpoint.runId === null || checkpoint.status !== "ready") break;
       // What the turn itself wrote (T3 left out what a pull or rebase in it brought): its Changes card.
       const files = checkpoint.files.map((f) => ({ path: f.path, additions: f.additions, deletions: f.deletions }));
- // A huge turn's list is a prefix on the wire (upstream #27110); its totals cover every file.
+      // A huge turn's list is a prefix on the wire (T3's #27110); its totals cover every file.
       const total = checkpoint.filesTotal;
       push(
         "checkpoint.created",

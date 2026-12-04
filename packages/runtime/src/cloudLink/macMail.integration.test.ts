@@ -202,7 +202,7 @@ test("a chat on one Mac asks a chat on another of the person's Macs; it runs as 
   await until(() => notes(other).some((n) => /signed for another chat/.test(n.body ?? "")), 30_000);
   expect(said(other, "user")).not.toContain("Only for the helper");
 
- // Modes (upstream thread_send rule: nothing a chat writes reaches broader modes than its own). A chat on A that asks
+  // Modes (T3's thread_send rule: nothing a chat writes reaches broader modes than its own). A chat on A that asks
   // for approvals mails B's chat, which runs with full access: B refuses it, and the asker gets a status line.
   const careful = await chat(cloud, a, "Careful", "ask");
   const narrow = await send(a, { from: careful, to: onB, text: "Run with less", key: "narrow", ask: true, runtimeMode: "approval-required" });
@@ -375,7 +375,7 @@ test("an answer nobody asked for is mail like any other: into a broader chat it 
   expect(said(wide, "user").some((t) => t.includes("Unasked answer") || t.includes("answered, but"))).toBe(false);
   expect(turnsDone(wide)).toBe(turnsA);
 
- // A's chat asks B's: the answer comes as word that it is there (upstream rule); a second answer to the same ask does not.
+  // A's chat asks B's: the answer comes as word that it is there (T3's rule); a second answer to the same ask does not.
   const asked = (await send(a, { from: wide, to: strict, text: "Summarize for me", key: "ask-strict", ask: true }))!.id;
   await until(() => said(wide, "user").some((t) => t.includes("can't be delivered to a chat with broader permissions")), 90_000);
   const delivered = said(wide, "user").length;

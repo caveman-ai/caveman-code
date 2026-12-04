@@ -316,7 +316,7 @@ test("an engine that starts before the projector adopted its thread waits for it
         const before = Date.now();
         const sharedEnv = yield* threadWorkspaceEnv(store, "thread-child");
         const waited = Date.now() - before;
- // T3 gave it a worktree of its own, and the record has not followed yet: upstream row says where it works.
+        // T3 gave it a worktree of its own, and the record has not followed yet: T3's row says where it works.
         yield* thread("thread-child", {
           lineage: { parentThreadId: "thread-lead", relationshipToParent: "subagent" },
           creationSource: "mcp",
@@ -331,7 +331,7 @@ test("an engine that starts before the projector adopted its thread waits for it
         yield* later(record("step", mine, { delegated: true, run: "r_engine" }));
         const stepEnv = yield* threadWorkspaceEnv(store, "thread-step");
 
- // Neither a workspace nor about to be one: upstream own thread, and a native subagent's (its lead's transcript holds it).
+        // Neither a workspace nor about to be one: T3's own thread, and a native subagent's (its lead's transcript holds it).
         yield* thread("thread-native", {
           lineage: { parentThreadId: "thread-lead", relationshipToParent: "subagent" },
           creationSource: "provider",

@@ -1,4 +1,4 @@
-// ), packages/contracts/src/project.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/contracts/src/project.ts @ ab3a3cd1.
 import * as Schema from "effect/Schema";
 import * as SchemaTransformation from "effect/SchemaTransformation";
 import { RepositoryIdentity, ThreadEnvMode } from "./environment.ts";

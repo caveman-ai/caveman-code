@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/providerInstallation.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), apps/server/src/provider/providerInstallation.ts @ 13aa882c22.
 // Antigravity only: Caveman Code runs the user's installed CLIs and downloads no
 // engine, except Antigravity's ACP server, which Google ships only as a managed
 // release (antigravityRelease.ts pins its URL and SHA-256). It downloads only

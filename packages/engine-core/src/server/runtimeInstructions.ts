@@ -1,4 +1,4 @@
-// ), packages/provider-core/src/server/runtimeInstructions.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/provider-core/src/server/runtimeInstructions.ts @ ab3a3cd1.
 /**
  * Every engine's: work lands through a pull request, as T3, Codex and Claude land it (never a merge into the person's
  * own checkout, which nothing pushes); register each pull request with its thread (which also starts its review

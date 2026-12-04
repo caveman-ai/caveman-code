@@ -11,7 +11,7 @@
 // tool cards and its chats' moments (the Chief's). A reply withdrawn as
 // empty (a steer cut it off; the engine answers again) shows nothing.
 // Subagents started with only work between them are one
-// group (upstream subagent group), at the first one's place. Notes memory recalled for the agent fold with its work.
+// group (T3 Code's subagent group), at the first one's place. Notes memory recalled for the agent fold with its work.
 // As in Codex, a thought shows only while it streams: once settled it is gone,
 // unless tool calls sit beside it (then it opens with them).
 import type { ToolItem, TranscriptItem } from "../../state/transcript-model.ts";

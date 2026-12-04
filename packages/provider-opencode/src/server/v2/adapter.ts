@@ -1,4 +1,4 @@
-// ), packages/provider-opencode/src/server/v2/adapter.ts @ 13aa882c22; perf from 73e5d5bd76.
+// Ported from T3 Code (MIT), packages/provider-opencode/src/server/v2/adapter.ts @ 13aa882c22; perf from 73e5d5bd76.
 import * as NodeURL from "node:url";
 
 import {
@@ -232,7 +232,7 @@ interface ActiveTurn {
   awaitingStart: boolean;
   /**
    * Set once the turn is sent as a slash command, until OpenCode names its message:
- * `session.command` takes no id of upstream, so fork and rollback cut at the id OpenCode gives it.
+   * `session.command` takes no id of T3's, so fork and rollback cut at the id OpenCode gives it.
    */
   unnamedCommand: boolean;
   /**
@@ -1793,7 +1793,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
     });
 
     /**
- * upstream own answers are only forgotten: the orchestrator already recorded them.
+     * T3's own answers are only forgotten: the orchestrator already recorded them.
      */
     const settleRequest = Effect.fnUntraced(function* (
       entry: PendingRequest,
@@ -3038,7 +3038,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
 
     /**
      * Clears a staged revert and waits out the empty execution `clear` runs,
- * which is no turn of upstream. 2.0.18 wakes the session after every clear,
+     * which is no turn of T3's. 2.0.18 wakes the session after every clear,
      * with or without a stage (seen live), so that execution always comes.
      */
     const clearRevert = Effect.fnUntraced(function* (sessionId: string) {
@@ -3157,7 +3157,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
 
     const promptFiles = Effect.fnUntraced(function* (attachments: ReadonlyArray<ChatAttachment>) {
       const files: Array<{ uri: string; name: string }> = [];
- // An external server may not share upstream attachment directory.
+      // An external server may not share T3's attachment directory.
       if (connection.external) return files;
       for (const attachment of attachments) {
         if (!isProviderNativeImageAttachment(attachment)) continue;
@@ -3510,7 +3510,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
           Effect.orElseSucceed(() => []),
         );
         if (commands.some((entry) => entry.name === command.name)) {
- // `session.command` takes no id of upstream and its answer carries none,
+          // `session.command` takes no id of T3's and its answer carries none,
           // so the turn remembers where the history stood before it.
           const newest = yield* client.message.list({ sessionID, order: "desc", limit: 1 });
           turn.before = newest.data[0]?.id ?? null;

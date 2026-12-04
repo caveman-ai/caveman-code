@@ -1,4 +1,4 @@
-// ), packages/shared/src/threadSearch.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/threadSearch.ts @ ab3a3cd1.
 interface ThreadSearchTextPart {
   readonly text: string;
   readonly highlighted: boolean;

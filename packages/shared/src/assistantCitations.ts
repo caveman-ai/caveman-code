@@ -1,4 +1,4 @@
-// ), packages/shared/src/assistantCitations.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/assistantCitations.ts @ ab3a3cd1.
 import {
   ASSISTANT_CITATION_MAX_COMMENT_LENGTH,
   ASSISTANT_CITATION_MAX_TEXT_LENGTH,

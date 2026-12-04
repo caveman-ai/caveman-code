@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/Drivers/ClaudeExecutable.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/provider/Drivers/ClaudeExecutable.ts @ ab3a3cd1.
 // @effect-diagnostics nodeBuiltinImport:off
 import * as NodeFS from "node:fs";
 import * as NodePath from "node:path";

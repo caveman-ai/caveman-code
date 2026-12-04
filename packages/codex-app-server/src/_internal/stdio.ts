@@ -1,4 +1,4 @@
-// ), packages/effect-codex-app-server/src/_internal/stdio.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/effect-codex-app-server/src/_internal/stdio.ts @ ab3a3cd1.
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Queue from "effect/Queue";

@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/ProjectionMaintenance.test.ts @ 550c5fa34b.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/ProjectionMaintenance.test.ts @ 550c5fa34b.
 import { assert, it } from "@effect/vitest";
 import {
   EventId,

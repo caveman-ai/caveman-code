@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/testkit/fixtures/subagent_v2_approval/input.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/testkit/fixtures/subagent_v2_approval/input.ts @ ab3a3cd1.
 import { SUBAGENT_V2_APPROVAL_PROMPT, type OrchestratorFixtureInput } from "../shared.ts";
 
 export const SUBAGENT_APPROVAL_PENDING_SHELL_KEY = "subagent-approval-pending";

@@ -1,4 +1,4 @@
-// ), apps/server/src/environmentTheme.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/environmentTheme.test.ts @ ab3a3cd1.
 import { EnvironmentThemeFile } from "@caveman-app/protocol";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";

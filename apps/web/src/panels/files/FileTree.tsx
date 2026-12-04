@@ -3,7 +3,7 @@
 // past 400), with tree semantics and the keyboard of a native tree. Ignored
 // entries are dimmed, the open file is outlined, folders expand in place with
 // a guide line per level, files carry their language's coloured mark (the
-// same Pierre set as upstream tree). Searching swaps the rows for fs.search's matches.
+// same Pierre set as T3's tree). Searching swaps the rows for fs.search's matches.
 // The look , apps/web/src/components/
 // files/FileBrowserPanel.tsx, pierre-tree-theme.ts @ ab3a3cd1); the tree is ours.
 

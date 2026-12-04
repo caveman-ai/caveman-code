@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/AntigravityProvider.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), apps/server/src/provider/AntigravityProvider.ts @ 13aa882c22.
 import {
   ANTIGRAVITY_DEFAULT_MODEL,
   ProviderDriverKind,

@@ -1,4 +1,4 @@
-// One chat's feed (DECISIONS.md O9, "Thread, exactly"; upstream ThreadFeed): a virtualized list of turns that opens at
+// One chat's feed (DECISIONS.md O9, "Thread, exactly"; T3 Code's ThreadFeed): a virtualized list of turns that opens at
 // the latest one, already at its end, with "⌃ Earlier · 6 turns" above it; scrolling to the top pages earlier turns in
 // without moving what you're reading. The list stays unseen until it has landed, so the first frame is the latest turn.
 //

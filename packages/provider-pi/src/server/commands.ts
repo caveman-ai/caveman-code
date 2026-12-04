@@ -1,4 +1,4 @@
-// ), packages/provider-pi/src/server/commands.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-pi/src/server/commands.ts @ 13aa882c22.
 import { type ServerProviderSkill, type ServerProviderSlashCommand } from "@caveman-app/protocol";
 import * as Predicate from "effect/Predicate";
 

@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/ProviderTurnTokenUsage.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/ProviderTurnTokenUsage.test.ts @ ab3a3cd1.
 import {
   NodeId,
   type OrchestrationV2ProviderTurn,

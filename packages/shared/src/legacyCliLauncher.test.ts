@@ -1,4 +1,4 @@
-// ), packages/shared/src/legacyCliLauncher.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/legacyCliLauncher.test.ts @ ab3a3cd1.
 // @effect-diagnostics nodeBuiltinImport:off - Exercises real Node IPC and process signals.
 import * as NodeChildProcess from "node:child_process";
 import * as NodeEvents from "node:events";

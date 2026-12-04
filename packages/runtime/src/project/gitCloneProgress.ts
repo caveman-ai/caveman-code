@@ -1,4 +1,4 @@
-// ), apps/server/src/project/gitCloneProgress.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/project/gitCloneProgress.ts @ ab3a3cd1.
 import type { ProjectCloneStage } from "@caveman-app/protocol";
 
 export interface GitCloneProgressLine {

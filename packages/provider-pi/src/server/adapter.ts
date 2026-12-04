@@ -1,4 +1,4 @@
-// ), packages/provider-pi/src/server/adapter.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-pi/src/server/adapter.ts @ 13aa882c22.
 import * as HostProcess from "@caveman-app/shared/HostProcess";
 import { AgentScope } from "@caveman-app/shared/AgentScope";
 import { getModelSelectionStringOptionValue } from "@caveman-app/shared/model";

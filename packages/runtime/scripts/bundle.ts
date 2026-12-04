@@ -1,4 +1,4 @@
-// ), apps/server/vite.config.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/vite.config.ts @ ab3a3cd1.
 // Its `vp pack` block, plus scripts/lib/cli-external-packages.ts (the external list and the inlined
 // scan) and the runtime-external staging from scripts/build-desktop-artifact.ts.
 //
@@ -41,7 +41,7 @@ const webDist = path.resolve(runtimeDir, "../../apps/web/dist");
 /**
  * Packages the bundle must NOT inline, matched as prefixes. Native addons, the
  * loaders that dlopen them by real path, and packages that read files beside
- * themselves; upstream reasons, per entry, are in its cli-external-packages.ts.
+ * themselves; T3's reasons, per entry, are in its cli-external-packages.ts.
  */
 export const RUNTIME_EXTERNAL_PREFIXES = [
  // Cursor ships computed Webpack imports and platform helper packages (provider-native sdk.ts).
@@ -501,12 +501,12 @@ export async function bundleRuntime(
     schema: 1,
     version,
     entry: "bin.mjs",
- // upstream apps/server engines range.
+    // T3's apps/server engines range.
     node: "^22.16 || ^23.11 || >=24.10",
     platform: `${process.platform}-${process.arch}`,
     // The runtime loads node-pty, fff and Playwright through createRequire, which
     // the bundler never sees, so the declared dependencies count as roots too
- // (upstream selectCliRuntimeExternalDependencies).
+    // (T3's selectCliRuntimeExternalDependencies).
     externals: stageExternals(
       [...new Map([...declaredExternals().map((name) => [name, runtimeDir] as const), ...externalRoots])].sort(([a], [b]) =>
         a.localeCompare(b),

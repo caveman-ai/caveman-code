@@ -1,4 +1,4 @@
-// ), packages/shared/src/threadFindText.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/threadFindText.test.ts @ ab3a3cd1.
 import { EnvironmentId, MessageId, ThreadId } from "@caveman-app/protocol";
 import { expect, it } from "vitest";
 import { serializeAssistantCitation } from "./assistantCitations.ts";

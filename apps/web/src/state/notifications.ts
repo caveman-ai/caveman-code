@@ -3,7 +3,7 @@
 // reply and a Chief's item that waits on you. Shown only while the app is in the
 // background; the inbox and the sidebar already say it in the foreground. The
 // desktop's Dock badge counts what was posted since the app was last in front.
-// Modelled on upstream ThreadNotificationCoordinator.
+// Modelled on T3 Code's ThreadNotificationCoordinator.
 
 import type { Client } from "@caveman-app/session-protocol/client";
 import type { ChiefItem, Settings, Workspace } from "@caveman-app/session-protocol";

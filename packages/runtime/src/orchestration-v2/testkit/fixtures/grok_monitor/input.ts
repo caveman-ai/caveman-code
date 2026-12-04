@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/testkit/fixtures/grok_monitor/input.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/testkit/fixtures/grok_monitor/input.ts @ 13aa882c22.
 import type { OrchestratorFixtureInput } from "../shared.ts";
 
 export const GROK_MONITOR_TICKS = ["tick 1", "tick 2", "tick 3"] as const;

@@ -1,4 +1,4 @@
-// ), packages/provider-muse/src/testing.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-muse/src/testing.ts @ 13aa882c22.
 export {
   makeMuseEnvironment,
   museInitializeParams,

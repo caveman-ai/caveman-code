@@ -1,4 +1,4 @@
-// ), apps/server/src/vcs/VcsProcess.ts @ ab3a3cd1; perf from 67e05acf81, 55ba1baa55.
+// Ported from T3 Code (MIT), apps/server/src/vcs/VcsProcess.ts @ ab3a3cd1; perf from 67e05acf81, 55ba1baa55.
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";

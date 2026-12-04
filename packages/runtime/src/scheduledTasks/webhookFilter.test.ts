@@ -1,4 +1,4 @@
-// ), apps/server/src/scheduledTasks/webhookFilter.test.ts @ 0c85b0d997.
+// Ported from T3 Code (MIT), apps/server/src/scheduledTasks/webhookFilter.test.ts @ 0c85b0d997.
 import { assert, describe, it } from "@effect/vitest";
 import type { ScheduledTaskWebhookFilter } from "@caveman-app/protocol";
 

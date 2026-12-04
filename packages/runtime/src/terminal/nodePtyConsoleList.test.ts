@@ -1,4 +1,4 @@
-// ), apps/server/src/terminal/nodePtyConsoleList.test.ts @ 47d98aca3a.
+// Ported from T3 Code (MIT), apps/server/src/terminal/nodePtyConsoleList.test.ts @ 47d98aca3a.
 import * as NodeEvents from "node:events";
 import * as NodeModule from "node:module";
 

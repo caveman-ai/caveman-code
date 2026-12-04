@@ -13,7 +13,9 @@ const shared = {
   bundle: true,
   platform: "node",
   target: "node24",
-  banner: { js: "/*! Includes code from T3 Code (MIT), see THIRD_PARTY_NOTICES.md */" },
+  banner: {
+    js: "/*! Includes code from T3 Code (MIT) and MonoCode (MIT); see NOTICE and THIRD_PARTY_NOTICES.md */",
+  },
   logLevel: "warning",
 };
 
@@ -21,7 +23,14 @@ await build({
   ...shared,
   // crash-reports: Sentry (src/crashReports.ts) in a file of its own, which main.ts requires only where crash reports
   // start, so the main bundle every launch parses does not carry it.
-  entryPoints: { main: "src/main.ts", preload: "src/preload.ts", "capture-preload": "src/capture-preload.ts", "computer-guide-preload": "src/computer-guide-preload.ts", "notch-preload": "src/notch-preload.ts", "crash-reports": "src/crashReports.ts" },
+  entryPoints: {
+    main: "src/main.ts",
+    preload: "src/preload.ts",
+    "capture-preload": "src/capture-preload.ts",
+    "computer-guide-preload": "src/computer-guide-preload.ts",
+    "notch-preload": "src/notch-preload.ts",
+    "crash-reports": "src/crashReports.ts",
+  },
   outExtension: { ".js": ".cjs" },
   format: "cjs",
   external: ["electron"],
@@ -35,4 +44,6 @@ await build({
   outExtension: { ".js": ".mjs" },
   format: "esm",
 });
-console.log("built apps/desktop/dist-electron/{main,preload,capture-preload,computer-guide-preload,notch-preload,crash-reports}.cjs and serverCompileCache.mjs");
+console.log(
+  "built apps/desktop/dist-electron/{main,preload,capture-preload,computer-guide-preload,notch-preload,crash-reports}.cjs and serverCompileCache.mjs",
+);

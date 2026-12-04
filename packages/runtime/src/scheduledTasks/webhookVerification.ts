@@ -1,4 +1,4 @@
-// ), apps/server/src/scheduledTasks/webhookVerification.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/scheduledTasks/webhookVerification.ts @ ab3a3cd1.
 // @effect-diagnostics-next-line nodeBuiltinImport:off -- Effect's Crypto has no createHmac or timingSafeEqual.
 import * as NodeCrypto from "node:crypto";
 

@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/testkit/CommandOutputRecorder.ts @ a5d97921f6.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/testkit/CommandOutputRecorder.ts @ a5d97921f6.
 import type { TurnItemId } from "@caveman-app/protocol";
 import {
   appendTerminalOutput,

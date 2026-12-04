@@ -1,4 +1,4 @@
-// ), apps/server/src/persistence/Migrations/073_ActiveTurnItemIndexes.ts @ 624e70ecdd (ours is 072).
+// Ported from T3 Code (MIT), apps/server/src/persistence/Migrations/073_ActiveTurnItemIndexes.ts @ 624e70ecdd (ours is 072).
 import * as Effect from "effect/Effect";
 import * as SqlClient from "effect/sql/SqlClient";
 

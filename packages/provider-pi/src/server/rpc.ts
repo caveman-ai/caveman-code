@@ -1,4 +1,4 @@
-// ), packages/provider-pi/src/server/rpc.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-pi/src/server/rpc.ts @ 13aa882c22.
 /**
  * Framing follows Pi's spec: LF-delimited only, with a trailing `\r` stripped.
  * Lines are split manually (never with `readline`, which also splits on

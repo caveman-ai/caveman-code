@@ -1,4 +1,4 @@
-// upstream client rules for done, snooze and pin (threadSettled.ts), on Workspace.inbox.
+// T3 Code's client rules for done, snooze and pin (threadSettled.ts), on Workspace.inbox.
 import { expect, test } from "vitest";
 import type { SnoozeOption } from "@caveman-app/session-protocol";
 import {
@@ -144,7 +144,7 @@ test("snooze presets, a custom time and the wake label", () => {
   expect(wakeLabel("2026-10-20T11:00:00Z", NOW)).toBe("now");
 });
 
-// upstream snooze preset tests (#26208), on our menu.
+// T3 Code's snooze preset tests (#26208), on our menu.
 const at = (y: number, m: number, d: number, h = 0, min = 0) => new Date(y, m - 1, d, h, min);
 const time = (d: Date) => `${d.getHours()}:${String(d.getMinutes()).padStart(2, "0")}`;
 const menu = (now: Date, options?: ReadonlyArray<SnoozeOption>) => snoozePresets(now, options, time).map((p) => `${p.label} ${p.when}`);

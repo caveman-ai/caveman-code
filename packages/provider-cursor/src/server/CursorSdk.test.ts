@@ -1,4 +1,4 @@
-// ), packages/provider-cursor/src/server/CursorSdk.test.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-cursor/src/server/CursorSdk.test.ts @ 13aa882c22.
 // @effect-diagnostics nodeBuiltinImport:off globalTimers:off -- The probe is a plain Node child; this deadline kills it if it hangs.
 import * as NodeChildProcess from "node:child_process";
 import { describe, expect, it } from "vitest";

@@ -48,7 +48,7 @@ pnpm --filter @caveman-app/desktop icon         # resources/icon.{svg,png,icns,i
   children (plugin launcher, ACP bridge) re-run `process.execPath`, which is
   that Node. `CAVEMAN_RUNTIME_ENTRY` overrides the entry in development, and in
   a packaged build only under `--smoke-test` (still on the bundled Node).
-- Bootstrap: one JSON line on fd 3, upstream `DesktopBackendBootstrap`
+- Bootstrap: one JSON line on fd 3, T3's `DesktopBackendBootstrap`
   (`@caveman-app/protocol`): `{mode: "desktop", noBrowser: true, host:
   "127.0.0.1", port, t3Home?, desktopBootstrapToken, tailscaleServeEnabled:
   false, tailscaleServePort: 443}`. The port is free and chosen by the desktop.
@@ -225,7 +225,7 @@ terminal) whose `server-runtime.json` names another build, the log and
 Settings > General say so; that runtime is never signalled or stopped.
 
 The packaged macOS runtime starts from prepared V8 bytecode
-(`src/serverCompileCache.ts`, upstream prepared server cache): `package.mjs`
+(`src/serverCompileCache.ts`, T3's prepared server cache): `package.mjs`
 compiles the runtime's start with the bundled Node before signing, into
 `runtime/compile-cache`, and the app starts the runtime with
 `--import=runtime/serverCompileCache.mjs`, which links those files into a

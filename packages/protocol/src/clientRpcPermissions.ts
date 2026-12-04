@@ -1,4 +1,4 @@
-// ), packages/contracts/src/clientRpcPermissions.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/contracts/src/clientRpcPermissions.ts @ ab3a3cd1.
 import * as Schema from "effect/Schema";
 import { GitPreparePullRequestThreadInput } from "./git.ts";
 import {

@@ -1,4 +1,4 @@
-// ), apps/server/src/mcp/toolkits/previewControls/handlers.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/mcp/toolkits/previewControls/handlers.ts @ ab3a3cd1.
 import * as Effect from "effect/Effect";
 import * as Preview from "../../../preview/Manager.ts";
 import { requireThreadMcpCapability } from "../../McpInvocationContext.ts";

@@ -1,4 +1,4 @@
-// ), packages/shared/src/usageLimits.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/usageLimits.ts @ ab3a3cd1.
 /**
  * Selection and pace maths for the provider limits view, shared by web and
  * mobile so both agree on which providers show, what "ahead of pace" means,

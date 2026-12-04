@@ -1,4 +1,4 @@
-// upstream dynamic-tool projection returns raw contentItems and prefers MCP structuredContent.
+// T3's dynamic-tool projection returns raw contentItems and prefers MCP structuredContent.
 // Capture imagegen content at the adapter boundary, before either can lose its images
 // to the ordinary wire compactor. No changes to generic tool/detail image transport.
 import * as fs from "node:fs/promises";

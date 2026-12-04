@@ -1,4 +1,4 @@
-// ), packages/source-control-github/src/server/githubStackActions.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/source-control-github/src/server/githubStackActions.test.ts @ ab3a3cd1.
 import { expect, it } from "@effect/vitest";
 import * as Layer from "effect/Layer";
 import * as Effect from "effect/Effect";

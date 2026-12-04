@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/ThreadLiveEventCoalescer.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/ThreadLiveEventCoalescer.ts @ ab3a3cd1.
 import type { OrchestrationV2ThreadStreamItem } from "@caveman-app/protocol";
 import * as Cause from "effect/Cause";
 import * as Deferred from "effect/Deferred";

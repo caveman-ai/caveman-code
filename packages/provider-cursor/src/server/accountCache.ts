@@ -1,4 +1,4 @@
-// ), packages/provider-cursor/src/server/accountCache.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-cursor/src/server/accountCache.ts @ 13aa882c22.
 /**
  * A record's dedupe key carries its timestamp and an occurrence index counted within one fetch. A
  * refetched range therefore replaces every cached record in that range rather than adding to it,

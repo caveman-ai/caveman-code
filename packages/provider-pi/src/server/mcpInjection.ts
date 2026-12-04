@@ -1,4 +1,4 @@
-// ), packages/provider-pi/src/server/mcpInjection.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-pi/src/server/mcpInjection.ts @ 13aa882c22.
 import { tokenizeCliArgs } from "@caveman-app/shared/cliArgs";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";

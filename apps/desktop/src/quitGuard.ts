@@ -43,7 +43,7 @@ export type QuitSignal = (typeof QUIT_SIGNALS)[number];
 /**
  * SIGINT and SIGTERM (Ctrl-C on `pnpm dev`, `kill`, a process manager) quit without the question: nobody is at the
  * window to answer it, and the app stayed open with the dialog up. `quit` runs once, however many signals follow, as
- * upstream quitFromSignal (app/DesktopLifecycle.ts). Not on Windows, where Node only emulates them.
+ * T3 Code's quitFromSignal (app/DesktopLifecycle.ts). Not on Windows, where Node only emulates them.
  */
 export function onQuitSignal(target: { on(signal: QuitSignal, listener: () => void): unknown }, platform: NodeJS.Platform, quit: (signal: QuitSignal) => void): void {
   if (platform === "win32") return;

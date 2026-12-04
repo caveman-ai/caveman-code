@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/ThreadFind.ts @ ab3a3cd1; perf from f3bb914efb, eb1d80c667.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/ThreadFind.ts @ ab3a3cd1; perf from f3bb914efb, eb1d80c667.
 import {
   OrchestrationV2TurnItemJson,
   type OrchestrationV2ProjectedTurnItem,

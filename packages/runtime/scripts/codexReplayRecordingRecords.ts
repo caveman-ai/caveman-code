@@ -1,4 +1,4 @@
-// ), apps/server/scripts/codexReplayRecordingRecords.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/scripts/codexReplayRecordingRecords.ts @ ab3a3cd1.
 const REPLAY_WORKSPACE_PLACEHOLDER = "<workspace>";
 const REPLAY_HOME = "/home/replay-user";
 const REPLAY_CHECKOUT = "/home/replay-user/t3code";

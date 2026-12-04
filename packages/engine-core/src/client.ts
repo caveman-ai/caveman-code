@@ -1,4 +1,4 @@
-// ), packages/provider-core/src/client.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/provider-core/src/client.ts @ ab3a3cd1.
 /**
  * The client half of a provider package.
  *

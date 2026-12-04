@@ -1,4 +1,4 @@
-// ), packages/shared/src/imageDimensions.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/imageDimensions.ts @ ab3a3cd1.
 /**
  * Reads pixel dimensions from the header bytes of a PNG, JPEG, GIF, or WebP
  * file so a client can reserve the exact box before the bytes arrive. Any

@@ -1,5 +1,5 @@
 // One file-change step's recorded change (tool.diff) as Changes files. After
-// upstream toolCallDiff (MIT, apps/web/src/lib/toolCallDiff.ts @ 441a4ebd65):
+// T3 Code's toolCallDiff (MIT, apps/web/src/lib/toolCallDiff.ts @ 441a4ebd65):
 // engines record a full git patch, a bare hunk, or an added or deleted file's
 // content, so each becomes a patch with a header; content an engine sent
 // without any diff is shown as it was recorded. Our files come from our own
@@ -71,7 +71,7 @@ export interface ToolCallDiff {
 
 /**
  * Claude Agent records an Edit or Write as its tool result, JSON: `structuredPatch` hunks with their real line
- * numbers, or a created file's `content`. Read as a patch here (upstream shows that text as it came).
+ * numbers, or a created file's `content`. Read as a patch here (T3 Code shows that text as it came).
  */
 export function claudeResultPatch(text: string, path: string): string | undefined {
   if (!text.trimStart().startsWith("{")) return undefined;

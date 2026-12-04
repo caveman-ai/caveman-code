@@ -1,4 +1,4 @@
-// ), apps/server/src/vcs/GitVcsDriver.test.ts @ ab3a3cd1; perf from 67e05acf81, 55ba1baa55, ce87dc79fb.
+// Ported from T3 Code (MIT), apps/server/src/vcs/GitVcsDriver.test.ts @ ab3a3cd1; perf from 67e05acf81, 55ba1baa55, ce87dc79fb.
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as Cause from "effect/Cause";

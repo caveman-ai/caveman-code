@@ -1,4 +1,4 @@
-// ), apps/server/src/persistence/OrchestrationEventStore.sequence.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/persistence/OrchestrationEventStore.sequence.test.ts @ ab3a3cd1.
 import { CommandId, EventId, ProviderSessionId, ThreadId } from "@caveman-app/protocol";
 import { assert, it } from "@effect/vitest";
 import * as Arr from "effect/Array";

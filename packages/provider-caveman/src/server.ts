@@ -1,4 +1,4 @@
-// ), packages/provider-pi/src/server.ts @ ab3a3cd1 (adapted for the in-process Caveman engine).
+// Ported from T3 Code (MIT), packages/provider-pi/src/server.ts @ ab3a3cd1 (adapted for the in-process Caveman engine).
 /**
  * The Caveman engine's server entry: the driver the runtime registers, the
  * adapter driver for orchestration-v2, and the key store the Settings screen

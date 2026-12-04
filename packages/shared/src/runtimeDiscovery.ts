@@ -78,7 +78,7 @@ export function discoverRuntime(home: string, options: DiscoverOptions = {}): Pu
     const recordedAt = typeof record.startedAt === "string" ? Date.parse(record.startedAt) : Number.NaN;
     if (!Number.isFinite(recordedAt)) return undefined;
     process.kill(pid, 0); // throws when the pid is gone or another user's
- // As upstream serverOwnership: ps reports whole seconds; an unknown start stays trusted.
+    // As T3's serverOwnership: ps reports whole seconds; an unknown start stays trusted.
     const started = (options.startedAt ?? processStartedAt)(pid);
     if (started !== undefined && started > recordedAt + 1_000) return undefined;
     const token = fs.readFileSync(tokenPath, "utf8").trim();

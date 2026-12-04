@@ -1,4 +1,4 @@
-// ), apps/server/src/preview/ServerBrowserStream.test.ts @ ab3a3cd1; perf from 7c68c7dc87.
+// Ported from T3 Code (MIT), apps/server/src/preview/ServerBrowserStream.test.ts @ ab3a3cd1; perf from 7c68c7dc87.
 import * as NodeHttpPlatform from "@effect/platform-node/NodeHttpPlatform";
 import * as NodeHttpServer from "@effect/platform-node/NodeHttpServer";
 import * as NodeServices from "@effect/platform-node/NodeServices";

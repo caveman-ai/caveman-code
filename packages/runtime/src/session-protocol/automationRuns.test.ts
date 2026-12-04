@@ -76,7 +76,7 @@ beforeAll(async () => {
     write: () => Effect.die("unused"),
     changes: Stream.empty,
   });
- // The projector finds an automation's project root in upstream project store, as the runtime layer provides it.
+  // The projector finds an automation's project root in T3's project store, as the runtime layer provides it.
   runtime = await startRuntime(config, "fake-claude", undefined, { provide: Layer.mergeAll(ProjectStore.layer, runner, files) });
   client = connect(runtime.url, runtime.token);
   repo = makeRepo(tempRoot("sp-automation-"), { "README.md": "hi\n" });

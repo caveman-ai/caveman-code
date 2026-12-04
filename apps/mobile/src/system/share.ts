@@ -93,7 +93,7 @@ export function linkOf(href: string): SharedLink | undefined {
 }
 
 /**
- * The words and the link of what came. Texts are joined once each, a blank line between (upstream sharedText); a text that
+ * The words and the link of what came. Texts are joined once each, a blank line between (T3's sharedText); a text that
  * is only an address (Chrome shares a page so) is the link when no link came.
  */
 export function wordsAndLink(payloads: readonly SharePayload[]): Pick<Shared, "text" | "url"> {

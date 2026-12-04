@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/testkit/fixtures/grok_background_bash_fast_wake/input.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/testkit/fixtures/grok_background_bash_fast_wake/input.ts @ 13aa882c22.
 import type { OrchestratorFixtureInput } from "../shared.ts";
 import { GROK_BACKGROUND_BASH_PROMPT } from "../grok_background_bash/input.ts";
 

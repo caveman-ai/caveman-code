@@ -1,4 +1,4 @@
-// ), packages/provider-core/src/server/textGenerationOperations.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/provider-core/src/server/textGenerationOperations.ts @ ab3a3cd1.
 /**
  * The text generation operations every provider shares. A provider supplies a
  * runner that sends one prompt and decodes the reply; prompts, linked source

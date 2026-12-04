@@ -1,4 +1,4 @@
-// ), packages/provider-cursor/src/server/status.test.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-cursor/src/server/status.test.ts @ 13aa882c22.
 import type { SDKModel } from "@cursor/sdk";
 import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";

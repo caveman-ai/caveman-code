@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/legacy/LegacyV1ThreadImporter.test.ts @ ab3a3cd1; perf from 7506aeddc6.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/legacy/LegacyV1ThreadImporter.test.ts @ ab3a3cd1; perf from 7506aeddc6.
 import { assert, it } from "@effect/vitest";
 import {
   ComposerContextId,

@@ -3,13 +3,19 @@ import { Input } from "@caveman-app/ui/components/input";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { Outlet, useLocation, useNavigate } from "react-router";
 import { Greeting } from "../components/Greeting.tsx";
-import { linkEndpoint, useRuntimeClient, useRuntimeSelector, useWebWindow } from "../state/runtime.tsx";
+import {
+  linkEndpoint,
+  useRuntimeClient,
+  useRuntimeSelector,
+  useWebWindow,
+} from "../state/runtime.tsx";
 import { chiefPath } from "../state/chiefs.ts";
 import { useNeedsYouTitle, useWorkspaceNotifications } from "../state/notifications.ts";
 import { signInUrl } from "../state/cloud.ts";
 import { SIGN_IN_LINE } from "../state/sync/web-window.ts";
 import { funnelStep } from "../state/desktop.ts";
 import { WhatsNew } from "../whats-new/WhatsNew.tsx";
+import { OpenSourceCredits } from "../components/OpenSourceCredits.tsx";
 import { RuntimeLinkNotice } from "../shell/RuntimeLinkNotice.tsx";
 import { UsageNotice } from "../shell/UsageNotice.tsx";
 import { LatencyOverlay } from "../components/LatencyOverlay.tsx";
@@ -22,7 +28,9 @@ import { frameMotion } from "@caveman-app/ui/motion";
 import { firstRunPath, showsFirstRun, type FirstRunEnd } from "./onboarding/model.ts";
 
 // The first run's screens load only on a first run, and the tour only when it is asked for.
-const Onboarding = lazy(() => import("./onboarding/Onboarding.tsx").then((m) => ({ default: m.Onboarding })));
+const Onboarding = lazy(() =>
+  import("./onboarding/Onboarding.tsx").then((m) => ({ default: m.Onboarding })),
+);
 const Tour = lazy(() => import("../shell/Tour.tsx").then((m) => ({ default: m.Tour })));
 
 // The tour never runs on its own: one left unfinished by the last launch is dropped before anything reads it.
@@ -73,7 +81,13 @@ export function FirstRunGate() {
   // Where the first run ends: the first task's chat; else the project's own Chief (made the first time it is asked for,
   // chief.get project_id), where the tour starts; else New chat, since with no project there is no Chief to open.
   const openFirstRunEnd = async (end: FirstRunEnd) => {
-    const chief = end !== null && "project" in end ? await client?.call("chief.get", { project_id: end.project }).then((r) => r.chief, () => undefined) : undefined;
+    const chief =
+      end !== null && "project" in end
+        ? await client?.call("chief.get", { project_id: end.project }).then(
+            (r) => r.chief,
+            () => undefined,
+          )
+        : undefined;
     navigate(firstRunPath(end, chief ? chiefPath(chief) : undefined));
   };
   useEffect(() => {
@@ -88,30 +102,37 @@ export function FirstRunGate() {
   // (model.ts). Settings stays reachable from the first run: an engine that needs setup is set up there. The first run
   // is a computer's own (what is signed in there, its folders): a browser window opens on New chat instead.
   const desktop = window.cavemanDesktop?.runtime !== undefined;
-  const firstRun = !web && showsFirstRun({ status, desktop, chats, begun, done: dismissed }) && !pathname.startsWith("/settings");
+  const firstRun =
+    !web &&
+    showsFirstRun({ status, desktop, chats, begun, done: dismissed }) &&
+    !pathname.startsWith("/settings");
   // Latched on the runtime's answer only: before it, a runtime that already has chats may still send the shell.
   if (firstRun && !begun && status === "connected") setBegun(true);
   if (firstRun)
     return (
-      <Suspense fallback={null}>
-        <Onboarding
-          // A packaged app requires the account; a development build, the smoke test and E2E may skip it.
-          signIn={window.cavemanDesktop?.packaged === true ? "required" : "optional"}
-          onDone={(end) => {
-            localStorage.setItem(DISMISSED_KEY, "1");
-            // Start on a first task opens its chat and nothing more; the tour runs only for Show me around (a project).
-            if (end !== null && "project" in end) startTour();
-            setDismissed(true);
-            void openFirstRunEnd(end);
-          }}
-        />
-      </Suspense>
+      <>
+        <Suspense fallback={null}>
+          <Onboarding
+            // A packaged app requires the account; a development build, the smoke test and E2E may skip it.
+            signIn={window.cavemanDesktop?.packaged === true ? "required" : "optional"}
+            onDone={(end) => {
+              localStorage.setItem(DISMISSED_KEY, "1");
+              // Start on a first task opens its chat and nothing more; the tour runs only for Show me around (a project).
+              if (end !== null && "project" in end) startTour();
+              setDismissed(true);
+              void openFirstRunEnd(end);
+            }}
+          />
+        </Suspense>
+        <OpenSourceCredits />
+      </>
     );
   // What's new, ⌘K, the ? sheet and the runtime's link notice sit above the shell and Settings alike.
   return (
     <>
       <Outlet />
       <WhatsNew />
+      <OpenSourceCredits />
       <GlobalSearch />
       <WorkspaceFocus />
       <ShortcutHelp />
@@ -150,7 +171,10 @@ export function Loading({ after = 400 }: { after?: number }) {
     return () => clearTimeout(timer);
   }, [after]);
   return (
-    <div role="status" className="dashboard-scope grid h-full place-items-center bg-background text-[13px] text-muted-foreground">
+    <div
+      role="status"
+      className="dashboard-scope grid h-full place-items-center bg-background text-[13px] text-muted-foreground"
+    >
       {shown ? "Loading…" : null}
     </div>
   );
@@ -173,11 +197,16 @@ function ConnectScreen() {
     <div className="dashboard-scope grid h-full place-items-center bg-background px-6 text-foreground">
       <div className={`flex w-full max-w-[560px] flex-col items-center gap-6 ${frameMotion}`}>
         <Greeting line="Caveman need runtime. Start runtime. Paste link." />
-        <h1 className="text-[22px] font-semibold leading-7 tracking-[-0.012em]">Connect to Caveman Code</h1>
+        <h1 className="text-[22px] font-semibold leading-7 tracking-[-0.012em]">
+          Connect to Caveman Code
+        </h1>
         <div className="w-full rounded-xl border border-border bg-card p-4 text-[13px] leading-6 text-muted-foreground">
           In a terminal, run
-          <pre className="my-2 rounded-md bg-background px-3 py-2 font-mono text-[12.5px] text-foreground">caveman-code</pre>
-          It starts the runtime on this computer and prints a link. Open it, or paste it here. The Caveman Code app installs the command from Settings &gt; General.
+          <pre className="my-2 rounded-md bg-background px-3 py-2 font-mono text-[12.5px] text-foreground">
+            caveman-code
+          </pre>
+          It starts the runtime on this computer and prints a link. Open it, or paste it here. The
+          Caveman Code app installs the command from Settings &gt; General.
         </div>
         <form
           className="flex w-full gap-2"

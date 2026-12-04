@@ -40,7 +40,7 @@ beforeAll(async () => {
   // The lead's turn must outlive the child's start.
   process.env.SMOKE_CLAUDE_HOLD_MS = "15000";
   root = tempRoot("sp-delegation-");
- // upstream settings, where delegate_task's limits live, for settings.subagent_*.
+  // T3's settings, where delegate_task's limits live, for settings.subagent_*.
   runtime = await startRuntime(await makeConfig(), "fake-claude", undefined, { provide: Layer.mergeAll(ServerSettings.layerTest().pipe(Layer.orDie), fakeAuto) });
   client = connect(runtime.url, runtime.token);
   orchestrator = orchestratorOf(runtime);

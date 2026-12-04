@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/testkit/fixtures/tool_call_denied_write/input.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/testkit/fixtures/tool_call_denied_write/input.ts @ ab3a3cd1.
 import { WORKSPACE_NEVER_POLICY, type OrchestratorFixtureInput } from "../shared.ts";
 
 export const DENIED_WRITE_POLICY = {

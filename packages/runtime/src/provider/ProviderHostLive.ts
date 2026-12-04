@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/ProviderHostLive.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/provider/ProviderHostLive.ts @ ab3a3cd1.
 /**
  * The server's implementation of `ProviderHost.ProviderHost`, the only server surface
  * provider drivers and adapters may use.

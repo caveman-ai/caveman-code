@@ -1,4 +1,4 @@
-// ), apps/server/src/mcp/TaskCancelUsageLimit.integration.test.ts @ e496db3a5e.
+// Ported from T3 Code (MIT), apps/server/src/mcp/TaskCancelUsageLimit.integration.test.ts @ e496db3a5e.
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";

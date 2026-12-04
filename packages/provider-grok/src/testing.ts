@@ -1,4 +1,4 @@
-// ), packages/provider-grok/src/testing.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-grok/src/testing.ts @ 13aa882c22.
 export {
   GROK_DEFAULT_INSTANCE_ID,
   GROK_PROVIDER,

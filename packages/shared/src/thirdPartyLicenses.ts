@@ -1,4 +1,4 @@
-// ), packages/shared/src/thirdPartyLicenses.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/thirdPartyLicenses.ts @ ab3a3cd1.
 export interface ThirdPartyLicenseEntry {
   readonly bundles: ReadonlyArray<string>;
   readonly kind: "custom" | "package";

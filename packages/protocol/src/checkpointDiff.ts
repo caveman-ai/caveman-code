@@ -1,4 +1,4 @@
-// ), packages/contracts/src/checkpointDiff.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/contracts/src/checkpointDiff.ts @ ab3a3cd1.
 import * as Schema from "effect/Schema";
 import * as SchemaIssue from "effect/SchemaIssue";
 import * as Struct from "effect/Struct";

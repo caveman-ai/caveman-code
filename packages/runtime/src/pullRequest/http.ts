@@ -1,4 +1,4 @@
-// ), apps/server/src/pullRequest/http.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/pullRequest/http.ts @ ab3a3cd1.
 import { AuthOrchestrationReadScope, EnvironmentHttpApi } from "@caveman-app/protocol";
 import * as Effect from "effect/Effect";
 import * as HttpApiBuilder from "effect/http-api/HttpApiBuilder";

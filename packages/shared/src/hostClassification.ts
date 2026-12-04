@@ -1,4 +1,4 @@
-// ), packages/shared/src/hostClassification.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/hostClassification.ts @ ab3a3cd1.
 export const normalizeHostname = (host: string): string =>
   host
     .toLowerCase()

@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/Adapters/ClaudeTaskOutputTail.ts @ a5d97921f6.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/Adapters/ClaudeTaskOutputTail.ts @ a5d97921f6.
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";

@@ -1,4 +1,4 @@
-// ), packages/shared/src/mcpApp.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/mcpApp.test.ts @ ab3a3cd1.
 import * as NodeVM from "node:vm";
 import { describe, expect, it } from "vitest";
 

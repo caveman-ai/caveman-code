@@ -25,7 +25,7 @@ export const GOAL: Mode = { icon: "goal", label: "Goal" };
 /** What `+` attaches: the desktop's files and images, and a photo taken there and then. */
 export type Attach = "Files" | "Images" | "Camera";
 
-/** What the engine may do without asking (Session Protocol AccessMode, upstream modes and words). */
+/** What the engine may do without asking (Session Protocol AccessMode, T3's modes and words). */
 export type Access = "ask" | "auto" | "review" | "full";
 export const ACCESS: Record<Access, { label: string; line: string; icon: PixelIconName }> = {
   ask: { label: "Supervised", line: "Ask before commands and file changes", icon: "secret" },

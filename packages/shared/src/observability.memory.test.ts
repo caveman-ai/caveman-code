@@ -1,4 +1,4 @@
-// ), packages/shared/src/observability.memory.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/observability.memory.test.ts @ ab3a3cd1.
 // @effect-diagnostics nodeBuiltinImport:off - memory assertions run in an isolated Node process with explicit GC.
 import * as NodeChildProcess from "node:child_process";
 import * as NodeURL from "node:url";

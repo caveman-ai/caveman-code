@@ -1,4 +1,4 @@
-// ), packages/source-control-github/src/server/gitHubPullRequests.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/source-control-github/src/server/gitHubPullRequests.ts @ ab3a3cd1.
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Exit from "effect/Exit";

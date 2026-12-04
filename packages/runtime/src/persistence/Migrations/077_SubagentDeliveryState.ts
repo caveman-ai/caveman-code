@@ -1,4 +1,4 @@
-// ), apps/server/src/persistence/Migrations/075_SubagentDeliveryState.ts @ 9b1d351ba0 (renumbered: our 075 is ProjectionProjectsPinArchive).
+// Ported from T3 Code (MIT), apps/server/src/persistence/Migrations/075_SubagentDeliveryState.ts @ 9b1d351ba0 (renumbered: our 075 is ProjectionProjectsPinArchive).
 import * as Effect from "effect/Effect";
 import * as SqlClient from "effect/sql/SqlClient";
 

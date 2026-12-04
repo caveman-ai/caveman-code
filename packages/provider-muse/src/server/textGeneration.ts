@@ -1,4 +1,4 @@
-// ), packages/provider-muse/src/server/textGeneration.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-muse/src/server/textGeneration.ts @ 13aa882c22.
 import {
   DEFAULT_TEXT_GENERATION_REASONING_EFFORT,
   MUSE_DEFAULT_MODEL,

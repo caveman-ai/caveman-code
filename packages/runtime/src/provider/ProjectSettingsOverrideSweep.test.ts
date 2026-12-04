@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/ProjectSettingsOverrideSweep.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/provider/ProjectSettingsOverrideSweep.test.ts @ ab3a3cd1.
 import { DEFAULT_SERVER_SETTINGS, ProjectId, type ServerSettings } from "@caveman-app/protocol";
 import { describe, expect, it } from "vitest";
 

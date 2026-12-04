@@ -1,4 +1,4 @@
-// ), packages/provider-core/src/server/textGenerationUtils.test.ts @ 86ce795392.
+// Ported from T3 Code (MIT), packages/provider-core/src/server/textGenerationUtils.test.ts @ 86ce795392.
 import { describe, expect, it } from "vitest";
 
 import { limitSection, sanitizeCommitSubject, sanitizeThreadTitle } from "./textGenerationUtils.ts";

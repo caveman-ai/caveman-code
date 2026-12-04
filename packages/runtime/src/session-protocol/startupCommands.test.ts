@@ -1,12 +1,12 @@
 // A message that reaches a runtime while T3 is still starting waits until T3 takes commands. A Cloud computer's wake
 // brings one every time: the message that woke it waits in Cloud's queue and is delivered as the link comes on, tens
-// of milliseconds before upstream startup recovery has ended what the last process left (serverRuntimeStartup). Given to
+// of milliseconds before T3's startup recovery has ended what the last process left (serverRuntimeStartup). Given to
 // T3 then, its run looks like one more leftover: T3 answers `started`, the recovery retires the turn's start, and the
 // turn never runs, with nothing said. A person's own client never gets there, because the HTTP route waits for upstream
 // command gate; the link serves its calls without that route, as this test's connection does (the harness has no
 // such wait).
 //
-// Real Claude adapter and SDK on scripts/smoke-claude.mjs, upstream own command gate (makeCommandGate) and its real
+// Real Claude adapter and SDK on scripts/smoke-claude.mjs, T3's own command gate (makeCommandGate) and its real
 // startup recovery, which the test runs in serverRuntimeStartup's order at the moment a wake runs them.
 import * as fs from "node:fs";
 
@@ -77,8 +77,8 @@ afterEach(async () => {
 afterAll(() => fs.rmSync(root, { recursive: true, force: true }));
 
 /**
- * upstream command gate as serverRuntimeStartup makes it, where the route looks for it. The test opens or fails it where
- * upstream startup would; `waits` counts the times something came to wait at it.
+ * T3's command gate as serverRuntimeStartup makes it, where the route looks for it. The test opens or fails it where
+ * T3's startup would; `waits` counts the times something came to wait at it.
  */
 const heldGate = () => {
   let gate: Effect.Success<typeof makeCommandGate> | undefined;

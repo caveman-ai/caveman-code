@@ -1,4 +1,4 @@
-// ), apps/server/src/project/ManagedProjectFolders.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/project/ManagedProjectFolders.ts @ ab3a3cd1.
 /**
  * ManagedProjectFolders - the project folders Caveman Code makes for the user under
  * its data dir, rather than ones the user picks:

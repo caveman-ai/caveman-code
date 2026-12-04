@@ -1,4 +1,4 @@
-// ), packages/provider-opencode/src/server/adapter.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-opencode/src/server/adapter.ts @ 13aa882c22.
 import type {
   Event as OpenCodeEvent,
   Message as OpenCodeMessage,

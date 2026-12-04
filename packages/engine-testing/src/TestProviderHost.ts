@@ -1,4 +1,4 @@
-// ), packages/provider-testing/src/TestProviderHost.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/provider-testing/src/TestProviderHost.ts @ ab3a3cd1.
 /**
  * A `ProviderHost.ProviderHost` for driver and adapter tests. Its directories live in a
  * scoped temp directory, settings are fixed, and background work always runs

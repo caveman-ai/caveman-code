@@ -1,4 +1,4 @@
-// ), packages/source-control-github/src/server/GitHubPullRequestApi.test.ts @ ab3a3cd1; perf from 0ea5e5a53e.
+// Ported from T3 Code (MIT), packages/source-control-github/src/server/GitHubPullRequestApi.test.ts @ ab3a3cd1; perf from 0ea5e5a53e.
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import { afterEach, assert, expect, it, vi } from "@effect/vitest";

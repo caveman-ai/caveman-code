@@ -1,5 +1,5 @@
-// ), packages/source-control-bitbucket/src/client/definition.ts @ 13aa882c22.
-// Ports upstream 81899ce04c (#27746): its credentials may name a secret provider reference.
+// Ported from T3 Code (MIT), packages/source-control-bitbucket/src/client/definition.ts @ 13aa882c22.
+// Ports T3 Code 81899ce04c (#27746): its credentials may name a secret provider reference.
 import {
   makeProviderSettingsSchema,
   SettingsSecretValue,

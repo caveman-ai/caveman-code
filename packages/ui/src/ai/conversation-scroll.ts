@@ -1,4 +1,4 @@
-// , apps/web/src/components/chat/timelineScrollTarget.ts at 13aa882c22 (MIT).
+// Ported from T3 Code, apps/web/src/components/chat/timelineScrollTarget.ts at 13aa882c22 (MIT).
 // A tool/code scroller owns its gesture until it reaches an edge that permits scroll chaining.
 export function isConversationScrollTarget(target: EventTarget | null, viewport: HTMLElement, deltaY: number): boolean {
   if (!(target instanceof Element) || !viewport.contains(target) || deltaY === 0) return false;

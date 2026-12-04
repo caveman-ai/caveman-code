@@ -1,4 +1,4 @@
-// ), packages/source-control-core/src/server/diffFileRevisions.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/source-control-core/src/server/diffFileRevisions.ts @ ab3a3cd1.
 import { unquoteGitPatchPath } from "@caveman-app/shared/gitPatchPath";
 
 const ENTRY = "diff --git ";

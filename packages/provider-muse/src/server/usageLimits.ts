@@ -1,4 +1,4 @@
-// ), packages/provider-muse/src/server/usageLimits.ts @ 93ea95cf41.
+// Ported from T3 Code (MIT), packages/provider-muse/src/server/usageLimits.ts @ 93ea95cf41.
 /**
  * Muse Code's subscription usage limits. Meta reports the account's windows
  * with every model response, and Muse forwards them as `usage/changed`. When a

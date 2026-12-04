@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/workflowAgentTranscript.test.ts @ 91f8c35dee.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/workflowAgentTranscript.test.ts @ 91f8c35dee.
 // @effect-diagnostics nodeBuiltinImport:off
 import * as NodeFS from "node:fs";
 import * as NodePath from "node:path";

@@ -64,7 +64,7 @@ test("a streaming reply's finished blocks are kept; its open tail is not (T3's #
     <Response>{"Finished block, unique to this test\n\nStill growing"}</Response>,
   );
   expect(markdownCacheSize().entries).toBe(before + 2);
- // A pull request's comment is kept too (upstream #27808); a file tab's document keeps only its outline.
+  // A pull request's comment is kept too (T3's #27808); a file tab's document keeps only its outline.
   renderToStaticMarkup(
     <Markdown source={"A **comment** unique to this test"} hosted={{ breaks: true }} />,
   );

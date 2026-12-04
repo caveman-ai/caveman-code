@@ -1,4 +1,4 @@
-// ), packages/provider-opencode/src/server/status.ts @ 13aa882c22; perf from c59ab7d92a, 502ce3cf65.
+// Ported from T3 Code (MIT), packages/provider-opencode/src/server/status.ts @ 13aa882c22; perf from c59ab7d92a, 502ce3cf65.
 import {
   type ModelCapabilities,
   type ServerProviderModel,

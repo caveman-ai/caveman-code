@@ -1,4 +1,4 @@
-// ), packages/shared/src/nodeSqliteClient.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/nodeSqliteClient.test.ts @ ab3a3cd1.
 import * as NodeSqlite from "node:sqlite";
 import type * as NodeWorkerThreads from "node:worker_threads";
 import * as NodeServices from "@effect/platform-node/NodeServices";

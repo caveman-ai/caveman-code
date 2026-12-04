@@ -1,6 +1,6 @@
-// Select words in an answer and a small menu opens over them, using compact styling
+// Select words in an answer and a small menu opens over them, as MonoCode's TranscriptSelectionMenu
 //: quote them in the chat's
-// box, to ask about or push back on (upstream AssistantSelectionToolbar; Zed's quote selection), save them as a note
+// box, to ask about or push back on (T3 Code's AssistantSelectionToolbar; Zed's quote selection), save them as a note
 // on the Chief's Queue, or copy them. Frosted glass over the first selected line, grown out of it; nothing is sent.
 
 import { Icon, BubbleChatAddIcon, Copy01Icon, NoteAddIcon, Tick02Icon } from "@caveman-app/ui/icons/huge";

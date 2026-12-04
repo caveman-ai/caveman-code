@@ -1,4 +1,4 @@
-// ), packages/source-control-github/src/server/githubGraphQl.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/source-control-github/src/server/githubGraphQl.ts @ ab3a3cd1.
 import * as Effect from "effect/Effect";
 
 /** GraphQL variables by name, each with the type it is declared as and the value it carries. */

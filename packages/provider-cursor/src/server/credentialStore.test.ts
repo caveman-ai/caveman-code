@@ -1,4 +1,4 @@
-// ), packages/provider-cursor/src/server/credentialStore.test.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-cursor/src/server/credentialStore.test.ts @ 13aa882c22.
 import type { StoredSdkCredentials } from "@cursor/sdk";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";

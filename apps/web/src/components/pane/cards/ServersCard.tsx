@@ -5,7 +5,7 @@ import { serverKey, serverMeta, type ChatServer } from "../../../state/chat-serv
 import { Card } from "./Card.tsx";
 
 /**
- * The Overview's Servers card (upstream #22542): the dev servers this chat's
+ * The Overview's Servers card (T3 Code's #22542): the dev servers this chat's
  * terminals or its agent started, still running after the turn that started
  * them. A row opens its page beside the chat; Stop ends the server's job and
  * keeps the agent, the terminal and the runtime running. Hidden while none run.

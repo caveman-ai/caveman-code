@@ -10,7 +10,7 @@
 // from one with nothing left.
 //
 // Its checks and review decision come from the pull request the chat's thread links (link_pull_request, or the one it
-// created): upstream PullRequestSyncReactor reads every open linked pull request in one batched host read a minute, slower
+// created): T3's PullRequestSyncReactor reads every open linked pull request in one batched host read a minute, slower
 // once it sits quiet, and pauses while the host rate-limits; each change lands as a thread.pull-request-link-updated
 // event, which the projector (daemon.ts followThread) folds onto the pill here. The branch lookup above knows nothing
 // of checks, so it keeps the ones the pill has for the same pull request.

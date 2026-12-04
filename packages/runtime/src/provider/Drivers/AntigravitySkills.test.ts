@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/Drivers/AntigravitySkills.test.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), apps/server/src/provider/Drivers/AntigravitySkills.test.ts @ 13aa882c22.
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";

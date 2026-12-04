@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/PullRequestWatchReactor.ts @ ab3a3cd1; perf from 965a366e57.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/PullRequestWatchReactor.ts @ ab3a3cd1; perf from 965a366e57.
 import {
   CommandId,
   MessageId,

@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/AntigravityAuth.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), apps/server/src/provider/AntigravityAuth.ts @ 13aa882c22.
 import {
   ProviderSetupError,
   type ProviderAuthState,

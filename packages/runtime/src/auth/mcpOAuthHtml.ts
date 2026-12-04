@@ -1,4 +1,4 @@
-// ), apps/server/src/auth/mcpOAuthHtml.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/auth/mcpOAuthHtml.ts @ ab3a3cd1.
 /**
  * The page for a sign-in link that cannot be trusted (unknown client or
  * unregistered redirect). It is plain server HTML so it never depends on the

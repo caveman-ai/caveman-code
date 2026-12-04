@@ -1,6 +1,6 @@
 // The reader's write-back and open-in-editor on the real runtime: fs.write
 // replaces a workspace file only when it is still the content the client read,
-// and editor.list / editor.open drive upstream ExternalLauncher (a recording fake
+// and editor.list / editor.open drive T3's ExternalLauncher (a recording fake
 // here) with workspace paths only.
 import { createHash } from "node:crypto";
 import { syncBuiltinESMExports } from "node:module";
@@ -244,7 +244,7 @@ test("editor.list and editor.open: installed editors, a line where the editor ta
   const spec = fs.realpathSync(path.join(worktree, "docs/spec.md"));
   expect(launches).toEqual([
     { cwd: `${spec}:3`, editor: "cursor" },
- // Zed takes a bare path (upstream launch style for it): no `:1` it would read as part of the name.
+    // Zed takes a bare path (T3's launch style for it): no `:1` it would read as part of the name.
     { cwd: fs.realpathSync(path.join(worktree, "README.md")), editor: "zed" },
     { cwd: spec, editor: "file-manager", reveal: true },
   ]);

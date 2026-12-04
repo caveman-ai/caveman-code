@@ -1,4 +1,4 @@
-// ), apps/server/src/persistence/Sqlite.ts @ ab3a3cd1; perf from eb1d80c667.
+// Ported from T3 Code (MIT), apps/server/src/persistence/Sqlite.ts @ ab3a3cd1; perf from eb1d80c667.
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as FileSystem from "effect/FileSystem";

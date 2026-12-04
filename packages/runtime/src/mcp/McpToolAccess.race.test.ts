@@ -1,4 +1,4 @@
-// ), apps/server/src/mcp/McpToolAccess.race.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/mcp/McpToolAccess.race.test.ts @ ab3a3cd1.
 import { assert, it } from "@effect/vitest";
 import {
   CommandId,

@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/claudeUsageLimits.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/provider/claudeUsageLimits.ts @ ab3a3cd1.
 /**
  * Claude Code subscription usage. Both sources produce windows with the same
  * ids so a turn-driven `rate_limit_event` lands on the row the SDK's

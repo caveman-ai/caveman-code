@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/testkit/fixtures/stop_background_work_after_failed_turn/input.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/testkit/fixtures/stop_background_work_after_failed_turn/input.ts @ ab3a3cd1.
 import type { OrchestratorFixtureInput } from "../shared.ts";
 
 export const STOP_BACKGROUND_WORK_AFTER_FAILED_TURN_PROMPT =

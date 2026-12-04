@@ -1,4 +1,4 @@
-// ), packages/provider-cursor/src/server/adapter.test.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-cursor/src/server/adapter.test.ts @ 13aa882c22.
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";
 import type { InteractionUpdate } from "@cursor/sdk";

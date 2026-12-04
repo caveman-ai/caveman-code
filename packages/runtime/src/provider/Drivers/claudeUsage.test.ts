@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/Drivers/claudeUsage.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/provider/Drivers/claudeUsage.test.ts @ ab3a3cd1.
 import { describe, expect, it } from "@effect/vitest";
 
 import { claudeUsageFormat, parseClaudeLine } from "./claudeUsage.ts";

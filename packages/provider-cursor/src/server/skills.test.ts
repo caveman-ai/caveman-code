@@ -1,4 +1,4 @@
-// ), packages/provider-cursor/src/server/skills.test.ts @ 13aa882c22; perf from 167f5eca94, 52eba84734.
+// Ported from T3 Code (MIT), packages/provider-cursor/src/server/skills.test.ts @ 13aa882c22; perf from 167f5eca94, 52eba84734.
 import * as NodeOS from "node:os";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { describe, expect, it } from "vitest";

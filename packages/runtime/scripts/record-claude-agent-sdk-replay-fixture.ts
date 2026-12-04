@@ -1,4 +1,4 @@
-// ), apps/server/scripts/record-claude-agent-sdk-replay-fixture.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/scripts/record-claude-agent-sdk-replay-fixture.ts @ ab3a3cd1.
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";

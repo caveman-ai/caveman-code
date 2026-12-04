@@ -1,4 +1,4 @@
-// ), apps/server/src/serverSettings.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/serverSettings.test.ts @ ab3a3cd1.
 import type * as NodeFS from "node:fs";
 import { createRequire, syncBuiltinESMExports } from "node:module";
 
@@ -1810,7 +1810,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
 
   // Trimmed from T3 to the hosts and drivers Caveman Code ships (GitHub,
   // Codex). No shipped driver declares a secret config field yet, so provider
- // config secrets are covered by upstream own case only when one exists.
+  // config secrets are covered by T3's own case only when one exists.
   it.effect("uses the same secret lifecycle for provider environment and host tokens", () =>
     Effect.gen(function* () {
       const service = yield* ServerSettingsModule.ServerSettingsService;

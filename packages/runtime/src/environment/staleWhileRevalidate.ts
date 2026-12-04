@@ -1,4 +1,4 @@
-// ), apps/server/src/environment/staleWhileRevalidate.ts @ 7115a0b7f2.
+// Ported from T3 Code (MIT), apps/server/src/environment/staleWhileRevalidate.ts @ 7115a0b7f2.
 import * as Clock from "effect/Clock";
 import * as Deferred from "effect/Deferred";
 import * as Duration from "effect/Duration";

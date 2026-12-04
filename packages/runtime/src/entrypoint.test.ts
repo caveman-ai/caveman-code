@@ -1,4 +1,4 @@
-// ), apps/server/src/entrypoint.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/entrypoint.test.ts @ ab3a3cd1.
 // @effect-diagnostics nodeBuiltinImport:off - entrypoint detection is a Node filesystem boundary.
 import * as NodeFS from "node:fs";
 import * as NodeOS from "node:os";

@@ -1,4 +1,4 @@
-// ), packages/shared/src/httpObservability.test.ts @ 6d46336476.
+// Ported from T3 Code (MIT), packages/shared/src/httpObservability.test.ts @ 6d46336476.
 import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Tracer from "effect/Tracer";

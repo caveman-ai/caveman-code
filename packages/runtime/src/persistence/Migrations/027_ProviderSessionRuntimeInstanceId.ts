@@ -1,4 +1,4 @@
-// ), apps/server/src/persistence/Migrations/027_ProviderSessionRuntimeInstanceId.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/persistence/Migrations/027_ProviderSessionRuntimeInstanceId.ts @ ab3a3cd1.
 /**
  * Adds the nullable `provider_instance_id` routing column to
  * `provider_session_runtime`.

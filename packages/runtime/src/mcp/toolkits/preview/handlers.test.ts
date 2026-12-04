@@ -1,4 +1,4 @@
-// ), apps/server/src/mcp/toolkits/preview/handlers.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/mcp/toolkits/preview/handlers.test.ts @ ab3a3cd1.
 import { describe, expect, it } from "@effect/vitest";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";

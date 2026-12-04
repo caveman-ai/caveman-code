@@ -1,4 +1,4 @@
-// ), packages/source-control-core/src/server/pullRequestChecks.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/source-control-core/src/server/pullRequestChecks.test.ts @ ab3a3cd1.
 import type { PullRequestCheck, PullRequestCheckStatus } from "@caveman-app/protocol";
 import { describe, expect, it } from "vitest";
 

@@ -1,4 +1,4 @@
-// ), packages/provider-cursor/src/settings.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-cursor/src/settings.ts @ 13aa882c22.
 import { CustomModelSetting, makeProviderSettingsSchema, TrimmedString } from "@caveman-app/protocol";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";

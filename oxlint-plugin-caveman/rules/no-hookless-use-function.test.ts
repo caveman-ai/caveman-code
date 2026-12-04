@@ -1,4 +1,4 @@
-// ), oxlint-plugin-t3code/rules/no-hookless-use-function.test.ts @ 67eebaca23.
+// Ported from T3 Code (MIT), oxlint-plugin-t3code/rules/no-hookless-use-function.test.ts @ 67eebaca23.
 import { describe, expect, it } from "vitest";
 
 import { lintFixture } from "../test/lint.ts";

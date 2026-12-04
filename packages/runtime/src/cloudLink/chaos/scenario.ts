@@ -144,7 +144,7 @@ export function ranIn(sends: ReadonlyArray<Sent>, events: ReadonlyArray<SessionE
  *   first died or let it follow its chat), or only then, or never, came in after it as the lane's copy did, and the
  *   pair is judged.
  * - `held`: the runtime held its queue with the earlier one in it and not the later one, and the later one was the
- * person's next message, which runs ahead of a held queue by design, as upstream Resume does. The hold shows
+ *   person's next message, which runs ahead of a held queue by design, as T3's Resume does. The hold shows
  *   as the last queue snapshot before the later one's message holding the earlier one and not the later one, or as
  *   what holds without writing a snapshot first: a restart of the runtime that held the chat (its recovery holds the
  *   queued runs and writes nothing unless a turn was running), or a turn that ended interrupted because the harness

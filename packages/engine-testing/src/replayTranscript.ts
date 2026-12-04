@@ -1,4 +1,4 @@
-// ), packages/provider-testing/src/replayTranscript.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/provider-testing/src/replayTranscript.ts @ ab3a3cd1.
 import {
   ProviderReplayEntry,
   ProviderReplayNdjsonRecord,

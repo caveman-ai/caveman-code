@@ -1,4 +1,4 @@
-// ), packages/provider-core/src/server/managedProvider.test.ts @ ab3a3cd1; perf from 3496ecb03c.
+// Ported from T3 Code (MIT), packages/provider-core/src/server/managedProvider.test.ts @ ab3a3cd1; perf from 3496ecb03c.
 import { describe, it, assert } from "@effect/vitest";
 import {
   DEFAULT_SERVER_SETTINGS,

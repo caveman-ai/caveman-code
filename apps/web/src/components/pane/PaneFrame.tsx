@@ -91,7 +91,7 @@ export interface PaneFrameProps {
 /** Chats a pane showed lately stay rendered, hidden: switching back to one only shows it again. */
 const KEEP_VIEWS = 4;
 /**
- * How long a switch keeps the chat on screen while the next one's history loads (upstream paint-only timeline): the
+ * How long a switch keeps the chat on screen while the next one's history loads (T3's paint-only timeline): the
  * loading line's own delay (panes.css), so a chat that loads in that time arrives whole, in one frame, with no empty
  * pane before it; one slower shows with its loading line at once.
  */

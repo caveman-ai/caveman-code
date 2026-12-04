@@ -1,4 +1,4 @@
-// ), packages/shared/src/dateTime.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/dateTime.ts @ ab3a3cd1.
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

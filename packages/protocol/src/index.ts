@@ -1,4 +1,4 @@
-// ), packages/contracts/src/index.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/contracts/src/index.ts @ ab3a3cd1.
 export * from "./baseSchemas.ts";
 export * from "./assistantCitations.ts";
 export * from "./composerContext.ts";

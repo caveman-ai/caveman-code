@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/runtimeLayer.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/runtimeLayer.ts @ ab3a3cd1.
 import * as UsageLimitRecoveryWorker from "./UsageLimitRecoveryWorker.ts";
 import * as Scheduler from "../scheduling/Scheduler.ts";
 import * as Layer from "effect/Layer";

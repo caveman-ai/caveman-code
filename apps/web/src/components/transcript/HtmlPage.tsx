@@ -1,4 +1,4 @@
-// A page an agent showed with `html_render` (upstream HtmlRenderFrame and
+// A page an agent showed with `html_render` (T3 Code's HtmlRenderFrame and
 // HtmlRenderDocument, MIT, adapted): drawn in the chat where it was shown,
 // sized to the page, and kept in view when the turn's work folds away. It
 // opens at full size as an artifact in the side panel.

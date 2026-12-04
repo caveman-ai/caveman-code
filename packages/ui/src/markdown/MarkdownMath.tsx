@@ -23,7 +23,7 @@ function load(): Promise<Typeset | null> {
 
 export const MarkdownMath = memo(function MarkdownMath({ tex, display }: { tex: string; display: boolean }) {
   // A formula is a Tab stop only while it is wider than its box, so the arrows can scroll it; one that fits is passed
- // over, as text is (upstream #23954). Typesetting and streamed TeX change the width without resizing the box.
+  // over, as text is (T3's #23954). Typesetting and streamed TeX change the width without resizing the box.
   const viewport = useRef<HTMLSpanElement>(null);
   const content = useRef<HTMLSpanElement>(null);
   const [overflows, setOverflows] = useState(false);

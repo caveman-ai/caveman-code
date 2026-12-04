@@ -1,4 +1,4 @@
-// workspace.servers and workspace.servers.stop against a real runtime (upstream #22542): a chat sees which listening
+// workspace.servers and workspace.servers.stop against a real runtime (T3 Code's #22542): a chat sees which listening
 // servers its own terminals or agent started, and can stop only those. The port scanner is a stand-in, so nothing on
 // this computer is scanned or signalled.
 import * as fs from "node:fs";

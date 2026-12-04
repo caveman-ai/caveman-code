@@ -1,4 +1,4 @@
-// ), apps/server/src/vcs/VcsDriverRegistry.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/vcs/VcsDriverRegistry.ts @ ab3a3cd1.
 import * as Cache from "effect/Cache";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";

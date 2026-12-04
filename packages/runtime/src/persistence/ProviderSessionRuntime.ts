@@ -1,4 +1,4 @@
-// ), apps/server/src/persistence/ProviderSessionRuntime.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/persistence/ProviderSessionRuntime.ts @ ab3a3cd1.
 import * as Arr from "effect/Array";
 import * as NodeSqliteClient from "@caveman-app/shared/nodeSqliteClient";
 import * as Context from "effect/Context";

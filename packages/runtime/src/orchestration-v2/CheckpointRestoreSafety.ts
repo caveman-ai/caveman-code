@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/CheckpointRestoreSafety.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/CheckpointRestoreSafety.ts @ ab3a3cd1.
 import type { OrchestrationV2AppThread, OrchestrationV2CheckpointScope } from "@caveman-app/protocol";
 import * as Effect from "effect/Effect";
 import type * as FileSystem from "effect/FileSystem";

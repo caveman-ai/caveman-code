@@ -4,7 +4,7 @@ packages:
   - oxlint-plugin-caveman
 
 # Versions , with Effect and every
-# @effect/* package at upstream 4.1.2 (57cd05904d).
+# @effect/* package at T3's 4.1.2 (57cd05904d).
 catalog:
   "@anthropic-ai/claude-agent-sdk": ^0.3.300
   "@effect/openapi-generator": 4.1.2
@@ -62,9 +62,9 @@ catalog:
   yauzl: ^3.4.0
   # @cursor/sdk's zod peer (provider-cursor, runtime): zod before 4.6.6 carries GHSA-mrhx-c7xc-m3w5, with no 3.x fix.
   zod: 4.6.7
- # Runtime bundle (packages/runtime/scripts/bundle.ts): the bundler under upstream tsdown, as installed with vite 8.
+  # Runtime bundle (packages/runtime/scripts/bundle.ts): the bundler under T3's tsdown, as installed with vite 8.
   rolldown: 1.2.14
- # ACP schema generator (packages/effect-acp/scripts/generate.ts): the formatter under upstream `vp fmt` at ab3a3cd1.
+  # ACP schema generator (packages/effect-acp/scripts/generate.ts): the formatter under T3's `vp fmt` at ab3a3cd1.
   # Also the repo's formatter (root package.json fmt, check:changed); one version so generated code matches.
   oxfmt: 0.70.0
   # Cron schedules (packages/runtime scheduledTasks/Schedule.ts, packages/automations check): no dependencies, IANA zones
@@ -90,7 +90,7 @@ overrides:
   "@caveman-ai/sdk": "^2.0.0"
   "@pebble-agent/protocol": "npm:@caveman-ai/protocol@^1.0.0"
   # OpenCode 2's protocol and schema packages hard-pin an exact Effect version and
- # fail to decode under a second copy (upstream override, provider-opencode).
+  # fail to decode under a second copy (T3 Code's override, provider-opencode).
   "@opencode/protocol>effect": "catalog:"
   "@opencode/schema>effect": "catalog:"
   # Every undici 7 (pi-ai's peer through provider-caveman, the engine SDK's own, Electron's
@@ -100,7 +100,7 @@ overrides:
   # onnxruntime-node 1.22 pins adm-zip 0.5.18 (CVE-2026-102282, CVE-2026-39244, CVE-2026-77301);
   # only its install script reads it, and the Cloud computer image's release scan refuses it.
   adm-zip: ^0.6.1
- # LaTeX in markdown (upstream, #18735): remark-math reads the four delimiters models write
+  # LaTeX in markdown (T3 Code's, #18735): remark-math reads the four delimiters models write
   # (`$x$`, `$$x$$`, `\(x\)`, `\[x\]`) with llm-math's tokenizer, which keeps prices and `$HOME` as prose.
   "remark-math>micromark-extension-math": npm:micromark-extension-llm-math@3.1.0
   # Patched below so a `|` inside a formula stays in its table cell.
@@ -110,12 +110,12 @@ overrides:
   minimatch: ">=11.0.1"
   katex: ">=0.18.2"
 
-# upstream patches (MIT). fff-node (@ 6e5322b6cf): one module instance for import
+# T3 Code's patches (MIT). fff-node (@ 6e5322b6cf): one module instance for import
 # and require, asar-unpacked binary lookup, and less FFI marshaling on large
 # workspaces. node-pty (@ 13aa882c22): Windows console listing that never waits
 # out its timeout on kill. mdast-util-math and micromark-extension-llm-math
 # (@ cb0553ea39): `$$x$$` and `\[x\]` inline are display math; same-line display
-# fences, escapes and prices read as upstream tests expect. micromark-extension-gfm-table
+# fences, escapes and prices read as T3's tests expect. micromark-extension-gfm-table
 # (@ cb0553ea39): a formula's pipes stay inside its cell.
 patchedDependencies:
   mdast-util-math@3.0.0: patches/mdast-util-math@3.0.0.patch

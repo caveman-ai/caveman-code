@@ -1,4 +1,4 @@
-// ), apps/server/src/textGeneration/TextGeneration.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/textGeneration/TextGeneration.test.ts @ ab3a3cd1.
 import { it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as PubSub from "effect/PubSub";

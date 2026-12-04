@@ -1,4 +1,4 @@
-// ), apps/server/src/terminal/Manager.test.ts @ ab3a3cd1; perf from 45ad47df22, d1cac663a7.
+// Ported from T3 Code (MIT), apps/server/src/terminal/Manager.test.ts @ ab3a3cd1; perf from 45ad47df22, d1cac663a7.
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";

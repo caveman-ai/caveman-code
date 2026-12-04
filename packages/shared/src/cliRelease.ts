@@ -1,4 +1,4 @@
-// ), packages/shared/src/cliRelease.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/cliRelease.ts @ ab3a3cd1.
 /**
  * Naming shared by the release workflow, the runtime installers, and
  * install scripts for the per-platform CLI archives attached to GitHub

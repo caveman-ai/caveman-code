@@ -1,4 +1,4 @@
-// ), packages/shared/src/chatList.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/chatList.test.ts @ ab3a3cd1.
 import { describe, expect, it } from "vitest";
 
 import { CHAT_LIST_ANCHOR_OFFSET, resolveChatListAnchoredEndSpace } from "./chatList.js";

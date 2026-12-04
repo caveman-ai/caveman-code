@@ -1,4 +1,4 @@
-// ), packages/source-control-forgejo/src/server/ForgejoSourceControlProvider.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/source-control-forgejo/src/server/ForgejoSourceControlProvider.ts @ 13aa882c22.
 import { SourceControlProviderKind } from "@caveman-app/protocol";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";

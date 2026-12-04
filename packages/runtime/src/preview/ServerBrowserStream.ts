@@ -1,4 +1,4 @@
-// ), apps/server/src/preview/ServerBrowserStream.ts @ ab3a3cd1; perf from 7c68c7dc87.
+// Ported from T3 Code (MIT), apps/server/src/preview/ServerBrowserStream.ts @ ab3a3cd1; perf from 7c68c7dc87.
 import * as NodeHttpServerRequest from "@effect/platform-node/NodeHttpServerRequest";
 import {
   AuthOrchestrationReadScope,

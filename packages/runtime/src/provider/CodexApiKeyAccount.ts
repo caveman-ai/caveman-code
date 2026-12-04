@@ -123,7 +123,7 @@ const quoteCliArg = (arg: string) => `'${arg.replaceAll("'", `'"'"'`)}'`;
 /**
  * What an instance really launches with. API-key accounts (the default) get
  * the managed home and lose ambient credentials; the user's own login keeps
- * upstream behaviour unchanged.
+ * T3's behaviour unchanged.
  */
 export function resolveCodexLaunch(input: {
   readonly path: Path.Path;

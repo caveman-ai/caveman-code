@@ -1,4 +1,4 @@
-// ), apps/server/src/diagnostics/ProcessResourceMonitor.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/diagnostics/ProcessResourceMonitor.test.ts @ ab3a3cd1.
 import { describe, expect, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

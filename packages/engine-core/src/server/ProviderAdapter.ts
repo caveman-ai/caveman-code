@@ -1,4 +1,4 @@
-// ), packages/provider-core/src/server/ProviderAdapter.ts @ ab3a3cd1; perf from 07d38b8d17.
+// Ported from T3 Code (MIT), packages/provider-core/src/server/ProviderAdapter.ts @ ab3a3cd1; perf from 07d38b8d17.
 import type { OrchestrationV2HistoricalMessage } from "@caveman-app/protocol";
 import {
   ChatAttachment,

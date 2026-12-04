@@ -1,4 +1,4 @@
-// ), packages/shared/src/orchestrationTiming.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/orchestrationTiming.ts @ ab3a3cd1.
 import { isOrchestrationV2WorkActive, type OrchestrationV2Subagent } from "@caveman-app/protocol";
 
 /** Unknown settled timing must not turn a task's age into its work duration. */

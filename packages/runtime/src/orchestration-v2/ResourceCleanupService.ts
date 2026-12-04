@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/ResourceCleanupService.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/ResourceCleanupService.ts @ ab3a3cd1.
 import { ThreadId } from "@caveman-app/protocol";
 import { CAVEMAN_PROVIDER, forgetCavemanThreads } from "@caveman-app/provider-caveman/server";
 import * as Context from "effect/Context";

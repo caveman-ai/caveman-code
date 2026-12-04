@@ -1,4 +1,4 @@
-// ), apps/server/src/mcp/OrchestratorMcpService.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/mcp/OrchestratorMcpService.test.ts @ ab3a3cd1.
 import * as fs from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";
@@ -2155,7 +2155,7 @@ describe("OrchestratorMcpService provider resolution", () => {
         // The lead's own limit is the tool's refusal.
         const refused = yield* service.delegateTask(scope, { task: "More.", title: "Too many", isolation: "worktree", clientRequestId: "builder-2" }).pipe(Effect.flip);
         assert.equal(refused.code, "limit_reached");
- // Shared isolation never asks Builders: upstream child (its dispatch, which this stand-in refuses).
+        // Shared isolation never asks Builders: T3's child (its dispatch, which this stand-in refuses).
         const before = asked.length;
         yield* service.delegateTask(scope, { task: "Here.", clientRequestId: "builder-3" }).pipe(Effect.exit);
         assert.equal(asked.length, before);
@@ -3586,7 +3586,7 @@ describe("OrchestratorMcpService provider resolution", () => {
       }).pipe(Effect.provide(layer.pipe(Layer.provide(layerDependencies))));
       const requests = dispatched.filter((c) => c.type === "delegated_task.request");
       const request = requests[0];
- // Its branch is named as the app names a chat's, never upstream temporary t3/<hash>.
+      // Its branch is named as the app names a chat's, never T3's temporary t3/<hash>.
       const strategy = request?.workspaceStrategy as { type: string; baseRef: string; startFromOrigin: boolean; branch?: string } | undefined;
       assert.deepEqual({ ...strategy, branch: undefined }, { type: "worktree", baseRef: "abc123", startFromOrigin: false, branch: undefined });
       assert.match(strategy?.branch ?? "", /^caveman\/work-in-your-own-checkout-[0-9a-f]{6}$/);

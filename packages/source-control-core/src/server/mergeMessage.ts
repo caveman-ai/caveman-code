@@ -1,4 +1,4 @@
-// ), packages/source-control-core/src/server/mergeMessage.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/source-control-core/src/server/mergeMessage.ts @ ab3a3cd1.
 const AGENT_EMAILS = new Set([
   "noreply@anthropic.com",
   "claude@anthropic.com",

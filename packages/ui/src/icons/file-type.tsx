@@ -1,4 +1,4 @@
-// ), apps/web/src/pierre-icons.ts and
+// Ported from T3 Code (MIT), apps/web/src/pierre-icons.ts and
 // apps/web/src/components/chat/PierreEntryIcon.tsx @ ab3a3cd1. File-type
 // marks for the Files tree, file chips in the chat and the launcher: Pierre's
 // "complete" set (@pierre/trees, Apache-2.0), each in its language's colour
@@ -113,7 +113,7 @@ const ICONS = {
 
 const resolver = createFileTreeIconResolver(ICONS);
 
-/** A built-in mark's colour per theme; upstream marks carry their own. */
+/** A built-in mark's colour per theme; T3's marks carry their own. */
 const COLORS: Record<string, readonly [light: string, dark: string]> = {
   astro: ["#a631be", "#d568ea"],
   babel: ["#d5a910", "#ffd452"],

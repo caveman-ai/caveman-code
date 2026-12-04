@@ -169,7 +169,7 @@ function PlanWindows({ engines }: { engines: ReadonlyArray<EngineDescriptor> }) 
 
 /**
  * native plan limits on a Mac: its login sits in the Keychain, so reading them asks macOS for
- * access (upstream enableCursorKeychain). Off until the person turns it on; shown once Cursor is connected.
+ * access (T3's enableCursorKeychain). Off until the person turns it on; shown once Cursor is connected.
  */
 export function CursorKeychainUsage() {
   const engines = useRuntimeSelector((v) => v.engines);

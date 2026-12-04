@@ -1,4 +1,4 @@
-// ), apps/server/src/project/AgentSessionImporter.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/project/AgentSessionImporter.ts @ ab3a3cd1.
 import {
   DEFAULT_MODEL,
   DEFAULT_MODEL_BY_PROVIDER,

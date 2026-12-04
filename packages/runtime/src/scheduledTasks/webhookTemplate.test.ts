@@ -1,4 +1,4 @@
-// ), apps/server/src/scheduledTasks/webhookTemplate.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/scheduledTasks/webhookTemplate.test.ts @ ab3a3cd1.
 import { assert, describe, it } from "@effect/vitest";
 import { collectComposerContextReferences } from "@caveman-app/shared/composerContextReferences";
 import { SKILL_MENTION_PATTERN } from "@caveman-app/shared/skillMention";

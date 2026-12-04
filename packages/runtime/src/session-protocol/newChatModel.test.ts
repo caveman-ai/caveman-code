@@ -49,7 +49,7 @@ const providers = Layer.succeed(ProviderRegistry.ProviderRegistry, {
     },
   ]),
 } as unknown as ProviderRegistry.ProviderRegistry["Service"]);
-// upstream settings, kept across the restarts below.
+// T3's settings, kept across the restarts below.
 const serverContext = await Effect.runPromise(
   Effect.flatMap(Scope.make(), (scope) => Layer.buildWithScope(ServerSettings.layerTest().pipe(Layer.orDie), scope)),
 );

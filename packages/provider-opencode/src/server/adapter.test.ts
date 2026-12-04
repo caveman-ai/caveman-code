@@ -1,4 +1,4 @@
-// ), packages/provider-opencode/src/server/adapter.test.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-opencode/src/server/adapter.test.ts @ 13aa882c22.
 // @effect-diagnostics-next-line nodeBuiltinImport:off - Exercise HTTP authentication with the real SDK.
 import * as NodeHttp from "node:http";
 import * as ChildProcess from "effect/process/ChildProcess";

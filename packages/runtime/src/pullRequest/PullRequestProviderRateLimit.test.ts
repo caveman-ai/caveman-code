@@ -1,4 +1,4 @@
-// ), apps/server/src/pullRequest/PullRequestProviderRateLimit.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/pullRequest/PullRequestProviderRateLimit.test.ts @ ab3a3cd1.
 import { SourceControlProviderKind } from "@caveman-app/protocol";
 import { assert, it } from "@effect/vitest";
 

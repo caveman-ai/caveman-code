@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/ThreadPullRequestService.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/ThreadPullRequestService.ts @ ab3a3cd1.
 import {
   canonicalRepositoryKey,
   sourceControlRepositorySelector,
@@ -131,7 +131,7 @@ export const make = Effect.gen(function* () {
    */
   const readThreadSnapshot = ({ threadId, backfill }: RefreshRequest) =>
     // PR fields and the event sequence from one reader transaction; the sequence guards the sync
- // against writes that land after it (upstream lightweight PR snapshot).
+    // against writes that land after it (T3's lightweight PR snapshot).
     orchestrator.getPullRequestSnapshot(
       threadId === null ? { unsettledOnly: !(backfill || pendingBackfill.size > 0) } : { threadId },
     );

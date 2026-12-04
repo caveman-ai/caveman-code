@@ -303,7 +303,7 @@ export class SessionModel {
         if (item?.kind !== "tool") return;
         const p = event.payload;
         const tool = this.ownTools.get(id);
- // A delegated task's card says it all (upstream): its row goes once the card is there.
+        // A delegated task's card says it all (T3 Code's): its row goes once the card is there.
         const task = tool?.def.summaryAction === "delegate" && p.status === "completed" ? resultTaskId(p.result) : undefined;
         if (task !== undefined && this.delegated.has(task)) {
           this.drop(id);

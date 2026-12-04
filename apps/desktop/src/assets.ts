@@ -1,4 +1,4 @@
-// ), apps/desktop/src/electron/ElectronProtocol.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/desktop/src/electron/ElectronProtocol.ts @ ab3a3cd1.
 // The window loads the web client from disk through a privileged custom
 // scheme (caveman-code://app/), so it gets a stable secure origin, its own
 // localStorage and a Content-Security-Policy header. Dropped from T3: the

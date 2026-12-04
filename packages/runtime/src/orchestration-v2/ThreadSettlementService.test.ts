@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/ThreadSettlementService.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/ThreadSettlementService.test.ts @ ab3a3cd1.
 import { SourceControlProviderKind } from "@caveman-app/protocol";
 import { assert, describe, expect, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
@@ -1730,7 +1730,7 @@ describe("ThreadSettlementServiceV2 worker", () => {
             ],
             [makeProject(PROJECT_ID, "/workspace/project-root")],
           ),
- // A live worktree has its .git (upstream #24803: a folder without one is not a worktree).
+          // A live worktree has its .git (T3's #24803: a folder without one is not a worktree).
           existingWorktreePaths: [
             "/workspace/project-root/.worktrees/live",
             "/workspace/project-root/.worktrees/live/.git",

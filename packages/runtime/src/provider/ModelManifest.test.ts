@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/ModelManifest.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/provider/ModelManifest.test.ts @ ab3a3cd1.
 import { afterAll, assert, beforeAll, describe, it } from "@effect/vitest";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { ProviderDriverKind } from "@caveman-app/protocol";

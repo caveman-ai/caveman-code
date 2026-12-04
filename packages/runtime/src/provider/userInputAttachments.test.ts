@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/userInputAttachments.test.ts @ ab3a3cd1; documents from 888a3d47d3.
+// Ported from T3 Code (MIT), apps/server/src/provider/userInputAttachments.test.ts @ ab3a3cd1; documents from 888a3d47d3.
 // @effect-diagnostics nodeBuiltinImport:off
 import * as NodeChildProcess from "node:child_process";
 import * as NodeFS from "node:fs";

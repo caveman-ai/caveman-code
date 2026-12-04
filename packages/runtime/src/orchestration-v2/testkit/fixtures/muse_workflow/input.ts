@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/testkit/fixtures/muse_workflow/input.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/testkit/fixtures/muse_workflow/input.ts @ 13aa882c22.
 import type { OrchestratorFixtureInput } from "../shared.ts";
 
 const MUSE_WORKFLOW_PROMPT =

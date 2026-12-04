@@ -1,4 +1,4 @@
-// ), packages/shared/src/cliArgs.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/cliArgs.ts @ ab3a3cd1.
 export interface ParsedCliArgs {
   readonly flags: Record<string, string | null>;
   readonly positionals: string[];

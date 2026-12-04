@@ -1,4 +1,4 @@
-// ), apps/server/src/project/ProjectFaviconResolver.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/project/ProjectFaviconResolver.test.ts @ ab3a3cd1.
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { execFileSync } from "node:child_process";
 import { closeSync, constants, openSync } from "node:fs";

@@ -1,4 +1,4 @@
-// ), packages/shared/src/testing/symlinks.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/testing/symlinks.ts @ ab3a3cd1.
 // @effect-diagnostics nodeBuiltinImport:off - one synchronous probe at module load, outside any Effect runtime.
 import * as NodeFS from "node:fs";
 import * as NodeOS from "node:os";

@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/ProviderSessionManager.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/ProviderSessionManager.ts @ ab3a3cd1.
 import { AgentScope } from "@caveman-app/shared/AgentScope";
 import * as KeyedLock from "@caveman-app/shared/KeyedLock";
 import { resolveProjectSettings } from "@caveman-app/shared/projectSettings";
@@ -302,7 +302,7 @@ export interface ProviderSessionManagerV2LayerOptions {
   readonly keepWarmMs?: number;
   /** Cap on how long idle release may be deferred for pending background work. */
   readonly maxIdlePinMs?: number;
- /** Test replay harnesses can omit upstream MCP server from provider protocol fixtures. */
+  /** Test replay harnesses can omit T3's MCP server from provider protocol fixtures. */
   readonly configureMcp?: boolean;
 }
 

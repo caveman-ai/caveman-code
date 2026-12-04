@@ -1,4 +1,4 @@
-// ), apps/server/src/preview/PortScanner.ts @ ab3a3cd1; perf from 3755b4970f.
+// Ported from T3 Code (MIT), apps/server/src/preview/PortScanner.ts @ ab3a3cd1; perf from 3755b4970f.
 /**
  * In-process PortScanner implementation.
  *

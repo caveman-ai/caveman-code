@@ -2,7 +2,7 @@
 // call runs once per (principal, method, request_id), an ask takes one answer, and a chat's calls on one connection
 // run in the order they arrived. Every check drives this runtime's own makeSessionProtocolServer (once, runCall,
 // serve, laneOf, the real ask.respond handler and oneAnswerPerAsk) over its real SessionStore on SQLite. The test
-// layers only wrap the store's receipt and record reads and upstream orchestrator (the engine) so a caller parks on a
+// layers only wrap the store's receipt and record reads and T3's orchestrator (the engine) so a caller parks on a
 // gate there: the checker then picks which parked caller moves next, and explores every order breadth first.
 // The coverage record and how to read a counterexample: .claude/skills/session-call-once-and-asks/SKILL.md.
 import {
@@ -241,7 +241,7 @@ const report = (title: string, verdict: Verdict<unknown>) => {
 const actionsIn = (verdict: Verdict<unknown>) =>
   verdict.ok ? [] : verdict.trace.map((step) => step.action);
 
-// The explored callers share the runtime's SQLite connections (its writer, and its reader for upstream projections) with the
+// The explored callers share the runtime's SQLite connections (its writer, and its reader for T3's projections) with the
 // runtime's own fibers, which hold them as long as their work takes. A caller waiting there has not parked: a step ends
 // only once it reached its next gate, or the checker reads a stale enabled set and replay finds the system changed.
 describe("the checker's steps and the runtime's own SQL work", () => {
@@ -499,7 +499,7 @@ describe("once(): a mutating call runs at most once per (principal, method, requ
 // ---------------------------------------------------------------------------------------------------------------
 // One answer per ask: answers to one engine approval from several places at once. Each reaches the real ask.respond
 // handler (oneAnswerPerAsk around answerAsk) through once(), by server.runCall. The engine is scripted: its record of
-// the ask (upstream projection) shows the answer only when the checker says it caught up, and it accepts or refuses each
+// the ask (T3's projection) shows the answer only when the checker says it caught up, and it accepts or refuses each
 // answer sent to it. Ten minutes may pass once its record caught up: oneAnswer.ts keeps answers that long because "the
 // engine's record has caught up by then", and only that assumption is modelled.
 

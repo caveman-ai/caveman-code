@@ -1,4 +1,4 @@
-// ), packages/provider-grok/src/server/driver.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-grok/src/server/driver.ts @ 13aa882c22.
 import { ProviderDriverKind } from "@caveman-app/protocol";
 import { GrokSettings } from "../settings.ts";
 import * as SecureRandom from "effect/crypto/SecureRandom";

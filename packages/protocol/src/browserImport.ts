@@ -1,4 +1,4 @@
-// ), packages/contracts/src/browserImport.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/contracts/src/browserImport.ts @ ab3a3cd1.
 /**
  * Browser import - pulling cookies from a browser already installed on the
  * machine into a Caveman Code browser profile.

@@ -1,4 +1,4 @@
-// ), apps/server/src/outboundHttp.test.ts @ 3ff452bd65.
+// Ported from T3 Code (MIT), apps/server/src/outboundHttp.test.ts @ 3ff452bd65.
 // @effect-diagnostics nodeBuiltinImport:off - the test runs a real TLS h2 server to see which protocol fetch negotiates.
 import * as NodeHttp2 from "node:http2";
 import * as NodeNet from "node:net";

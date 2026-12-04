@@ -1,4 +1,4 @@
-// ), packages/shared/src/codexFileCitations.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/codexFileCitations.ts @ ab3a3cd1.
 export interface CodexFileCitationLink {
   readonly path: string;
   readonly href: string;

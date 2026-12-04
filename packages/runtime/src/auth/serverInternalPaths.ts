@@ -1,4 +1,4 @@
-// ), apps/server/src/auth/serverInternalPaths.ts @ 6eef6811c3.
+// Ported from T3 Code (MIT), apps/server/src/auth/serverInternalPaths.ts @ 6eef6811c3.
 // @effect-diagnostics nodeBuiltinImport:off - Effect's realPath keeps the requested letter case.
 import * as NodeFS from "node:fs";
 import * as NodeFSP from "node:fs/promises";

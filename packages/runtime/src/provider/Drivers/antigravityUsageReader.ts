@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/Drivers/antigravityUsageReader.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), apps/server/src/provider/Drivers/antigravityUsageReader.ts @ 13aa882c22.
 // @effect-diagnostics-next-line nodeBuiltinImport:off - Effect's File.Info has no ctime, which the cache fingerprint needs.
 import * as NodeFSP from "node:fs/promises";
 

@@ -824,7 +824,7 @@ describe("workspace.create on a pull request", () => {
   beforeAll(async () => {
     root = tempRoot("sp-pr-");
     repo = makeRepo(root, { "README.md": "hi\n" });
- // The host's head of #7, as upstream checkout leaves it: a local branch at the pull request's commit.
+    // The host's head of #7, as T3's checkout leaves it: a local branch at the pull request's commit.
     git(repo, "checkout", "-q", "-b", "feature");
     fs.writeFileSync(path.join(repo, "feature.txt"), "from the pull request\n");
     git(repo, "add", ".");

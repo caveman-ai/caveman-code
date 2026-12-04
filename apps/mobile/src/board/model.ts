@@ -107,7 +107,7 @@ export interface AskOption {
 }
 
 /**
- * What a chat waits on you for (Session Protocol `ask`: upstream approval request, Claude's and Codex's question tool):
+ * What a chat waits on you for (Session Protocol `ask`: T3's approval request, Claude's and Codex's question tool):
  * - `approval`: a command it wants to run, and why, in a few words, when the risk needs saying (Deny or Allow);
  * - `question`: direction it needs, the ways it sees (one recommended), and room to tell it something else.
  * Either way `summary` says in a sentence or two, verb first, what it did so far and what it found, so the ask can be

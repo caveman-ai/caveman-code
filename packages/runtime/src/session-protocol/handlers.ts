@@ -1,4 +1,4 @@
-// Session Protocol v1 methods on top of upstream orchestrator. A workspace is a
+// Session Protocol v1 methods on top of T3's orchestrator. A workspace is a
 // T3 thread with its own worktree on caveman/<slug>; its session is the
 // thread's conversation, journaled by daemon.ts.
 import { spawn } from "node:child_process";
@@ -471,7 +471,7 @@ export { THIS_COMPUTER_LABEL, THIS_MAC };
 const FAR_FUTURE = "9999-12-31T23:59:59.000Z";
 /** The engine a runtime starts on when the Caveman engine cannot run here and the person chose none. */
 const INITIAL_ENGINE = "claude-agent";
-/** Settings' claude_idle_compaction onto upstream compactIdleThreads, and back. */
+/** Settings' claude_idle_compaction onto T3's compactIdleThreads, and back. */
 const IDLE_COMPACTION_FROM_WIRE = {
   on_return: "onReturn",
   before_cache_expires: "beforeCacheExpires",
@@ -905,7 +905,7 @@ export const makeHandlers = Effect.gen(function* () {
   const serverSettings = yield* Effect.serviceOption(ServerSettings.ServerSettingsService);
   // Reads an attached document's text (Word, Excel, slides) into a file beside it, for the engines.
   const documents = yield* Effect.serviceOption(DocumentText.DocumentText);
- // Stop's cascade, over the orchestrator itself (the same helper upstream effect worker uses).
+  // Stop's cascade, over the orchestrator itself (the same helper T3's effect worker uses).
   const stopDelegatedTasks = ThreadManagementService.makeStopDelegatedTasks({ getThreadRecords: orchestrator.getThreadRecords, dispatch: orchestrator.dispatch });
   const pluginRegistry = yield* Effect.serviceOption(PluginRegistry.PluginRegistry);
   const sourceControl = yield* Effect.serviceOption(SourceControlProviderRegistry.SourceControlProviderRegistry);
@@ -948,7 +948,7 @@ export const makeHandlers = Effect.gen(function* () {
     const gateway = session && cloudGateway(session);
     return session && { cloudUrl: session.cloud_url, accessToken: session.access_token, routingKey: routing?.key, ...(gateway ? { gatewayUrl: gateway } : {}) };
   });
- // Present where upstream orchestration runs (not in every test): ask.respond for an agent's request_secret.
+  // Present where T3's orchestration runs (not in every test): ask.respond for an agent's request_secret.
   const secretRequests = yield* Effect.serviceOption(SecretRequests.SecretRequests);
   const ports = yield* Effect.serviceOption(PortScanner.PortDiscovery);
   const launcher = yield* Effect.serviceOption(ExternalLauncher.ExternalLauncher);
@@ -1071,9 +1071,9 @@ export const makeHandlers = Effect.gen(function* () {
   const webKeyHandlers = makeWebKeyHandlers(host, yield* WebKeyChecker, secretsAllowed, insideComputer, yield* FirecrawlLocalBinary);
   // Settings > Secret providers (secretProviders.ts): 1Password, and the settings that point at it.
   const secretProviderHandlers = (yield* makeSecretProviderHandlers).handlers;
- // workspace.create's pull_request: upstream checkout of a pull request's head (absent in handler-only tests).
+  // workspace.create's pull_request: T3's checkout of a pull request's head (absent in handler-only tests).
   const gitManager = yield* Effect.serviceOption(GitManager);
- // pr.*: upstream pull request and guide services, where the runtime provides them (server.ts; not every test).
+  // pr.*: T3's pull request and guide services, where the runtime provides them (server.ts; not every test).
   const projectService = yield* Effect.serviceOption(ProjectService.ProjectService);
   const identities = yield* Effect.serviceOption(RepositoryIdentityResolver.RepositoryIdentityResolver);
   /** owner/name of the repository a checkout reads a bare pull request number in: its upstream, else its origin. */
@@ -1137,7 +1137,7 @@ export const makeHandlers = Effect.gen(function* () {
   const clientTools = yield* ClientTools;
   // Computer use on this Mac answers its own approvals (ask.respond); absent elsewhere.
   const macDesktop = yield* Effect.serviceOption(MacDesktop);
- // upstream switch plan: whether a new model selection moves the conversation to a new engine session.
+  // T3's switch plan: whether a new model selection moves the conversation to a new engine session.
   const switcher = Option.isSome(adapters)
     ? Option.some(
         yield* Effect.provide(
@@ -1170,7 +1170,7 @@ export const makeHandlers = Effect.gen(function* () {
   // project.discover: one scan at a time, kept a minute. Once a scan has finished, a read never waits on the
   // next one: an older answer is served while it runs. Warmed here, in the background.
   const gitHub = yield* Effect.serviceOption(GitHubApi.GitHubApi);
- // Settings > Keyboard: the app's own commands (app.*) in upstream keybindings.json service.
+  // Settings > Keyboard: the app's own commands (app.*) in T3's keybindings.json service.
   const keybindings = yield* Effect.serviceOption(Keybindings.Keybindings);
   const isAppCommand = (command: string): command is (typeof APP_KEYBINDING_COMMANDS)[number] => (APP_KEYBINDING_COMMANDS as ReadonlyArray<string>).includes(command);
   const appKeybindings = (config: ResolvedKeybindingsConfig) =>
@@ -1691,7 +1691,7 @@ export const makeHandlers = Effect.gen(function* () {
     Object.fromEntries(Object.entries(pins).map(([key, pin]) => [key, pin === null || pin === undefined ? null : pinOf(pin)]));
 
   /**
- * Settings > Work > Review: upstream reviewGuide* settings, which the guide service and its prewarm read, as the wire
+   * Settings > Work > Review: T3's reviewGuide* settings, which the guide service and its prewarm read, as the wire
    * names them. The guide model is a pin like a role's; absent is Auto.
    */
   const reviewSettingsOf = (server: ServerSettingsValue) => {
@@ -1724,7 +1724,7 @@ export const makeHandlers = Effect.gen(function* () {
     };
   };
 
- /** A guide model pin onto upstream selection, its effort under the model's own option name; null is Auto. */
+  /** A guide model pin onto T3's selection, its effort under the model's own option name; null is Auto. */
   const reviewModelOf = (pin: NonNullable<Settings["review_model"]> | null) =>
     Effect.gen(function* () {
       if (pin === null) return null;
@@ -1753,7 +1753,7 @@ export const makeHandlers = Effect.gen(function* () {
   });
 
   /**
- * Settings as settings.get reports them, from the saved ones (`raw`) and upstream (`server`, absent on a runtime without
+   * Settings as settings.get reports them, from the saved ones (`raw`) and T3's (`server`, absent on a runtime without
    * its orchestrator). With nothing saved, they are the app's defaults (the settings sync's, cloudLink/personSettings.ts).
    */
   const settingsFrom = (raw: string | undefined, server: ServerSettingsValue | undefined) => Effect.gen(function* () {
@@ -1780,9 +1780,9 @@ export const makeHandlers = Effect.gen(function* () {
       ...own,
       // CAVEMAN_CLOUD_URL decides the Cloud; what the person saved stays saved for when the pin goes.
       ...(pin ? { cloud_url: pin.cloudUrl, cloud_url_managed: true } : {}),
- // upstream setting, read by native driver; only a Mac keeps native login in the Keychain.
+      // T3's setting, read by Cursor's driver; only a Mac keeps Cursor's login in the Keychain.
       ...(server && process.platform === "darwin" ? { cursor_keychain_usage: server.cursorKeychainUsageEnabled } : {}),
- // When a chat is marked done by itself: upstream auto-settle settings, which its ThreadSettlementService reads.
+      // When a chat is marked done by itself: T3's auto-settle settings, which its ThreadSettlementService reads.
       ...(server
         ? {
             inbox_done_on_merge: server.sidebarAutoSettleOnMerge,
@@ -1792,9 +1792,9 @@ export const makeHandlers = Effect.gen(function* () {
             inbox_snooze_options: server.snoozePresets,
           }
         : {}),
- // When an idle Claude Agent chat compacts: upstream compactIdleThreads, which its IdleCompactionService reads.
+      // When an idle Claude Agent chat compacts: T3's compactIdleThreads, which its IdleCompactionService reads.
       ...(server ? { claude_idle_compaction: claudeIdleCompactionWire(server.compactIdleThreads) } : {}),
- // Suggested next messages: upstream promptSuggestionsEnabled, which the engines' session manager reads.
+      // Suggested next messages: T3's promptSuggestionsEnabled, which the engines' session manager reads.
       ...(server ? { prompt_suggestions: server.promptSuggestionsEnabled } : {}),
       subagent_max_depth: subagents.maxDepth,
       subagent_max_concurrent: subagents.maxConcurrent,
@@ -1802,20 +1802,20 @@ export const makeHandlers = Effect.gen(function* () {
       subagent_tree_token_ceiling: subagents.treeTokenCeiling,
       subagent_role_pins: Object.fromEntries(Object.entries(subagents.rolePins).flatMap(([role, pin]) => (pin ? [[role, wirePin(pin)]] : []))),
       subagent_task_pins: Object.fromEntries(Object.entries(subagents.taskPins).flatMap(([kind, pin]) => (pin ? [[kind, wirePin(pin)]] : []))),
- // Review guides' settings live in upstream, where the guide service enforces them: reported from there.
+      // Review guides' settings live in T3's, where the guide service enforces them: reported from there.
       ...reviewSettingsOf(server ?? DEFAULT_SERVER_SETTINGS),
     } satisfies Settings;
   });
   const getSettings = Effect.gen(function* () {
     const raw = yield* store.kvGet("settings");
- // delegate_task's limits live in upstream settings, where the orchestrator enforces them: reported from there.
+      // Review guides' settings live in T3's, where the guide service enforces them: reported from there.
     const server = Option.isSome(serverSettings)
       ? yield* serverSettings.value.getSettings.pipe(Effect.orElseSucceed(() => DEFAULT_SERVER_SETTINGS))
       : undefined;
     return yield* settingsFrom(raw, server);
   });
   /**
- * Held by every read-modify-write of the saved settings: settings.set reads them, waits on upstream settings file, then
+   * Held by every read-modify-write of the saved settings: settings.set reads them, waits on T3's settings file, then
    * writes them whole, and saves arrive side by side (no lane; settings sync calls it too).
    */
   const settingsLock = Semaphore.makeUnsafe(1);
@@ -1989,7 +1989,7 @@ export const makeHandlers = Effect.gen(function* () {
     autoRefusal(engine, cwd).pipe(Effect.flatMap((refusal) => (refusal === undefined ? Effect.void : fail("invalid_params", refusal))));
 
   /**
- * upstream model selection for engine/model, with the effort and speed as the model's own options (provider/effortOption.ts,
+   * T3's model selection for engine/model, with the effort and speed as the model's own options (provider/effortOption.ts,
    * speedOption.ts); on `account` when one is named. Each one named must be one the model offers.
    */
   const selectionFor = (engine: string, model: string, want: { readonly effort?: string | undefined; readonly speed?: string | undefined }, current?: string, account?: string) =>
@@ -2080,7 +2080,7 @@ export const makeHandlers = Effect.gen(function* () {
   // ------------------------------------------------------------ projects
 
   /**
- * Decides one T3 project command against its rows and commits its event (upstream ProjectService.commit
+   * Decides one T3 project command against its rows and commits its event (T3's ProjectService.commit
    * without its thread cascade: removing a project never deletes a workspace). Call inside projectLane.
    */
   const commitProject = (command: ProjectCommand) =>
@@ -2099,7 +2099,7 @@ export const makeHandlers = Effect.gen(function* () {
       return Option.getOrThrow(yield* projects.get(command.projectId, { includeDeleted: true }).pipe(Effect.orDie));
     });
 
- /** One of our projects' rows (a removed one too), or not_found; upstream own projects are not ours to change. */
+  /** One of our projects' rows (a removed one too), or not_found; T3's own projects are not ours to change. */
   const ownProject = (projectId: string) =>
     (isSessionProtocolProject(projectId) ? projects.get(ProjectId.make(projectId), { includeDeleted: true }).pipe(Effect.orDie) : Effect.succeed(Option.none())).pipe(
       Effect.flatMap(Option.match({ onNone: () => fail("not_found", `no project ${projectId}`), onSome: Effect.succeed })),
@@ -2107,7 +2107,7 @@ export const makeHandlers = Effect.gen(function* () {
 
   /**
    * Project `projectId` for the repository at `repoPath`: as it is when active, else created (a removed
- * one brought back, keeping its name). A T3 project at the same folder is upstream and does not stand in
+   * one brought back, keeping its name). A T3 project at the same folder is T3's and does not stand in
    * the way. Call inside projectLane.
    */
   const ensureProject = (projectId: ProjectId, repoPath: string, fallbackName: string, name?: string) =>
@@ -2659,7 +2659,7 @@ export const makeHandlers = Effect.gen(function* () {
         return { rootHeld, worktrees, chats: worktrees + (rootChat ? 1 : 0) };
       }),
     );
- /** The chats this computer has room for now (0 on This Mac, where a lead's builders are upstream children and the person's own chats are never refused). */
+  /** The chats this computer has room for now (0 on This Mac, where a lead's builders are T3's children and the person's own chats are never refused). */
   const freeWorktreeSlots = Effect.suspend(() =>
     cloud === undefined ? Effect.succeed(0) : Effect.all([chatsHeldHere, worktreesInUse("")]).pipe(Effect.map(([limit, use]) => Math.max(0, limit - use.chats))),
   );
@@ -3865,7 +3865,7 @@ export const makeHandlers = Effect.gen(function* () {
             .pipe(Effect.andThen(store.getWorkspace(id)));
           toolOpen = false;
         } else {
- // On a pull request: its head fetched into a local branch tracking the host's (upstream checkout), measured from its base.
+          // On a pull request: its head fetched into a local branch tracking the host's (T3's checkout), measured from its base.
           let base = baseRef;
           // A computer that booted with no copy of its repository clones it first; a chat that named no base starts
           // from the repository's default branch.
@@ -4051,7 +4051,7 @@ export const makeHandlers = Effect.gen(function* () {
     carrySeen: () => Effect.void,
   };
   /**
- * upstream thread records for the other workspaces text a person typed links to, the first MAX_THREAD_REFERENCES of them.
+   * T3's thread records for the other workspaces text a person typed links to, the first MAX_THREAD_REFERENCES of them.
    * A link's id is looked up in this runtime's store, its label never trusted. One this runtime does not have may be a
    * chat on another of the person's Macs: Cloud's peer lookup names it (its mail address only), all of them at once
    * and for PEER_LOOKUP_MS at most, so a message never waits on Cloud for long. An unknown id, the sending workspace
@@ -4164,7 +4164,7 @@ export const makeHandlers = Effect.gen(function* () {
       from?: WorkspaceRecord;
       /** An outside agent wrote it (its connection's principal and name): the message is the agent's, never the person's. */
       fromAgent?: { readonly principal: string; readonly name: string };
- /** A runtime wake (the Chief's watcher): upstream notification, queued behind any running turn, never the person's bubble. */
+      /** A runtime wake (the Chief's watcher): T3's notification, queued behind any running turn, never the person's bubble. */
       notification?: OrchestrationV2Notification;
       /** Attachments already in the store under this thread (a Chief note's images): dispatched as they are, none written. */
       stored?: ReadonlyArray<ChatAttachment>;
@@ -4185,7 +4185,7 @@ export const makeHandlers = Effect.gen(function* () {
     },
   ) =>
     Effect.suspend(() => takingIn(record.session.id, (arrive) => Effect.gen(function* () {
- // What follows decides from upstream own state whether the message starts a turn, queues or steers one. Until T3
+      // What follows decides from T3's own state whether the message starts a turn, queues or steers one. Until T3
  // takes commands that state is what the last process left, so the message waits for upstream startup first.
       yield* commandsReady;
       record = yield* live(record);
@@ -4319,7 +4319,7 @@ export const makeHandlers = Effect.gen(function* () {
         }
       }
       // Stop held the queue: the person writing again starts their message and lets the queue go after it
- // (upstream Resume: start, then queue.resume while that turn runs). A send right behind the stop, while the stopped
+      // (T3's Resume: start, then queue.resume while that turn runs). A send right behind the stop, while the stopped
       // turn still ends, goes ahead of the held queue and lets it go too: T3 would hold it with the rest.
       const releasesHeldQueue = (active === undefined || p.kind !== "steer") && (!p.generated || p.releasesQueue === true) && p.kind !== "queue" && queued.length > 0 && queued.every((run) => run.queueHeld === true);
       if (active === undefined && (queued.length === 0 || releasesHeldQueue)) {
@@ -4479,12 +4479,12 @@ export const makeHandlers = Effect.gen(function* () {
     })));
 
   /**
- * A follow-up T3 took into the chat's queue goes ahead of the queue (upstream queued-run.reorder), behind the follow-ups
+   * A follow-up T3 took into the chat's queue goes ahead of the queue (T3's queued-run.reorder), behind the follow-ups
    * waiting there already (followupGoesBefore: two sent behind a running turn start in the order they were sent), read
    * afresh before each try: the queue moves while it goes in. Its turn may start first (the turn ahead ended: answered
    * "started"), the run it goes ahead of may start or leave (tried again ahead of what waits now), or it may be where it
    * goes already.
- * upstream refusal of a try the queue as read again does not explain is said in the log, and the message waits where T3
+   * T3's refusal of a try the queue as read again does not explain is said in the log, and the message waits where T3
    * queued it: it is in the chat either way, and its answer says so (CHAOS seed 1: "Run … is not queued" failed a send
    * that ran).
    */
@@ -4663,7 +4663,7 @@ export const makeHandlers = Effect.gen(function* () {
       for (const run of queued) {
         const message = projection!.messages.find((m) => m.id === run.userMessageId);
         const shown = yield* store.sql<{ text: string }>`SELECT text FROM caveman_sp_display_text WHERE message_id = ${run.userMessageId}`.pipe(Effect.orDie);
- // Who sent it when it was not the person (upstream #26159): another chat's agent, an outside agent (its name, never
+        // Who sent it when it was not the person (T3's #26159): another chat's agent, an outside agent (its name, never
         // its principal), or a scheduled task.
         const sender =
           message?.senderThreadId === undefined
@@ -4769,7 +4769,7 @@ export const makeHandlers = Effect.gen(function* () {
    * Waits (at most `ms`) until the journal holds what `runIds` still owe it: the checkpoint and diff a stopped or
    * finishing turn gets after its end (T3 captures it in an effect of its own, which a loaded machine or a turn that
    * wrote many files makes take seconds), and every event of the thread T3 had by then (the turn's end). T3 first, then
- * this journal through upstream newest event of the thread. Answers what is still missing: "checkpoint" (T3 has not
+   * this journal through T3's newest event of the thread. Answers what is still missing: "checkpoint" (T3 has not
    * written it), "journal" (this journal is behind T3), "unread" (T3 could not say, in the log), or undefined: nothing.
    */
   const owedWritten = (record: WorkspaceRecord, runIds: ReadonlyArray<RunId>, ms: number) =>
@@ -4790,11 +4790,11 @@ export const makeHandlers = Effect.gen(function* () {
     });
 
   /**
- * upstream Stop of the chat's turn (stopTarget: the newest one not done), its queue held. A turn still preparing takes a
+   * T3's Stop of the chat's turn (stopTarget: the newest one not done), its queue held. A turn still preparing takes a
    * stop once T3 has made its first node: until then it is asked again for up to 10 s, or until it ends by itself (a
    * stop right behind a send, CHAOS-7). A turn whose engine is done, with only its checkpoint left ("waiting"), is not
- * upstream to interrupt: upstream own Stop holds its queue instead, and it ends by itself a moment later. Answers the turn the
- * stop was for (undefined: none) and the thread as last read; upstream refusal otherwise. Each try is its own command
+   * T3's to interrupt: T3's own Stop holds its queue instead, and it ends by itself a moment later. Answers the turn the
+   * stop was for (undefined: none) and the thread as last read; T3's refusal otherwise. Each try is its own command
    * under `requestId` (T3 keeps a refused command's answer under its id). `parked`: a park's, whose Stop says so and
    * leaves the chat's delegated agents as they are.
    */
@@ -7282,7 +7282,7 @@ export const makeHandlers = Effect.gen(function* () {
         return yield* Effect.logWarning(`copy: ${sessionId}'s copy with Caveman Cloud holds no events, so this journal stays as it is under epoch ${epoch} and copies again`);
       }
       const head = ordered.at(-1)?.cursor ?? 0;
- // A chat this start has not checked: what it journaled since the stop (upstream recovery ending the turn the stop cut,
+      // A chat this start has not checked: what it journaled since the stop (T3's recovery ending the turn the stop cut,
       // a continuation) goes on after the copy, never lost with the rest of this journal.
       const since = unchecked.get(sessionId);
       const carried = yield* store.transact(
@@ -7332,7 +7332,7 @@ export const makeHandlers = Effect.gen(function* () {
    * what it held and reads the journal again (CHAOS-5): one that only lives here at once; a copied one once Cloud's copy
    * was checked, Cloud giving the epoch under the lease. Even a parked/moved-away copy must not allocate a local epoch:
    * Cloud may already use that number for its continuation. Until then (X-4: `unchecked`, with the head the stop left)
- * nobody's message goes to it and nothing copies; what upstream own recovery journals meanwhile (the end of the turn the
+   * nobody's message goes to it and nothing copies; what T3's own recovery journals meanwhile (the end of the turn the
    * stop cut) is this run's, kept on top of the copy when the journal is rebuilt from it.
    */
   const unchecked = new Map<string, number>();
@@ -8203,7 +8203,7 @@ export const makeHandlers = Effect.gen(function* () {
    * which tools already ran, what was queued behind it let go after it, as a turn the lease stop paused resumes
    * (resumeOne). Nothing carries on where the person has spoken since, the turn ended by itself, or the chat was taken
    * from its copy (its adopt carried the turn on). A turn the computer went down with before the park stopped it (the
- * stop's deadline, mid-tool) has no mark: upstream restart continuation carries it on, as after any crash, told that what
+   * stop's deadline, mid-tool) has no mark: T3's restart continuation carries it on, as after any crash, told that what
    * it started may or may not have finished. True once nothing more is owed for the chat.
    */
   const resumeStopped = (sessionId: string, marker: Stopped) =>
@@ -9491,7 +9491,7 @@ export const makeHandlers = Effect.gen(function* () {
   /**
    * The first turn on an adopted chat's resumed session failed before it did anything (the CLI would not resume it:
    * another account, a session it could not read): the chat continues on a fresh session of the engine with its
- * conversation handed over as context (upstream create_with_handoff for an imported thread), and the person's message
+   * conversation handed over as context (T3's create_with_handoff for an imported thread), and the person's message
    * runs again there, once.
    */
   const handOverIfResumeFailed = (sessionId: string, done: SessionEvent) =>
@@ -11131,7 +11131,7 @@ export const makeHandlers = Effect.gen(function* () {
         if (!offered.includes(response.option_id)) return yield* fail("invalid_params", `option_id must be one of the ask's options (${offered.join(", ")})`);
       }
       if (response.kind === "tool") return yield* fail("invalid_params", "a tool response answers a custom tool call, and this ask is not one");
- // A note goes with a deny, to an approval whose engine takes one (upstream #23657): the agent that asked reads it.
+      // A note goes with a deny, to an approval whose engine takes one (T3's #23657): the agent that asked reads it.
       const feedback = response.kind === "approval" ? response.feedback?.trim() : undefined;
       if (response.kind === "approval" && response.feedback !== undefined) {
         const live = request.responseCapability.type === "live" && request.responseCapability.supportsFeedback === true && request.kind !== "user_input";
@@ -11965,7 +11965,7 @@ export const makeHandlers = Effect.gen(function* () {
     );
   /** Puts back what keepUncommitted kept, as uncommitted changes again, when the branch is where it was. */
   /**
- * Where workspace.restore puts a delegated agent back (its checkout was its lead's or upstream, and archive left it): the
+   * Where workspace.restore puts a delegated agent back (its checkout was its lead's or T3's, and archive left it): the
    * checkout it had while that is still one, else its lead's as it is now when it worked there, on its lead's branch.
    * Undefined when neither (its own worktree went some other way): restore makes it one as for a chat. Refuses while
    * the lead it shared a checkout with is archived, since that checkout comes back with the lead.
@@ -12097,7 +12097,7 @@ export const makeHandlers = Effect.gen(function* () {
         const id = randomUUID();
         const slug = opts.slug;
         const branch = `caveman/${slug}-${id.slice(0, 6)}`;
- // upstream thread.fork keeps the source thread's projectId, so the fork's record does too.
+        // T3's thread.fork keeps the source thread's projectId, so the fork's record does too.
         const projectId = projectIdOf(source);
         yield* inProject(projectId, source.workspace.repo, source.internal.repoPath!, Effect.void);
         // A chat in several sources forks every source: a folder of its own with a worktree of each, each at the
@@ -12134,7 +12134,7 @@ export const makeHandlers = Effect.gen(function* () {
         const goal = [...prefix].reverse().find((e): e is Extract<SessionEvent, { type: "goal.updated" }> => e.type === "goal.updated")?.payload;
         // What the source is at now is not the fork's: the fork's activity is folded from the prefix below. A fork is the
         // person's, even of a chat an outside agent started: it never becomes that agent's to change. Nor are the
- // source's done, pin, snooze and read marks: upstream fork starts its thread without them (ThreadForkService).
+        // source's done, pin, snooze and read marks: T3's fork starts its thread without them (ThreadForkService).
         const { activity: _activity, started_by: _startedBy, inbox: _inbox, ...sourceWorkspace } = source.workspace;
         const record: WorkspaceRecord = {
           workspace: {
@@ -12394,7 +12394,7 @@ export const makeHandlers = Effect.gen(function* () {
         creationSource: "web",
         commandId: commandId(input.threadId, "create"),
         threadId: input.threadId,
- // Ours, so upstream workers leave the thread alone; no project row, so no project list shows it.
+        // Ours, so T3's workers leave the thread alone; no project row, so no project list shows it.
         projectId: projectIdFor(input.worktreePath),
         title: input.title,
         modelSelection: input.modelSelection,
@@ -12425,7 +12425,7 @@ export const makeHandlers = Effect.gen(function* () {
      * starts in between. ponytail: a turn started outside that queue (a peer's mail waking the Chief, a turn.submit
      * straight to its session) between the read below and the detach is not excluded; detach would interrupt it (its
      * run ends interrupted, and the Chief sees it). Closing that would need a "release only if idle" in the provider
- * session manager (upstream busyTurns), which has no public API for it; the window is one projection read wide.
+     * session manager (T3's busyTurns), which has no public API for it; the window is one projection read wide.
      */
     reopen: (record) =>
       Effect.gen(function* () {
@@ -13424,7 +13424,7 @@ export const makeHandlers = Effect.gen(function* () {
         yield* previews.stopFor(record.workspace.id);
         const worktree = record.internal.worktreePath;
         // A Cloud computer's workspace is the checkout itself: it goes with the computer.
- // A delegated agent's checkout is upstream (its parent's, or one T3 prepared): it stays.
+        // A delegated agent's checkout is T3's (its parent's, or one T3 prepared): it stays.
         const removable = worktree !== null && worktree !== record.internal.repoPath && !record.internal.delegated;
         if (worktree && fs.existsSync(worktree) && severalSources(record)) {
           // A chat in several sources: each source's archive script, then each one's uncommitted work kept in its
@@ -13477,7 +13477,7 @@ export const makeHandlers = Effect.gen(function* () {
             yield* gitOrFail(driver.removeWorktree({ cwd: record.internal.repoPath ?? worktree, path: worktree, force: true })).pipe(Effect.tapError(() => unkeep));
           }
         }
- // upstream thread is archived too: its engine session closes for good (its MCP credential revoked), its terminals
+        // T3's thread is archived too: its engine session closes for good (its MCP credential revoked), its terminals
         // and PR watches end, and nothing (a usage-limit retry, a PR wake) starts a turn on the archived chat. After the
         // worktree went: an archive made again once this failed finds no worktree, and keeps nothing twice.
         if (projection !== undefined && projection.thread.archivedAt === null) {
@@ -13501,7 +13501,7 @@ export const makeHandlers = Effect.gen(function* () {
       Effect.gen(function* () {
         const record = yield* recordByWorkspace(p.workspace_id);
         if (record.workspace.kind === "chief") return yield* fail("invalid_state", "the Chief has no place in the inbox");
- // Archive archives upstream thread, which takes no done, snooze or pin then; a read mark it still takes.
+        // Archive archives T3's thread, which takes no done, snooze or pin then; a read mark it still takes.
         if (record.workspace.status === "archived" && p.action.do !== "seen" && p.action.do !== "unread") {
           return yield* fail("invalid_state", "This chat is archived: Restore brings it back, and then it can be marked done, snoozed or pinned.");
         }
@@ -13550,7 +13550,7 @@ export const makeHandlers = Effect.gen(function* () {
           for (const checkout of several) if (!checkout.folder) yield* bringBackUncommitted(record, path.join(disk.worktreePath, checkout.name));
         } else if (!record.internal.inFolder && agentHome === undefined) yield* bringBackUncommitted(record, disk.worktreePath);
         const threadId = ThreadId.make(record.internal.threadId);
- // Archive archived upstream thread too (one archived before it did is not): it takes turns again.
+        // Archive archived T3's thread too (one archived before it did is not): it takes turns again.
         if ((yield* orchestrator.getThreadShell(threadId).pipe(Effect.orElseSucceed(() => null)))?.archivedAt != null) {
           yield* dispatch({ type: "thread.unarchive", commandId: commandId(record.session.id, p.request_id, "restore-unarchive"), threadId });
         }
@@ -13590,7 +13590,7 @@ export const makeHandlers = Effect.gen(function* () {
             return shell ? withInbox(restored, inboxOf(shell)) : restored;
           }),
         );
- // An agent's checkout was set up as its lead's or upstream: nothing runs in it again.
+        // An agent's checkout was set up as its lead's or T3's: nothing runs in it again.
         if (agentHome === undefined) yield* startSetup(next, repoPath, secretsAllowed(ctx.principal)).pipe(Effect.catchCause(() => Effect.void), Effect.forkDetach);
         return next.workspace;
       }),
@@ -13720,7 +13720,7 @@ export const makeHandlers = Effect.gen(function* () {
       Effect.gen(function* () {
         const record = yield* recordBySession(p.session_id);
         const threadId = ThreadId.make(record.internal.threadId);
- // Stop is upstream Stop: the turn ends, queued inputs wait for the next message, and every
+        // Stop is T3's Stop: the turn ends, queued inputs wait for the next message, and every
         // delegated agent under the thread stops (the held run's delegated-tasks.stop effect).
         // Their transcripts, diffs and partial results stay in their own threads.
         const { stopped, projection } = yield* interruptTurn(record, p.request_id);
@@ -13730,7 +13730,7 @@ export const makeHandlers = Effect.gen(function* () {
           return { turn_id: stopped };
         }
         // A turn that ended can leave work running: async agents a lead delegated, or background shells and
- // agents its engine still runs (a dev server, a watch loop). upstream Stop ends that too: thread.stop
+        // agents its engine still runs (a dev server, a watch loop). T3's Stop ends that too: thread.stop
         // reaches the latest run's engine process, which takes its background work with it.
         if (projection === undefined) return {};
         const agentsWorking = projection.subagents.some((task) => task.origin === "app_owned" && ACTIVE_TASK_STATUSES.has(task.status));
@@ -13973,7 +13973,7 @@ export const makeHandlers = Effect.gen(function* () {
       Effect.gen(function* () {
         const record = yield* recordBySession(p.session_id).pipe(Effect.flatMap(ownCheckout), Effect.flatMap(live));
         const worktree = yield* worktreeOf(record);
- // Under the checkout's lease, as upstream turn start and rollback are: no turn starts in it between the checks and the writes.
+        // Under the checkout's lease, as T3's turn start and rollback are: no turn starts in it between the checks and the writes.
         return yield* withWorkspaceLease(
           path.resolve(worktree),
           Effect.gen(function* () {
@@ -14447,7 +14447,7 @@ export const makeHandlers = Effect.gen(function* () {
         if (Option.isNone(ports)) return { servers: [] };
         // A This Mac workspace's computer is this machine: every local server is on it.
         const servers = yield* ports.value.scan();
- // upstream #22542: the ones this chat's terminals or agent started say so, and can be stopped from here.
+        // T3 Code's #22542: the ones this chat's terminals or agent started say so, and can be stopped from here.
         const thread = record.internal.threadId;
         return {
           servers: servers.map((server) => {
@@ -14552,7 +14552,7 @@ export const makeHandlers = Effect.gen(function* () {
     "term.list": () => fail("internal", "term.list is served by the connection"),
     "term.attach": () => fail("internal", "term.attach is served by the connection"),
     "term.detach": () => fail("internal", "term.detach is served by the connection"),
- // upstream #26304: one file-change step's recorded patch, read on demand (the journal keeps only its counts).
+    // T3 Code's #26304: one file-change step's recorded patch, read on demand (the journal keeps only its counts).
     "tool.diff": (p) =>
       Effect.gen(function* () {
         const record = yield* recordByWorkspace(p.workspace_id);
@@ -14685,7 +14685,7 @@ export const makeHandlers = Effect.gen(function* () {
         return record.session;
       }),
 
- // The composer's "/" lists these under the engine; they are sent as typed (upstream provider slash commands).
+    // The composer's "/" lists these under the engine; they are sent as typed (T3's provider slash commands).
     "engine.commands": (p) =>
       Effect.gen(function* () {
         const record = yield* recordByWorkspace(p.workspace_id);
@@ -14798,7 +14798,7 @@ export const makeHandlers = Effect.gen(function* () {
             }), provider)],
             ...(defaultModel ? { default_model: defaultModel } : {}),
             // Without approvals an engine cannot ask, so only full access is honest; else the modes its provider
- // offers (upstream supportedRuntimeModes), all four when it names none.
+            // offers (T3's supportedRuntimeModes), all four when it names none.
             ...(caps && !caps.approvals.supportsCommandApproval && !caps.approvals.supportsFileChangeApproval
               ? { access_modes: ["full" as const] }
               : provider?.supportedRuntimeModes?.length
@@ -15268,7 +15268,7 @@ export const makeHandlers = Effect.gen(function* () {
         Effect.flatMap((rows) => Effect.forEach(rows.filter((row) => isSessionProtocolProject(row.projectId)), projectView, { concurrency: "unbounded" })),
         Effect.map((list) => ({ projects: list })),
       ),
- // The names from upstream ref snapshot of the repository, local branches only: a chat's base is a branch here, and its
+    // The names from T3's ref snapshot of the repository, local branches only: a chat's base is a branch here, and its
     // pull request opens against it. Without a query (the picker opening) the snapshot is read again, so a branch made
     // since shows; a query filters that read. The checkout's branch is read as workspace.create reads its default
     // (currentBranch), never from the snapshot, which lags a switch by seconds: what the bar names is what a chat gets.
@@ -15396,7 +15396,7 @@ export const makeHandlers = Effect.gen(function* () {
             // A pick is a value kept here, never a file read again: "auto" drops it.
             ...(p.logo === "auto" ? { logo: null } : p.logo === "none" ? { logo: "none" as const } : picked !== undefined ? { logo: picked } : {}),
           });
- // The name, pin and archive are the project's own event (upstream project.meta.update); the times are the runtime's.
+          // The name, pin and archive are the project's own event (T3's project.meta.update); the times are the runtime's.
           const next =
             p.name === undefined && p.pinned === undefined && p.archived === undefined
               ? row

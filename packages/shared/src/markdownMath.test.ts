@@ -1,4 +1,4 @@
-// ), packages/shared/src/markdownMath.test.ts @ cb0553ea39.
+// Ported from T3 Code (MIT), packages/shared/src/markdownMath.test.ts @ cb0553ea39.
 import type { Nodes } from "mdast";
 import { describe, expect, it } from "vitest";
 

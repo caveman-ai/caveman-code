@@ -1,4 +1,4 @@
-// ), packages/client-runtime/src/preview/serverBrowserStream.ts @ ab3a3cd1
+// Ported from T3 Code (MIT), packages/client-runtime/src/preview/serverBrowserStream.ts @ ab3a3cd1
 // (modifier bitmask, input coalesced per animation frame), moved onto Session
 // Protocol's browser.* and computer.* methods.
 //

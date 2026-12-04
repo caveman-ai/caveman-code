@@ -1,4 +1,4 @@
-// ), apps/server/src/assets/icns.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/assets/icns.test.ts @ ab3a3cd1.
 import { describe, expect, it } from "vitest";
 
 import { extractIcnsPng } from "./icns.ts";

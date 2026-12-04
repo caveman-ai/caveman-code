@@ -1,4 +1,4 @@
-// ), packages/shared/src/mcpResponsePayloads.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/mcpResponsePayloads.ts @ ab3a3cd1.
 // MCP responses carry opaque JSON-RPC that callers relay verbatim.
 // @effect-diagnostics preferSchemaOverJson:off
 /**

@@ -1,5 +1,5 @@
 // What a finished turn changed and the row under it, as the desktop draws them (apps/web/src/components/transcript/
-// TurnChanges.tsx, using compact styling): "Changed 4 files" with the lines added and removed and Review, then each file with
+// TurnChanges.tsx, after MonoCode): "Changed 4 files" with the lines added and removed and Review, then each file with
 // its type's mark and its counts in their own columns (a zero says nothing), the first three and "Show 1 more file".
 // The board keeps no checkpoints, so the card has no Undo or Keep, as the desktop's has none for files no checkpoint
 // saw. Under the turn, its footer: copy the answer, read it aloud and share it (the phone's own, 2026-10-26), then when

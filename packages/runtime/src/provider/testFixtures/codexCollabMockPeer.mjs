@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/testFixtures/codexCollabMockPeer.mjs @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/provider/testFixtures/codexCollabMockPeer.mjs @ ab3a3cd1.
 // Minimal codex app-server stand-in, spawned as the Codex binary by the
 // provider readiness probe tests. Answers the handshake and, for session
 // requests, returns REAL captured responses (codexMultiAgentWire.json), then

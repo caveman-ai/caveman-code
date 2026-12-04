@@ -1,4 +1,4 @@
-// ), apps/server/src/project/ProjectService.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/project/ProjectService.ts @ ab3a3cd1.
 import {
   CommandId,
   type OrchestrationProjectShell,
@@ -346,7 +346,7 @@ export const make = Effect.gen(function* () {
             .pipe(
               Effect.map((rows) =>
                 Option.fromUndefinedOr(
- // Ours: T3 surfaces see only upstream projects at a root.
+                  // Ours: T3 surfaces see only T3's projects at a root.
                   rows.find(
                     (row) =>
                       row.workspaceRoot === normalized && !isSessionProtocolProject(row.projectId),

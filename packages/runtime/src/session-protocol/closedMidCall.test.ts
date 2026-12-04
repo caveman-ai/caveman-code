@@ -29,7 +29,7 @@ import {
   until,
 } from "./testHarness.ts";
 
-/** upstream terminal manager stand-in: plays output the test writes; an attach's scrollback comes once the test lets it. */
+/** T3's terminal manager stand-in: plays output the test writes; an attach's scrollback comes once the test lets it. */
 const terminal = {
   opened: [] as Array<{ terminalId: string; threadId: string }>,
   listeners: new Set<(event: never) => Effect.Effect<void>>(),

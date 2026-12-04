@@ -1001,7 +1001,7 @@ describe("archiving a chat whose engine is at work", () => {
     const stopped = { threadArchived: true, activeRuns: [], liveSessions: [] };
     await until(async () => JSON.stringify(await engine()) === JSON.stringify(stopped), 10_000).catch(() => undefined);
     expect(await engine()).toEqual(stopped);
- // upstream own archive cleanup ran: the engine session's detach revoked the thread's MCP credential, and its terminals
+    // T3's own archive cleanup ran: the engine session's detach revoked the thread's MCP credential, and its terminals
     // were cleaned up.
     const cleanup = () => {
       const db = new DatabaseSync(config.dbPath, { readOnly: true });

@@ -1,4 +1,4 @@
-// ), packages/effect-codex-app-server/src/replay.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/effect-codex-app-server/src/replay.ts @ ab3a3cd1.
 import * as Cause from "effect/Cause";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";

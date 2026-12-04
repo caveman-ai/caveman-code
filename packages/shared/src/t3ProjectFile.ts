@@ -1,4 +1,4 @@
-// ), packages/shared/src/t3ProjectFile.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/t3ProjectFile.ts @ ab3a3cd1.
 import * as Exit from "effect/Exit";
 import * as Schema from "effect/Schema";
 

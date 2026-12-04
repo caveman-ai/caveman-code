@@ -1,4 +1,4 @@
-// ), apps/server/src/checkpointing/CheckpointDiffQuery.ts @ ab3a3cd1; perf from 87ae8d5815.
+// Ported from T3 Code (MIT), apps/server/src/checkpointing/CheckpointDiffQuery.ts @ ab3a3cd1; perf from 87ae8d5815.
 /**
  * CheckpointDiffQuery - Query interface for computed checkpoint diffs.
  *

@@ -1,4 +1,4 @@
-// ), apps/server/src/bin.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/bin.ts @ ab3a3cd1.
 /**
  * Thin CLI entry.
  *
@@ -27,7 +27,7 @@ if (
   })
 ) {
   markStartup("Node ready");
- // V8's code cache for the module graph below (upstream desktop compileCache.ts): a warm start skips
+  // V8's code cache for the module graph below (T3's desktop compileCache.ts): a warm start skips
   // most of its compile, ~0.5 s of the bundle's. The process's own setting, never inherited by the
   // engines and terminals it spawns. Skipped under AppImage, whose mount path changes per launch, and
   // on Windows, which writes the cache's files slowly and synchronously on the main thread at the first

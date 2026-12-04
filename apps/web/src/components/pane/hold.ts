@@ -1,4 +1,4 @@
-// A pane switching chats keeps the chat on screen until the next one's history is in (upstream ChatView holds the last
+// A pane switching chats keeps the chat on screen until the next one's history is in (T3's ChatView holds the last
 // ready timeline the same way, `resolveThreadSwitchTimeline`): the switch happens in one frame, never through an empty
 // pane or a loading line that shows for a moment. It holds only a little while (PaneFrame HOLD_MS); after that the
 // next chat shows, with its loading line at once.

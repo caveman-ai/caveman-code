@@ -1,4 +1,4 @@
-// ), apps/server/src/vcs/GitVcsDriverCore.test.ts @ ab3a3cd1; perf from d6888999db, e2cc34f1e4, b8d9637003, be21de48bc, cfbd463110, c1c6be8b87, 8de7e3502c.
+// Ported from T3 Code (MIT), apps/server/src/vcs/GitVcsDriverCore.test.ts @ ab3a3cd1; perf from d6888999db, e2cc34f1e4, b8d9637003, be21de48bc, cfbd463110, c1c6be8b87, 8de7e3502c.
 // @effect-diagnostics nodeBuiltinImport:off - realpathSync.native resolves Windows 8.3 short names, which the Effect realPath does not.
 import * as NodeFS from "node:fs";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";

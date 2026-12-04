@@ -1,4 +1,4 @@
-// ), packages/source-control-github/src/server/githubStackRebase.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/source-control-github/src/server/githubStackRebase.ts @ ab3a3cd1.
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Redacted from "effect/Redacted";

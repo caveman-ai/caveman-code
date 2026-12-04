@@ -1,4 +1,4 @@
-// ), packages/shared/src/path.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/path.ts @ ab3a3cd1.
 export function isWindowsDrivePath(value: string): boolean {
   return /^[a-zA-Z]:([/\\]|$)/.test(value);
 }

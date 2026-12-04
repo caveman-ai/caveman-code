@@ -1,4 +1,4 @@
-// ), packages/shared/src/httpObservability.ts @ 6d46336476.
+// Ported from T3 Code (MIT), packages/shared/src/httpObservability.ts @ 6d46336476.
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Headers from "effect/http/Headers";

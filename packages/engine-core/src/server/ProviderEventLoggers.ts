@@ -1,4 +1,4 @@
-// ), packages/provider-core/src/server/ProviderEventLoggers.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/provider-core/src/server/ProviderEventLoggers.ts @ ab3a3cd1.
 /**
  * Provider event logging as the server offers it to drivers: one stream for
  * the provider's native protocol frames and one for canonical orchestration

@@ -1,4 +1,4 @@
-// ), packages/source-control-azure-devops/src/client/definition.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/source-control-azure-devops/src/client/definition.ts @ 13aa882c22.
 import { SourceControlProviderKind } from "@caveman-app/protocol";
 import { canonicalRepositoryKey } from "@caveman-app/shared/sourceControl";
 import {

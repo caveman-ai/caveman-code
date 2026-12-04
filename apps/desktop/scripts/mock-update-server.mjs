@@ -1,4 +1,4 @@
-// ), scripts/mock-update-server.ts @ 67eebaca23, without Effect: serves a folder as an update
+// Ported from T3 Code (MIT), scripts/mock-update-server.ts @ 67eebaca23, without Effect: serves a folder as an update
 // feed on 127.0.0.1, laid out as download.caveman.so is (code/mac/latest-mac.yml and the zips beside it,
 // code/nightly/mac/... for Nightly), so a build made without --release can update against it:
 //   node apps/desktop/scripts/mock-update-server.mjs <root> [port]

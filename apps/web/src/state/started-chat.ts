@@ -1,6 +1,6 @@
 // A chat New chat just started, handed to the chat's pane: its first message, as the new chat already showed it
 // under the docked box. The pane draws it, and its working line, where they will stand until the chat's history is in,
-// so the new chat becomes the chat with nothing on screen moving (upstream draft thread becoming the thread).
+// so the new chat becomes the chat with nothing on screen moving (T3 Code's draft thread becoming the thread).
 import type { TranscriptItem } from "./transcript-model.ts";
 
 export type FirstMessage = Extract<TranscriptItem, { kind: "user" }>;

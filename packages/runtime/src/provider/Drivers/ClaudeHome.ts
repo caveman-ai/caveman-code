@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/Drivers/ClaudeHome.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/provider/Drivers/ClaudeHome.ts @ ab3a3cd1.
 import type { ClaudeSettings } from "@caveman-app/protocol";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";

@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/testkit/fixtures/opencode2_inbox/input.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/testkit/fixtures/opencode2_inbox/input.ts @ 13aa882c22.
 import {
   OPENCODE2_CANCELLED_PROMPT,
   OPENCODE2_QUEUED_PROMPT,

@@ -1,4 +1,4 @@
-// turn.submit's inline attachments land in upstream attachment store, where the engine adapters read them.
+// turn.submit's inline attachments land in T3's attachment store, where the engine adapters read them.
 import { randomBytes } from "node:crypto";
 import * as fs from "node:fs";
 import * as os from "node:os";

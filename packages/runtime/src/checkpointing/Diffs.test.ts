@@ -1,4 +1,4 @@
-// ), apps/server/src/checkpointing/Diffs.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/checkpointing/Diffs.test.ts @ ab3a3cd1.
 import { describe, expect, it } from "vitest";
 
 import { parseTurnDiffFilesFromNumstat } from "./Diffs.ts";

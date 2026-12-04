@@ -1,4 +1,4 @@
-// ), packages/source-control-core/src/server/SourceControlRateLimit.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/source-control-core/src/server/SourceControlRateLimit.ts @ ab3a3cd1.
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";

@@ -5,7 +5,7 @@ import { menuDescription } from "./menu";
 
 /*
  * Permissions: what the engine may do without asking (Session Protocol
- * AccessMode, upstream runtime modes and labels). A row of the chat's
+ * AccessMode, T3 Code's runtime modes and labels). A row of the chat's
  * settings (chat-settings.tsx), behind the sliders on the composer's bottom
  * bar: "Permissions  Full access ›", the modes beside it, only those the engine
  * offers, each with one plain line. A pick applies to that chat; new chats
@@ -24,7 +24,7 @@ export const ACCESS: Record<AccessMode, { label: string; line: string; icon: Ico
   full: { label: "Full access", line: "Allow commands and edits without prompts", icon: SquareUnlock02Icon },
 };
 
-/** upstream initial default for new chats. */
+/** T3's initial default for new chats. */
 export const DEFAULT_ACCESS: AccessMode = "full";
 
 /**

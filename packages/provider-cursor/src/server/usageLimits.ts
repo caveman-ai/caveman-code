@@ -1,4 +1,4 @@
-// ), packages/provider-cursor/src/server/usageLimits.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-cursor/src/server/usageLimits.ts @ 13aa882c22.
 import type { ServerProviderUsageWindow } from "@caveman-app/protocol";
 import type { CursorSettings } from "../settings.ts";
 import * as HostProcess from "@caveman-app/shared/HostProcess";

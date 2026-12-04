@@ -1,4 +1,4 @@
-// ), packages/provider-opencode/src/server/OpenCodeRuntime.cliParsers.test.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-opencode/src/server/OpenCodeRuntime.cliParsers.test.ts @ 13aa882c22.
 import * as NodeAssert from "node:assert/strict";
 
 import { describe, it } from "vitest";

@@ -1,4 +1,4 @@
-// ), apps/server/src/testUtils/gitConfig.setup.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/testUtils/gitConfig.setup.ts @ ab3a3cd1.
 import * as fs from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";

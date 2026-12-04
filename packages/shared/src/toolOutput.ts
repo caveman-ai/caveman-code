@@ -1,4 +1,4 @@
-// ), packages/shared/src/toolOutput.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/toolOutput.ts @ ab3a3cd1.
 import {
   isProviderSendTurnSupportedImageMimeType,
   PROVIDER_SEND_TURN_MAX_IMAGE_BYTES,
@@ -109,7 +109,7 @@ function boundedId(value: unknown): string | undefined {
   return Array.from(value).join("");
 }
 
-/** Keeps only IDs and failure metadata used by upstream grouped tool summaries. */
+/** Keeps only IDs and failure metadata used by T3's grouped tool summaries. */
 export function compactDynamicToolOutput(value: unknown): CompactToolOutput | undefined {
   const budget: ResultReadBudget = {
     remainingBytes: MAX_PARSED_BYTES,

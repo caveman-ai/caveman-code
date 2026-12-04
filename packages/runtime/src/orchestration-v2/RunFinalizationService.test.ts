@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/RunFinalizationService.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/RunFinalizationService.test.ts @ ab3a3cd1.
 import { assert, it, vi } from "@effect/vitest";
 import {
   CheckpointScopeId,

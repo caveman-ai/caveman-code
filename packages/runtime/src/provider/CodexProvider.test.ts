@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/CodexProvider.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/provider/CodexProvider.test.ts @ ab3a3cd1.
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
 import { envKey } from "@caveman-app/shared/processEnv";

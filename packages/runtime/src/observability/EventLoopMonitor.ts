@@ -1,4 +1,4 @@
-// ), apps/server/src/observability/EventLoopMonitor.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/observability/EventLoopMonitor.ts @ ab3a3cd1.
 // @effect-diagnostics nodeBuiltinImport:off - only node:perf_hooks exposes the event loop delay histogram.
 import * as NodePerfHooks from "node:perf_hooks";
 

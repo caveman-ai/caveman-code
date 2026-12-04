@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/toolOutputImageBytes.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/toolOutputImageBytes.test.ts @ ab3a3cd1.
 import { NodeId, ThreadId, TurnItemId, type OrchestrationV2TurnItem } from "@caveman-app/protocol";
 import {
   MAX_TOOL_OUTPUT_IMAGE_BASE64_LENGTH,

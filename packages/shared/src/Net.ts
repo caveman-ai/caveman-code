@@ -1,4 +1,4 @@
-// ), packages/shared/src/Net.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/Net.ts @ ab3a3cd1.
 import * as NodeNet from "node:net";
 
 import * as Data from "effect/Data";

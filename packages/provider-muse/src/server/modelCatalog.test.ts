@@ -1,4 +1,4 @@
-// ), packages/provider-muse/src/server/modelCatalog.test.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-muse/src/server/modelCatalog.test.ts @ 13aa882c22.
 import { describe, expect, it } from "@effect/vitest";
 import { MuseSettings } from "../settings.ts";
 import * as Effect from "effect/Effect";

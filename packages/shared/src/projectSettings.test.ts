@@ -1,4 +1,4 @@
-// ), packages/shared/src/projectSettings.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/projectSettings.test.ts @ ab3a3cd1.
 import {
   DEFAULT_SERVER_SETTINGS,
   PROJECT_SCOPED_SERVER_SETTING_KEYS,

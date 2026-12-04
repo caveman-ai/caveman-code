@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/ProjectionStore.test.ts @ ab3a3cd1; perf from c7f8404d2e, ddafde5e9a.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/ProjectionStore.test.ts @ ab3a3cd1; perf from c7f8404d2e, ddafde5e9a.
 import { assert, it, vi } from "@effect/vitest";
 import {
   EnvironmentId,

@@ -1,4 +1,4 @@
-// Follows upstream stored-event stream and journals each workspace thread's
+// Follows T3's stored-event stream and journals each workspace thread's
 // events as v1 session events. The offset, the per-thread projector state and
 // the appended events commit in one transaction, so a restart resumes exactly
 // where the last commit left off: no event lost, none journaled twice. A failed
@@ -214,7 +214,7 @@ export const runProjector = Effect.gen(function* () {
    * child's prompt) there is nothing to show. Found hosts are kept: a child keeps its parent.
    */
   const hosts = new Map<string, { readonly threadId: ThreadId; readonly item: string; readonly turn: string | undefined }>();
- /** Threads that are no native subagent's (the Chief's, upstream own): their events are skipped without a lookup. */
+  /** Threads that are no native subagent's (the Chief's, T3's own): their events are skipped without a lookup. */
   const notNative = new Set<string>();
   const nativeHost = (threadId: ThreadId): Effect.Effect<{ readonly threadId: ThreadId; readonly item: string; readonly turn: string | undefined } | undefined> =>
     Effect.gen(function* () {
@@ -291,7 +291,7 @@ export const runProjector = Effect.gen(function* () {
   /**
    * A thread's title (an agent's thread_update, workspace.rename) and topic with its emoji (workspace.topic), a child's prepared worktree, its inbox state
    * (done, snoozed, pinned, read: Workspace.inbox) and its linked pull request's host state (Workspace.pull_request,
- * synced by upstream PullRequestSyncReactor), onto its workspace.
+   * synced by T3's PullRequestSyncReactor), onto its workspace.
    */
   const followThread = (record: WorkspaceRecord, event: OrchestrationV2DomainEvent, at: string): WorkspaceRecord => {
     if (!event.type.startsWith("thread.")) return record;

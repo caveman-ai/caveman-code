@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/testkit/fixtures/muse_permission/input.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/testkit/fixtures/muse_permission/input.ts @ 13aa882c22.
 import type { OrchestratorFixtureInput } from "../shared.ts";
 
 export const MUSE_PERMISSION_APPROVED_FILE = "muse-approved.txt";

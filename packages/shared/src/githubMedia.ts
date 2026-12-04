@@ -1,4 +1,4 @@
-// ), packages/shared/src/githubMedia.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/githubMedia.ts @ ab3a3cd1.
 /**
  * Media a pull request body points at on GitHub's own hosts. In a private repository GitHub
  * answers an unauthenticated request for one with 404 — a screenshot dropped into a description

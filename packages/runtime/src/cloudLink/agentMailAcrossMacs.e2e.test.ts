@@ -251,7 +251,7 @@ test.skipIf(!live)(
     expect(said(waiting, "user").some((t) => t.includes("ask the strict chat"))).toBe(false);
     await allowUntil(b, strict.session, async () => said(await transcript(b, strict.session), "assistant").some((t) => t.includes("ask the strict chat")), 120_000);
     // Its answer goes back to the asker, which runs with broader modes than the strict chat: word that it is there, never
- // its words (upstream rule, once for the ask A's chat sent).
+    // its words (T3's rule, once for the ask A's chat sent).
     await until(async () => said(await transcript(a, asker.session), "user").some((t) => t.includes("Strict") && t.includes("can't be delivered to a chat with broader permissions")), 120_000);
     expect(said(await transcript(a, asker.session), "user").some((t) => t.includes("ask the strict chat (on Mac B)"))).toBe(false);
 
@@ -321,7 +321,7 @@ test.skipIf(!live)(
 
     // 9. A chat on A asks a chat on B, which works on it; Mac C pulls the asking chat from A meanwhile. The answer (its
     // turn stopped on B) goes to the chat where it is now: C takes it as the answer to the ask its copy carried. The
- // asking chat runs with broader modes than B's, so it arrives as word that it is there (upstream rule), never refused.
+    // asking chat runs with broader modes than B's, so it arrives as word that it is there (T3's rule), never refused.
     const traveller = await chat(a, repo.url, "Traveller", "auto", a.model);
     const strictTwo = await chat(b, repo.url, "Strict two", "ask");
     await sayMail(a, traveller, strictTwo, "hang work on this for the traveller");

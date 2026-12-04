@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/resetCreditCoordinator.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/provider/resetCreditCoordinator.ts @ ab3a3cd1.
 /**
  * Redeeming a reset credit is an account-level action: instances that share
  * the directory holding a provider's login share the credit, so their

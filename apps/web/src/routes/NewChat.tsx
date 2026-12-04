@@ -131,7 +131,7 @@ export function NewChat({ pane, autoFocus = true, actions, children }: NewChatPr
     if (autoFocus) focus();
   }, []);
   // Sent: the box docks where the chat's box stands and the message shows above it with the turn's working line, laid
- // out as the chat lays them out, while the chat is made (upstream draft hero docking). The chat then opens on
+  // out as the chat lays them out, while the chat is made (T3 Code's draft hero docking). The chat then opens on
   // the same picture (state/started-chat.ts), so nothing on screen moves. A refused start undocks, the words back in
   // the box.
   const [sent, setSent] = useState<{ readonly first: FirstMessage; readonly model: string | undefined } | null>(null);

@@ -1,10 +1,12 @@
 # Third-party notices
 
 Caveman Code is licensed under the Apache License, Version 2.0 (see `LICENSE`
-and `NOTICE`). It builds upon and ports selected modules from the open-source
-projects below under their respective licenses, pinned at the commits named. It
-also redistributes, unmodified, the Caveman binaries and `agent-desktop` named
-below.
+and `NOTICE`). It stands on the shoulders of the open-source projects,
+researchers, and artists below — building upon, porting, and bundling their
+work under their respective licenses, pinned at the commits and versions named.
+We are deeply grateful to every author and maintainer whose craft made this
+project possible. It also redistributes, unmodified, the Caveman binaries and
+`agent-desktop` named below.
 
 ## T3 Code
 
@@ -12,7 +14,8 @@ Source: https://github.com/pingdotgg/t3code (MIT License), initially ported at
 `ab3a3cd1`, updated through `13aa882c22` (2026-10-17), `29f33af7d7`
 (2026-10-28), and `67eebaca23` (2026-11-05 / 2026-11-09).
 
-Derived and ported modules include portions of the Electron desktop shell and
+T3 Code gave Caveman Code a generous architectural head start. Derived and
+ported modules include portions of the Electron desktop shell and
 updater (`apps/desktop/src/updates/`, `startupRecovery.ts`,
 `serverCompileCache.ts`, `scripts/profile-startup.mjs`,
 `scripts/mock-update-server.mjs`), web client and browser test harness
@@ -21,9 +24,10 @@ provider and source-control adapters (`packages/provider-*`,
 `packages/source-control-*`, `packages/engine-core`, `packages/protocol`,
 `packages/shared`, `packages/runtime`), math/table markdown patches
 (`patches/`), and lint rules (`oxlint-plugin-caveman/`).
-All T3 Code-derived portions remain subject to the MIT License notice below,
-which travels with both source and binary distributions (`LICENSE`, `NOTICE`,
-and `THIRD_PARTY_NOTICES.md`).
+Ported source files preserve `Ported from T3 Code (MIT)` headers noting their
+upstream path and commit. All T3 Code-derived portions remain subject to the
+MIT License notice below, which travels with both source and binary
+distributions (`LICENSE`, `NOTICE`, and `THIRD_PARTY_NOTICES.md`).
 
 Conversation scroll ownership in `packages/ui/src/ai/conversation-scroll.ts`
 is ported from `apps/web/src/components/chat/timelineScrollTarget.ts` at 13aa882c22.
@@ -92,6 +96,90 @@ diff palette and row treatment (`packages/ui/src/styles/globals.css` --diff-*,
 MIT License
 
 Copyright (c) 2026 Nick
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## Pi, quickjs-wasi, and TypeBox (via `@caveman-ai/harness`)
+
+Caveman Code's built-in engine (`packages/provider-caveman`) runs on
+[`@caveman-ai/harness`](https://github.com/caveman-ai/agent-sdk), which builds
+on and bundles [Pi](https://github.com/earendil-works/pi) by Mario Zechner and
+Earendil Works (`@earendil-works/pi-ai`, `@earendil-works/pi-agent-core`,
+`@earendil-works/pi-codemode`, `@earendil-works/pi-mcp`, and
+`@earendil-works/pi-telemetry`), Vercel Labs'
+[quickjs-wasi](https://github.com/vercel-labs/quickjs-wasi) for sandboxed
+QuickJS-NG WebAssembly execution, and Haydn Paterson's
+[TypeBox](https://github.com/sinclairzx81/typebox) for JSON Schema typing.
+
+```
+MIT License
+
+Copyright (c) 2026 Earendil Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+```
+MIT License
+
+Copyright (c) 2026 Vercel, Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+```
+The MIT License (MIT)
+
+Copyright (c) 2017-2026 Haydn Paterson
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

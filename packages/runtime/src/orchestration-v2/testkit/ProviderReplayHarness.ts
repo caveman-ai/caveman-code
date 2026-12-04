@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/testkit/ProviderReplayHarness.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/testkit/ProviderReplayHarness.ts @ ab3a3cd1.
 import * as OtelEnvironment from "@caveman-app/shared/otelEnvironment";
 import { DEFAULT_SIGNAL_EXPORT } from "@caveman-app/shared/observability";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";

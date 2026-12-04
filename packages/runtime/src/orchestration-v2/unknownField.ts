@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/unknownField.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/unknownField.ts @ ab3a3cd1.
 /** Readers for decoding undeclared provider payloads without trusting shapes. */
 export function field(source: unknown, key: string): unknown {
   return typeof source === "object" && source !== null ? Reflect.get(source, key) : undefined;

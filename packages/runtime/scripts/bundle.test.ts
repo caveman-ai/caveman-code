@@ -1,5 +1,5 @@
 // The bundle runs on its own: built into a temp dir outside the repo, it
-// starts in desktop mode from upstream bootstrap envelope on fd 3, answers
+// starts in desktop mode from T3's bootstrap envelope on fd 3, answers
 // engine.list over Session Protocol (its bootstrap token and its token file
 // alike), serves the web client at /, and loads node-pty from its own
 // node_modules. It reports the version it was bundled with everywhere it says

@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/ClaudeTurnTokenUsage.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/provider/ClaudeTurnTokenUsage.ts @ ab3a3cd1.
 import type { SDKResultMessage } from "@anthropic-ai/claude-agent-sdk";
 import type { ProviderRuntimeTurnStatus, TurnTokenUsage } from "@caveman-app/protocol";
 

@@ -163,7 +163,7 @@ test("an allowed device gets a direct channel to This Mac; a turn streams over i
   await check.detach();
 }, 180_000);
 
-/** upstream terminal manager stand-in: what the test prints goes through the runtime's terminal routes as a shell's output would. */
+/** T3's terminal manager stand-in: what the test prints goes through the runtime's terminal routes as a shell's output would. */
 function terminals() {
   const opened: Array<{ terminalId: string; threadId: string }> = [];
   const listeners = new Set<(event: never) => Effect.Effect<void>>();

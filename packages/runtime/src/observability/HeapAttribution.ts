@@ -1,4 +1,4 @@
-// ), apps/server/src/observability/HeapAttribution.ts @ 2f4da5de4e.
+// Ported from T3 Code (MIT), apps/server/src/observability/HeapAttribution.ts @ 2f4da5de4e.
 // @effect-diagnostics nodeBuiltinImport:off - only node:v8 exposes a heap reading cheap enough to take per span.
 import * as NodeV8 from "node:v8";
 

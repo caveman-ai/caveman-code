@@ -1,4 +1,4 @@
-// ), packages/provider-pi/src/server/status.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-pi/src/server/status.ts @ 13aa882c22.
 import {
   type CustomModelSetting,
   type ServerProvider,

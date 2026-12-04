@@ -1,4 +1,4 @@
-// ), apps/desktop/src/ipc/channels.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/desktop/src/ipc/channels.ts @ ab3a3cd1.
 export const RUNTIME_CHANNEL = "caveman:runtime";
 /**
  * In the main window's renderer argv (webPreferences.additionalArguments) when the app is packaged and not the smoke

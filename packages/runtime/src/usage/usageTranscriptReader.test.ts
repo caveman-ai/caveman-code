@@ -1,4 +1,4 @@
-// ), apps/server/src/usage/usageTranscriptReader.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/usage/usageTranscriptReader.test.ts @ ab3a3cd1.
 // @effect-diagnostics nodeBuiltinImport:off - resume coverage writes, appends
 // to, and truncates real transcript files byte-exactly, mirroring the reader's
 // own deliberate node:fs usage.

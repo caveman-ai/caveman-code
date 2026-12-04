@@ -1,4 +1,4 @@
-// ), packages/provider-cursor/src/server/textGeneration.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-cursor/src/server/textGeneration.ts @ 13aa882c22.
 import * as FileSystem from "effect/FileSystem";
 
 import type { AgentOptions, RunResult } from "@cursor/sdk";

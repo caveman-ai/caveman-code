@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/pullRequestWatch.forgejoComments.test.ts @ 74e5bd22a9.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/pullRequestWatch.forgejoComments.test.ts @ 74e5bd22a9.
 import { SourceControlProviderKind, type ThreadPullRequestWatch } from "@caveman-app/protocol";
 import { assert, describe, it } from "@effect/vitest";
 import * as Schema from "effect/Schema";

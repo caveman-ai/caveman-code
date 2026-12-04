@@ -1,4 +1,4 @@
-// ), packages/contracts/src/baseSchemas.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/contracts/src/baseSchemas.test.ts @ ab3a3cd1.
 import { describe, expect, it } from "@effect/vitest";
 import * as Arbitrary from "effect/Arbitrary";
 import * as DateTime from "effect/DateTime";

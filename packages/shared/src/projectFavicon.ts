@@ -1,4 +1,4 @@
-// ), packages/shared/src/projectFavicon.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/projectFavicon.ts @ ab3a3cd1.
 import { WORKSPACE_IMAGE_PREVIEW_EXTENSIONS } from "./filePreview.ts";
 
 export const PROJECT_FAVICON_FALLBACK_MARKER = "project-favicon-missing";

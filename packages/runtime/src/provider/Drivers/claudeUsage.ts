@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/Drivers/claudeUsage.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/provider/Drivers/claudeUsage.ts @ ab3a3cd1.
 /**
  * Usage history for Claude Code: the transcript format of its
  * `<home>/projects/**.jsonl` session files and where each instance keeps them.

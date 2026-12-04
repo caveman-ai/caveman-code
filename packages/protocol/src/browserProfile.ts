@@ -1,4 +1,4 @@
-// ), packages/contracts/src/browserProfile.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/contracts/src/browserProfile.ts @ ab3a3cd1.
 /**
  * Browser profiles - named identities for the in-app preview browser.
  *

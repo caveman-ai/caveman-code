@@ -1,4 +1,4 @@
-// ), apps/web/src/browser/ServerBrowserSurface.tsx,
+// Ported from T3 Code (MIT), apps/web/src/browser/ServerBrowserSurface.tsx,
 // apps/web/src/components/preview/AgentBrowserCursor.tsx and
 // agentBrowserCursorLogic.ts @ ab3a3cd1.
 //

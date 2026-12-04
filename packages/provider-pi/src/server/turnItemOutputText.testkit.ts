@@ -1,4 +1,4 @@
-// ), packages/client-runtime/src/work-log/itemDetail.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/client-runtime/src/work-log/itemDetail.ts @ 13aa882c22.
 // Only what the Pi adapter tests read: how a client shows a tool item's output. Caveman Code has no client-runtime package.
 import type { OrchestrationV2TurnItem } from "@caveman-app/protocol";
 import { readToolOutputImage } from "@caveman-app/shared/toolOutput";

@@ -22,7 +22,7 @@ export const mayAttach = (params: { partition?: string; src?: string }): boolean
   params.partition === BROWSER_PARTITION && isGuestUrl(params.src ?? "");
 
 /**
- * What a guest's window.open does (upstream previewWindowOpenAction, preview/Manager.ts, MIT, 13aa882c22). A
+ * What a guest's window.open does (T3 Code's previewWindowOpenAction, preview/Manager.ts, MIT, 13aa882c22). A
  * scripted popup ("new-window": window.open with features, as OAuth SDKs open sign-in) gets a real window, hardened
  * and in this partition: denying it makes window.open() return null, which SDKs report as a blocked popup, and
  * loading it in the tab instead destroys the opener the popup posts its result back to. A link with target=_blank

@@ -1,4 +1,4 @@
-// ), packages/source-control-azure-devops/src/server/azureDevOpsDiff.test.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/source-control-azure-devops/src/server/azureDevOpsDiff.test.ts @ 13aa882c22.
 import { unquoteGitPatchPath } from "@caveman-app/shared/gitPatchPath";
 import { describe, expect, it } from "vitest";
 

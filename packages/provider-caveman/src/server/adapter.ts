@@ -1,4 +1,4 @@
-// ), packages/provider-pi/src/server/adapter.ts @ ab3a3cd1 (adapted for the in-process Caveman engine).
+// Ported from T3 Code (MIT), packages/provider-pi/src/server/adapter.ts @ ab3a3cd1 (adapted for the in-process Caveman engine).
 /**
  * CavemanAdapterV2 — orchestrator-v2 adapter for the Caveman engine, in
  * process. Shaped ):

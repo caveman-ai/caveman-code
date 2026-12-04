@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// ), apps/server/src/provider/testing/ClaudeCapabilitiesProbe.fixture.mjs @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/provider/testing/ClaudeCapabilitiesProbe.fixture.mjs @ ab3a3cd1.
 import * as NodeFS from "node:fs";
 import * as NodeReadline from "node:readline";
 const args = process.argv.slice(2);

@@ -1,4 +1,4 @@
-// ), apps/server/src/keybindings.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/keybindings.test.ts @ ab3a3cd1.
 import { KeybindingCommand, KeybindingRule, KeybindingsConfig } from "@caveman-app/protocol";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";

@@ -1,4 +1,4 @@
-// ), packages/source-control-core/src/server/PullRequestProvider.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/source-control-core/src/server/PullRequestProvider.ts @ ab3a3cd1.
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import type {
@@ -325,7 +325,7 @@ export interface ProviderFilesViewed {
  * provider converts its host's own absences on the way here.
  *
  * The whole path a version travels, and the three senses of null along it, are in
- * upstream `docs/internals/pull-request-file-revisions.md`.
+ * T3's `docs/internals/pull-request-file-revisions.md`.
  */
 export interface ProviderFileRevisions {
   readonly revisions: ReadonlyMap<string, string>;

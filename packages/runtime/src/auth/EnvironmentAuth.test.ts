@@ -1,4 +1,4 @@
-// ), apps/server/src/auth/EnvironmentAuth.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/auth/EnvironmentAuth.test.ts @ ab3a3cd1.
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import {
@@ -676,7 +676,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("EnvironmentAuth.
       // Another port on the same machine is the same site but not the app.
       const otherPort = yield* Effect.flip(upgrade({ origin: "http://192.168.1.50:8080" }));
       expect(otherPort._tag).toBe("ServerAuthInvalidCredentialError");
- // upstream desktop scheme is not ours.
+      // T3's desktop scheme is not ours.
       const t3Desktop = yield* Effect.flip(upgrade({ origin: "t3code://app" }));
       expect(t3Desktop._tag).toBe("ServerAuthInvalidCredentialError");
       const opaque = yield* Effect.flip(upgrade({ origin: "null" }));

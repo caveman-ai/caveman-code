@@ -1,4 +1,4 @@
-// ), packages/shared/src/usageFormat.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/usageFormat.test.ts @ ab3a3cd1.
 // @effect-diagnostics globalDate:off -- A fixed instant keeps calendar-window assertions deterministic.
 import { describe, expect, it, vi } from "vitest";
 

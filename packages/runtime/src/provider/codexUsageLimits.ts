@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/codexUsageLimits.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/provider/codexUsageLimits.ts @ ab3a3cd1.
 /**
  * Codex subscription usage. The `account/rateLimits/read` response and the
  * `account/rateLimits/updated` notification carry the same snapshot shape, so

@@ -1,4 +1,4 @@
-// ), apps/server/src/cli/trace.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/cli/trace.ts @ ab3a3cd1.
 /**
  * `t3 trace summary` - per-span counts, rates, and latency percentiles from
  * the local server trace file and its rotated backups. It reads the files

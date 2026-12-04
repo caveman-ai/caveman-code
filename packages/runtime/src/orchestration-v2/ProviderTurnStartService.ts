@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/ProviderTurnStartService.ts @ ab3a3cd1; perf from 39bd164d94.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/ProviderTurnStartService.ts @ ab3a3cd1; perf from 39bd164d94.
 import { modelSelectionsEqual } from "@caveman-app/shared/model";
 import { projectComposerContextForProvider } from "@caveman-app/shared/composerContextReferences";
 import {

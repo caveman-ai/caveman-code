@@ -1,4 +1,4 @@
-// ), packages/provider-core/src/server/nativeProtocolLogging.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/provider-core/src/server/nativeProtocolLogging.ts @ ab3a3cd1.
 import { errorTag } from "@caveman-app/shared/observability";
 
 export function structuralProtocolMethod(value: string): string {

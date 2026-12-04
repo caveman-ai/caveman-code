@@ -1,4 +1,4 @@
-// ), apps/server/src/httpResponseErrorGuard.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/httpResponseErrorGuard.ts @ ab3a3cd1.
 // @effect-diagnostics nodeBuiltinImport:off
 import type * as NodeHttp from "node:http";
 import type * as NodeStream from "node:stream";

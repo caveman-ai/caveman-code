@@ -1,4 +1,4 @@
-// ), packages/provider-grok/src/server/skills.test.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-grok/src/server/skills.test.ts @ 13aa882c22.
 import { assert, describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Sink from "effect/Sink";

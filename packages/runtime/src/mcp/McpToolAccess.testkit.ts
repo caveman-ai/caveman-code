@@ -1,4 +1,4 @@
-// ), apps/server/src/mcp/McpToolAccess.testkit.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/mcp/McpToolAccess.testkit.ts @ ab3a3cd1.
 import {
   type OrchestrationV2ThreadProjection,
   type OrchestrationV2ThreadShell,

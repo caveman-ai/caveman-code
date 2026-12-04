@@ -1,10 +1,10 @@
-// ), packages/shared/src/htmlRender.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/htmlRender.ts @ ab3a3cd1.
 import type { ThemeAppearance } from "./themePalettes.ts";
 import { EVENT_CODE_SHORTCUT_KEYS } from "./keybindings.ts";
 
 /**
  * Agent-authored HTML pages ("HTML renders") are self-contained documents an
- * agent publishes into a thread with upstream `html_render` MCP tool. The server
+ * agent publishes into a thread with T3's `html_render` MCP tool. The server
  * stores each one as a thread attachment with a small bootstrap injected into
  * its head; clients show it in a sandboxed iframe (web, desktop) or WebView
  * (mobile) and hand it the active theme as CSS custom properties.

@@ -1,4 +1,4 @@
-// ), packages/provider-core/src/server/selectionTransition.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/provider-core/src/server/selectionTransition.ts @ ab3a3cd1.
 import type { ModelSelection, OrchestrationV2ProviderCapabilities } from "@caveman-app/protocol";
 
 export interface ProviderSelectionTransitionInput {

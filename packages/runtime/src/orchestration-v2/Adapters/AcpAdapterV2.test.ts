@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/Adapters/AcpAdapterV2.test.ts @ ab3a3cd1; perf from 0e40614ad5.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/Adapters/AcpAdapterV2.test.ts @ ab3a3cd1; perf from 0e40614ad5.
 import {
   extractCopilotSubagentUpdate,
   makeCopilotSubagentRouting,

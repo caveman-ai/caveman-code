@@ -1,4 +1,4 @@
-// ), packages/shared/src/terminalOutput.test.ts @ 16ca47b3d3.
+// Ported from T3 Code (MIT), packages/shared/src/terminalOutput.test.ts @ 16ca47b3d3.
 import { describe, expect, it } from "vitest";
 
 import {

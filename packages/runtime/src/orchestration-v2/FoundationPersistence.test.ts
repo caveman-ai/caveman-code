@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/FoundationPersistence.test.ts @ ab3a3cd1; perf from fc857759c3.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/FoundationPersistence.test.ts @ ab3a3cd1; perf from fc857759c3.
 import * as NodeSqlite from "node:sqlite";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";

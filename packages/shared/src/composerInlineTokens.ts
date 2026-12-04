@@ -1,4 +1,4 @@
-// ), packages/shared/src/composerInlineTokens.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/composerInlineTokens.ts @ ab3a3cd1.
 import { markdownMathRanges } from "./markdownMath.ts";
 import { SKILL_MENTION_SOURCE } from "./skillMention.ts";
 

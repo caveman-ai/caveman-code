@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/testFixtures/grok-text-mock-agent.mjs @ 13aa882c22.
+// Ported from T3 Code (MIT), apps/server/src/provider/testFixtures/grok-text-mock-agent.mjs @ 13aa882c22.
 import * as NodeFS from "node:fs";
 import * as NodeReadline from "node:readline";
 

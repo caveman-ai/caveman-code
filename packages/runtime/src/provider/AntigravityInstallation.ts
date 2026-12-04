@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/AntigravityInstallation.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), apps/server/src/provider/AntigravityInstallation.ts @ 13aa882c22.
 // @effect-diagnostics nodeBuiltinImport:off - Effect has no incremental digest or free-space query.
 import * as EffectNodeStream from "@effect/platform-node/NodeStream";
 import { ProviderDriverKind, type ProviderInstallState } from "@caveman-app/protocol";

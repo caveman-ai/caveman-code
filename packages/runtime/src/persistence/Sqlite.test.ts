@@ -1,4 +1,4 @@
-// ), apps/server/src/persistence/Sqlite.test.ts @ ab3a3cd1; perf from eb1d80c667.
+// Ported from T3 Code (MIT), apps/server/src/persistence/Sqlite.test.ts @ ab3a3cd1; perf from eb1d80c667.
 // @effect-diagnostics nodeBuiltinImport:off
 import * as NodeChildProcess from "node:child_process";
 import * as NodeFS from "node:fs";

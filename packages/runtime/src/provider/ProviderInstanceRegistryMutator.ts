@@ -1,5 +1,5 @@
-// ), apps/server/src/provider/ProviderInstanceRegistryMutator.ts @ ab3a3cd1.
-// Ports upstream 97e35bcf23 (#27115): `reloadSecrets`.
+// Ported from T3 Code (MIT), apps/server/src/provider/ProviderInstanceRegistryMutator.ts @ ab3a3cd1.
+// Ports T3 Code 97e35bcf23 (#27115): `reloadSecrets`.
 /**
  * ProviderInstanceRegistryMutator — internal handle used by the hydration
  * layer to reconcile the live registry with a fresh

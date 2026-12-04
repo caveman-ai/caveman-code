@@ -1,4 +1,4 @@
-// ), apps/server/src/serverRuntimeStartup.autoPull.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/serverRuntimeStartup.autoPull.test.ts @ ab3a3cd1.
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import { expect, it } from "@effect/vitest";
 import { DEFAULT_SERVER_SETTINGS, EnvironmentId, ProjectId } from "@caveman-app/protocol";
@@ -164,7 +164,7 @@ it.effect("parks automatic pull until activation without delaying command readin
         yield* startup.markHttpListening;
 
         // A reverted, awaited pull reaches statusDetails instead of the
- // pre-activation gate (upstream update trial; here the auxiliary-parked hook).
+        // pre-activation gate (T3's update trial; here the auxiliary-parked hook).
         // Race the two receipts so that regression fails without a timeout.
         yield* Effect.raceFirst(Deferred.await(prepared), Deferred.await(statusCalled));
         expect(yield* Deferred.isDone(activation)).toBe(false);

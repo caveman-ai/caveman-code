@@ -1,4 +1,4 @@
-// ), packages/source-control-github/src/server/driver.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/source-control-github/src/server/driver.ts @ ab3a3cd1.
 import { SourceControlProviderKind } from "@caveman-app/protocol";
 /**
  * The GitHub driver: repository operations and discovery through `gh` and git, and pull requests

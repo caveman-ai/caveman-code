@@ -1,4 +1,4 @@
-// ), packages/provider-grok/src/server/xaiBackgroundTasks.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-grok/src/server/xaiBackgroundTasks.ts @ 13aa882c22.
 import {
   RuntimeTaskId,
   type ProviderRuntimeTaskStartedEvent,

@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/workflowFileRead.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/workflowFileRead.ts @ ab3a3cd1.
 // @effect-diagnostics nodeBuiltinImport:off
 /**
  * Contained reads of files the Claude harness persisted for a workflow run.

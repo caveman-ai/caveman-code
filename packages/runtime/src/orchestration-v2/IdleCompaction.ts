@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/IdleCompaction.ts @ 5d3875d703.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/IdleCompaction.ts @ 5d3875d703.
 import type { OrchestrationV2ThreadProjection } from "@caveman-app/protocol";
 import { COMPACTION_SUGGESTION_MIN_TOKENS } from "@caveman-app/shared/claudeCompaction";
 import { derivePendingBackgroundWork } from "@caveman-app/shared/orchestrationV2PendingBackgroundWork";

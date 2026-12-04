@@ -1,4 +1,4 @@
-// ), packages/provider-core/src/server/maintenance.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/provider-core/src/server/maintenance.ts @ ab3a3cd1.
 import type { ProviderDriverKind } from "@caveman-app/protocol";
 import type * as Effect from "effect/Effect";
 

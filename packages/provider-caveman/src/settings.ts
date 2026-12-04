@@ -1,4 +1,4 @@
-// ), packages/provider-pi/src/settings.ts @ ab3a3cd1 (adapted for the in-process Caveman engine).
+// Ported from T3 Code (MIT), packages/provider-pi/src/settings.ts @ ab3a3cd1 (adapted for the in-process Caveman engine).
 /**
  * Caveman engine instance settings. Shared by the server driver and the
  * client settings form, so it holds only browser-safe schema code. API keys

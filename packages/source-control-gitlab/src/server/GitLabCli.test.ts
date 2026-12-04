@@ -1,4 +1,4 @@
-// ), packages/source-control-gitlab/src/server/GitLabCli.test.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/source-control-gitlab/src/server/GitLabCli.test.ts @ 13aa882c22.
 import * as fs from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";

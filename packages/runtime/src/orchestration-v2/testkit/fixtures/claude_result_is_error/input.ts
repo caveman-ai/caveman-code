@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/testkit/fixtures/claude_result_is_error/input.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/testkit/fixtures/claude_result_is_error/input.ts @ ab3a3cd1.
 import {
   CLAUDE_RESULT_IS_ERROR_FOLLOW_UP,
   CLAUDE_RESULT_IS_ERROR_PROMPT,

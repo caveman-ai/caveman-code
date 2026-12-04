@@ -1,4 +1,4 @@
-// ), packages/source-control-forgejo/src/server/forgejoRequiredChecks.ts @ c1a24f884e.
+// Ported from T3 Code (MIT), packages/source-control-forgejo/src/server/forgejoRequiredChecks.ts @ c1a24f884e.
 import * as Schema from "effect/Schema";
 import type { PullRequestCheck } from "@caveman-app/protocol";
 

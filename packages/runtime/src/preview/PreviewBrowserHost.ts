@@ -1,4 +1,4 @@
-// ), apps/server/src/preview/PreviewBrowserHost.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/preview/PreviewBrowserHost.ts @ ab3a3cd1.
 /**
  * Host setup the shared headless browser needs, and the one command that does
  * it. Every failure here names that command, so the server log, an agent's tool
@@ -161,7 +161,7 @@ export const missingLibraries = Effect.fn("PreviewBrowserHost.missingLibraries")
 
 /**
  * Whether Chrome's sandbox will be blocked here: the host restricts user
- * namespaces and upstream AppArmor profile is not installed. Readable without
+ * namespaces and T3's AppArmor profile is not installed. Readable without
  * root, so the server checks it at startup.
  */
 export const sandboxBlocked = Effect.gen(function* () {

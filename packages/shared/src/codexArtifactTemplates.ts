@@ -1,4 +1,4 @@
-// ), packages/shared/src/codexArtifactTemplates.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/codexArtifactTemplates.ts @ ab3a3cd1.
 const CODEX_ARTIFACT_TEMPLATE_KINDS = [
   "document",
   "presentation",

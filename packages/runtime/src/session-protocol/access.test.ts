@@ -1,4 +1,4 @@
-// Permissions (upstream runtime modes): a new chat takes its project's
+// Permissions (T3 Code's runtime modes): a new chat takes its project's
 // default, else Settings.default_access, else full access; an explicit pick
 // wins; a turn's pick changes the thread's mode and Session.access follows.
 import * as fs from "node:fs";

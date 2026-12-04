@@ -1,4 +1,4 @@
-// ), apps/server/src/sourceControl/SourceControlProviderRegistry.test.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), apps/server/src/sourceControl/SourceControlProviderRegistry.test.ts @ 13aa882c22.
 import { SourceControlProviderKind } from "@caveman-app/protocol";
 import { assert, it } from "@effect/vitest";
 import * as NodeServices from "@effect/platform-node/NodeServices";

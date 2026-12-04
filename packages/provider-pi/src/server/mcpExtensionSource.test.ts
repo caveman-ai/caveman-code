@@ -1,4 +1,4 @@
-// ), packages/provider-pi/src/server/mcpExtensionSource.test.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-pi/src/server/mcpExtensionSource.test.ts @ 13aa882c22.
 // @effect-diagnostics nodeBuiltinImport:off -- Pi extensions run outside Effect; these tests exercise their native filesystem boundary.
 import * as NodeChildProcess from "node:child_process";
 import * as NodeFSP from "node:fs/promises";

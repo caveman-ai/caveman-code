@@ -1,4 +1,4 @@
-// ), apps/server/src/workspace/WorkspaceFileSystem.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/workspace/WorkspaceFileSystem.ts @ ab3a3cd1.
 // @effect-diagnostics nodeBuiltinImport:off
 /**
  * WorkspaceFileSystem - Effect service contract for workspace file mutations.

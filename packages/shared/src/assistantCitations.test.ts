@@ -1,4 +1,4 @@
-// ), packages/shared/src/assistantCitations.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/assistantCitations.test.ts @ ab3a3cd1.
 import { describe, expect, it } from "vitest";
 import {
   ASSISTANT_CITATION_CONTEXT_LENGTH,

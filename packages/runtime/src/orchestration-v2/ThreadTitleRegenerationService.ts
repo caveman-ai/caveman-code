@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/ThreadTitleRegenerationService.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/ThreadTitleRegenerationService.ts @ ab3a3cd1.
 import { resolveProjectSettings } from "@caveman-app/shared/projectSettings";
 import { textGenerationWriters } from "@caveman-app/shared/serverSettings";
 import {

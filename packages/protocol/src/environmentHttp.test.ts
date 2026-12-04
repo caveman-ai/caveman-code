@@ -1,4 +1,4 @@
-// ), packages/contracts/src/environmentHttp.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/contracts/src/environmentHttp.test.ts @ ab3a3cd1.
 import { describe, expect, it } from "vitest";
 
 import {

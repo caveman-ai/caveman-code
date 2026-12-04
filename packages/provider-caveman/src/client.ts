@@ -1,4 +1,4 @@
-// ), packages/provider-pi/src/client.ts @ ab3a3cd1 (adapted for the in-process Caveman engine).
+// Ported from T3 Code (MIT), packages/provider-pi/src/client.ts @ ab3a3cd1 (adapted for the in-process Caveman engine).
 /**
  * The Caveman engine's client definition: settings form, label and glyph (the
  * app's 16x16 pixel caveman, `packages/ui/src/assets/caveman.svg`, one path

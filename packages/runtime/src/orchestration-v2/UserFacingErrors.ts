@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/UserFacingErrors.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/UserFacingErrors.ts @ ab3a3cd1.
 import { PROVIDER_DISPLAY_NAMES, type ProviderDriverKind } from "@caveman-app/protocol";
 import * as Predicate from "effect/Predicate";
 import * as SqlError from "effect/sql/SqlError";

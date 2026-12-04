@@ -1,4 +1,4 @@
-// ), packages/contracts/src/threadTitle.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/contracts/src/threadTitle.ts @ ab3a3cd1.
 import * as Schema from "effect/Schema";
 
 import { CommandId, IsoDateTime } from "./baseSchemas.ts";

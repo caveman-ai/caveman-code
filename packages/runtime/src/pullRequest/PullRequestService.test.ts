@@ -1,4 +1,4 @@
-// ), apps/server/src/pullRequest/PullRequestService.test.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), apps/server/src/pullRequest/PullRequestService.test.ts @ 13aa882c22.
 import { SourceControlProviderKind, VcsProcessExitError } from "@caveman-app/protocol";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";

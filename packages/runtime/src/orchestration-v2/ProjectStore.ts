@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/ProjectStore.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/ProjectStore.ts @ ab3a3cd1.
 import {
   type ApplicationProjectEvent,
   IsoDateTime,
@@ -95,7 +95,7 @@ export class ProjectStoreV2 extends Context.Service<
     /**
      * Workspace roots match by exact string; callers normalize before asking.
      * Ours: a root may hold one T3 project and one Caveman Code project; this
- * answers among upstream, or with `sessionProtocol` among Caveman Code's.
+     * answers among T3's, or with `sessionProtocol` among Caveman Code's.
      */
     readonly findActiveByWorkspaceRoot: (
       workspaceRoot: string,

@@ -1,4 +1,4 @@
-// ), packages/shared/src/delimitedPreview.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/delimitedPreview.ts @ ab3a3cd1.
 /** A table preview is bounded independently of the source preview's byte limit. */
 export function filePreviewDelimiter(file: { name: string; mimeType?: string }): "," | "\t" | null {
   const mime = file.mimeType?.split(";", 1)[0]?.trim().toLowerCase();

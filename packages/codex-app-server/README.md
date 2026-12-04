@@ -12,7 +12,7 @@ and errors (`errors`).
 
 | | Codex version | Source |
 |---|---|---|
-| upstream @ ab3a3cd1 (ported) and @ 13aa882c22 (the current reference, same pin) | 0.159.0 | `openai/codex` @ `687a119f` (tag `rust-v0.159.0`), fetched from GitHub |
+| T3 Code @ ab3a3cd1 (ported) and @ 13aa882c22 (the current reference, same pin) | 0.159.0 | `openai/codex` @ `687a119f` (tag `rust-v0.159.0`), fetched from GitHub |
 | This package | **codex-cli 0.165.0** | `codex app-server generate-json-schema` / `generate-ts` from the installed CLI (`rust-v0.165.0` = `openai/codex` @ `360319d8`) |
 
 The app runs whatever `codex` the person has installed, and a server

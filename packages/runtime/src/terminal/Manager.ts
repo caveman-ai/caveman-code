@@ -1,4 +1,4 @@
-// ), apps/server/src/terminal/Manager.ts @ ab3a3cd1; perf from c6dfda8e56, 45ad47df22, d1cac663a7.
+// Ported from T3 Code (MIT), apps/server/src/terminal/Manager.ts @ ab3a3cd1; perf from c6dfda8e56, 45ad47df22, d1cac663a7.
 /**
  * TerminalManager - Terminal session orchestration service interface.
  *

@@ -1,4 +1,4 @@
-// ), packages/provider-grok/src/server/driver.test.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-grok/src/server/driver.test.ts @ 13aa882c22.
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { expect, it } from "@effect/vitest";

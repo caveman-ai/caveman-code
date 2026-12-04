@@ -1,4 +1,4 @@
-// ), apps/server/src/storageCleanup.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/storageCleanup.test.ts @ ab3a3cd1.
 // @effect-diagnostics-next-line nodeBuiltinImport:off - fixture paths in the host's own separators.
 import * as NodePath from "node:path";
 

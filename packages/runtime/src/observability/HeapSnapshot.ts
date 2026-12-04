@@ -1,4 +1,4 @@
-// ), apps/server/src/observability/HeapSnapshot.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/observability/HeapSnapshot.ts @ ab3a3cd1.
 // @effect-diagnostics nodeBuiltinImport:off - v8.writeHeapSnapshot has no Effect equivalent.
 import * as NodePath from "node:path";
 import * as NodeV8 from "node:v8";
@@ -33,7 +33,7 @@ export const writeHeapSnapshot = Effect.fn("server.heapSnapshot", { root: true }
 /**
  * Writes a heap snapshot when the process gets SIGUSR2 (`kill -USR2 <pid>`),
  * so a maintainer can see what a long-running server holds. See "Heap
- * Snapshots" in upstream docs/operations/observability.md.
+ * Snapshots" in T3's docs/operations/observability.md.
  *
  * The write blocks the event loop, so two snapshots never overlap: a signal
  * sent during a write waits until it finishes. Windows has no SIGUSR2, so the

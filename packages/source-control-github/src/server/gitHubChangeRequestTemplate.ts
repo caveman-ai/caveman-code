@@ -1,4 +1,4 @@
-// ), packages/source-control-github/src/server/gitHubChangeRequestTemplate.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/source-control-github/src/server/gitHubChangeRequestTemplate.ts @ ab3a3cd1.
 /**
  * GitHub's pull request template convention: the first single template found at a known path,
  * or the only Markdown file in a template directory, read from the committed base tree.

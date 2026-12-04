@@ -1,4 +1,4 @@
-// ), apps/server/src/vcs/VcsDriverRegistry.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/vcs/VcsDriverRegistry.test.ts @ ab3a3cd1.
 import { assert, it, describe } from "@effect/vitest";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";

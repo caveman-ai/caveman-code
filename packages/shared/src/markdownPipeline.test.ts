@@ -1,4 +1,4 @@
-// ), packages/shared/src/markdownPipeline.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/markdownPipeline.test.ts @ ab3a3cd1.
 import { expect, it } from "vitest";
 import { unified } from "unified";
 import remarkParse from "remark-parse";

@@ -1,4 +1,4 @@
-// ), packages/shared/src/markdownPipeline.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/markdownPipeline.ts @ ab3a3cd1.
 import type { Paragraph, PhrasingContent, Root, RootContent } from "mdast";
 import type { Processor, Transformer } from "unified";
 import { isWindowsAbsolutePath } from "./path.ts";

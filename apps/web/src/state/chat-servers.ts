@@ -1,4 +1,4 @@
-// The dev servers a chat started (upstream #22542): the ones workspace.servers
+// The dev servers a chat started (T3 Code's #22542): the ones workspace.servers
 // attributes to this chat's terminals or its agent. An agent's server stays
 // listed after its turn ends, so a chat that left `pnpm dev` running says so
 // in its Overview until someone stops it.

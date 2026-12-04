@@ -1,4 +1,4 @@
-// ), packages/shared/src/terminalOutput.ts @ 16ca47b3d3.
+// Ported from T3 Code (MIT), packages/shared/src/terminalOutput.ts @ 16ca47b3d3.
 /** Server/client folds must agree: only the last LIVE_LINES are cursor-addressable, with no wrapping.
  * SGR resets at line boundaries for safe tail cuts; unfinished escapes carry through pending. */
 export interface TerminalOutputState {

@@ -1,4 +1,4 @@
-// ), packages/provider-testing/src/replayGate.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/provider-testing/src/replayGate.test.ts @ ab3a3cd1.
 import { describe, expect, it } from "vitest";
 
 import { makeProviderReplayGate } from "./replayGate.ts";

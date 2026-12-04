@@ -1,4 +1,4 @@
-// tool.diff against a real runtime (upstream #26304): an edit step's recorded change is read when it is opened,
+// tool.diff against a real runtime (T3 Code's #26304): an edit step's recorded change is read when it is opened,
 // through the stand-in Claude CLI's Edit (its tool result carries the hunk, as the real CLI's does). Any other step
 // answers not_found.
 import * as fs from "node:fs";

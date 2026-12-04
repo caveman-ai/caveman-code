@@ -24,7 +24,7 @@ export const SHORTCUTS = [
   { command: "app.pickModel", label: "Pick the chat's model", group: "App", key: "mod+shift+m" },
   { command: "app.pickPermissions", label: "Pick the chat's permissions", group: "App", key: "mod+shift+a" },
   { command: "app.dictate", label: "Talk to type", group: "App", key: "mod+shift+space" },
- // upstream #25877: the sidebar, each pane's conversation and box, the side panel; with ⌘ (Ctrl) in a browser too.
+  // T3 Code's #25877: the sidebar, each pane's conversation and box, the side panel; with ⌘ (Ctrl) in a browser too.
   { command: "app.focusNextArea", label: "Move to the next area", group: "App", key: "f6" },
   { command: "app.focusPreviousArea", label: "Move to the previous area", group: "App", key: "shift+f6" },
   { command: "app.newTab", label: "New tab", group: "Tabs", key: "mod+t" },

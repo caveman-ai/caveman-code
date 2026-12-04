@@ -1,4 +1,4 @@
-// ), packages/provider-opencode/src/server/v2/OpenCode2Client.test.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-opencode/src/server/v2/OpenCode2Client.test.ts @ 13aa882c22.
 import { assert, it } from "@effect/vitest";
 import { Session } from "@opencode/client/effect";
 import * as Cause from "effect/Cause";

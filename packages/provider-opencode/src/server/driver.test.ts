@@ -1,4 +1,4 @@
-// ), packages/provider-opencode/src/server/driver.test.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-opencode/src/server/driver.test.ts @ 13aa882c22.
 // @effect-diagnostics nodeBuiltinImport:off
 import * as NodeFS from "node:fs";
 import * as NodeOS from "node:os";

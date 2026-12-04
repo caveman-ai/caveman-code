@@ -1,4 +1,4 @@
-// Harness engines: upstream other drivers (packages/provider-<id>), one Session Protocol
+// Harness engines: T3 Code's other drivers (packages/provider-<id>), one Session Protocol
 // engine per driver. The engine id is the driver kind; its accounts are the driver's
 // instances, the default `<driver>` and further `<driver>-account-*` ones.
 import type { EngineProvider } from "@caveman-app/session-protocol";

@@ -1,5 +1,5 @@
-// ), apps/server/src/provider/ProviderInstanceRegistry.ts @ ab3a3cd1.
-// Ports upstream 97e35bcf23 (#27115): an environment variable may name a secret provider reference,
+// Ported from T3 Code (MIT), apps/server/src/provider/ProviderInstanceRegistry.ts @ ab3a3cd1.
+// Ports T3 Code 97e35bcf23 (#27115): an environment variable may name a secret provider reference,
 // read when the instance is built. Caveman: a Claude Agent instance never reads one (CLAUDE.md:
 // Caveman Code never reads, stores or forwards Claude Agent's credentials).
 /**

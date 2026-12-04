@@ -1,4 +1,4 @@
-// ), apps/server/src/git/GitManager.ts @ ab3a3cd1; perf from e2cc34f1e4.
+// Ported from T3 Code (MIT), apps/server/src/git/GitManager.ts @ ab3a3cd1; perf from e2cc34f1e4.
 import { SourceControlProviderKind } from "@caveman-app/protocol";
 import * as Arr from "effect/Array";
 import * as Cache from "effect/Cache";
@@ -2574,7 +2574,7 @@ export const make = Effect.gen(function* () {
   // each minute, and most calls find the PR answer already cached. The git
   // state around that answer (remotes, the branch's upstream, the remote HEAD,
   // remote URLs) is remembered per checkout for PR_LOOKUP_GIT_STATE_TTL, so
- // those calls start no git process. upstream own git actions (invalidateStatus)
+  // those calls start no git process. T3's own git actions (invalidateStatus)
   // and `refresh` read it again, and a change made outside T3 shows within the
   // TTL. A merged or closed answer can settle a thread or remove its worktree,
   // so branchPullRequest confirms one against fresh reads, and discovery asks

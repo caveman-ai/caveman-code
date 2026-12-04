@@ -1,5 +1,5 @@
 // The side panel's state: per workspace, an ordered list of tabs and the
-// active one. Modelled on upstream rightPanelStore (MIT,
+// active one. Modelled on T3 Code's rightPanelStore (MIT,
 // apps/web/src/rightPanelStore.ts @ ab3a3cd1), cut down: the store holds tab
 // descriptors only; each surface owns its resource (a terminal's PTY, a
 // browser session) and does its own cleanup. No side effects in here.

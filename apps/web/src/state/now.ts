@@ -87,7 +87,7 @@ function newestStepAt(items: ReadonlyArray<TranscriptItem>): string {
 }
 
 /**
- * The agent at work whose activity is newest, for the strip on the box (upstream #25299: the line shows the newest
+ * The agent at work whose activity is newest, for the strip on the box (T3 Code's #25299: the line shows the newest
  * activity rather than a list): the latest step begun, else the last listed with one; null when none says what it does.
  */
 export function newestActivity(agents: ReadonlyArray<AtWork>): AtWork | null {

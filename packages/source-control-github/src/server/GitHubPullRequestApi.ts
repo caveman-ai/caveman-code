@@ -1,4 +1,4 @@
-// ), packages/source-control-github/src/server/GitHubPullRequestApi.ts @ ab3a3cd1; perf from 0ea5e5a53e.
+// Ported from T3 Code (MIT), packages/source-control-github/src/server/GitHubPullRequestApi.ts @ ab3a3cd1; perf from 0ea5e5a53e.
 import { removeAgentCredits } from "@caveman-app/source-control-core/server/mergeMessage";
 import { KnownWorkflowRuns, makeChecksRevalidator } from "./gitHubConditionalChecks.ts";
 import { runGitHubStackAction, type GitHubStackActionError } from "./githubStackActions.ts";

@@ -1,4 +1,4 @@
-// F6 and Shift+F6 move between the workspace's areas (upstream #25877): the sidebar, each pane's conversation and
+// F6 and Shift+F6 move between the workspace's areas (T3 Code's #25877): the sidebar, each pane's conversation and
 // message box, the side panel, a page's content; in Settings its section list and the open section. An area is any
 // element marked `data-focus-area`; hidden ones (a tucked sidebar, a background tab, a closed panel) are skipped,
 // and an area holding others counts only when none of them shows. Moving wraps around and lands where focus last

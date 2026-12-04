@@ -1,4 +1,4 @@
-// ), packages/contracts/src/providerSetup.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/contracts/src/providerSetup.ts @ ab3a3cd1.
 import * as Schema from "effect/Schema";
 
 import {
@@ -141,7 +141,7 @@ export type ProviderAuthCancelInput = typeof ProviderAuthCancelInput.Type;
 
 const ByteCount = Schema.Int.check(Schema.isGreaterThanOrEqualTo(0));
 
-// ) @ 13aa882c22: the managed Antigravity ACP server install.
+// Ported from T3 Code (MIT) @ 13aa882c22: the managed Antigravity ACP server install.
 export const ProviderInstallState = Schema.Struct({
   driver: ProviderDriverKind,
   operationId: Schema.NullOr(SetupOperationId),

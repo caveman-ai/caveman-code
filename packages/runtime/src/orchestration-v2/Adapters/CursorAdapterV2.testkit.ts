@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/Adapters/CursorAdapterV2.testkit.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/Adapters/CursorAdapterV2.testkit.ts @ 13aa882c22.
 import * as HostProcess from "@caveman-app/shared/HostProcess";
 import type { InteractionUpdate, RunResult } from "@cursor/sdk";
 import * as NodeServices from "@effect/platform-node/NodeServices";

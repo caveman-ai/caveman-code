@@ -1,4 +1,4 @@
-// ), apps/server/src/persistence/Migrations/064_CanonicalizeThreadPullRequestLinks.ts @ cab362d458.
+// Ported from T3 Code (MIT), apps/server/src/persistence/Migrations/064_CanonicalizeThreadPullRequestLinks.ts @ cab362d458.
 import { ThreadLinkedPullRequest, ThreadPullRequestLink } from "@caveman-app/protocol";
 import { legacyThreadPullRequestKey } from "@caveman-app/shared/threadPullRequests";
 import * as Effect from "effect/Effect";

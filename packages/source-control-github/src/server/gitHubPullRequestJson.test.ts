@@ -1,4 +1,4 @@
-// ), packages/source-control-github/src/server/gitHubPullRequestJson.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/source-control-github/src/server/gitHubPullRequestJson.test.ts @ ab3a3cd1.
 import * as Result from "effect/Result";
 import { describe, expect, it } from "vitest";
 
@@ -754,7 +754,7 @@ describe("review thread decoding", () => {
     const result = expectSuccess(
       decodeReviewThreadsJson(
         reviewJson({
- // Recorded from upstream where CODEOWNERS asked the team.
+          // Recorded from pingdotgg/t3code#12329, where CODEOWNERS asked the team.
           requested: [
             {
               combinedSlug: "pingdotgg/ping-devs",

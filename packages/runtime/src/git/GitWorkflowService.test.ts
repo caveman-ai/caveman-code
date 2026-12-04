@@ -1,4 +1,4 @@
-// ), apps/server/src/git/GitWorkflowService.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/git/GitWorkflowService.test.ts @ ab3a3cd1.
 import { assert, expect, it, vi } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

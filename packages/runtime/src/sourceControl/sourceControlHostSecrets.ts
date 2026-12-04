@@ -1,5 +1,5 @@
-// ), apps/server/src/sourceControl/sourceControlHostSecrets.ts @ ab3a3cd1.
-// Ports upstream 81899ce04c (#27746) and 84537c4dd9 (#27756): a secret field may hold a secret
+// Ported from T3 Code (MIT), apps/server/src/sourceControl/sourceControlHostSecrets.ts @ ab3a3cd1.
+// Ports T3 Code 81899ce04c (#27746) and 84537c4dd9 (#27756): a secret field may hold a secret
 // provider reference, which is stored as written and read only when a host needs the credential.
 /**
  * Which source control host settings fields hold secrets, read from each built-in host's client

@@ -1,4 +1,4 @@
-// ), packages/shared/src/desktopAppControl.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/desktopAppControl.ts @ ab3a3cd1.
 import { sha256 } from "@noble/hashes/sha2";
 
 export interface DesktopAppControlAddress {

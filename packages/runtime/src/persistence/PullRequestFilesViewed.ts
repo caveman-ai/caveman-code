@@ -1,4 +1,4 @@
-// ), apps/server/src/persistence/PullRequestFilesViewed.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/persistence/PullRequestFilesViewed.ts @ ab3a3cd1.
 import * as Context from "effect/Context";
 import * as NodeSqliteClient from "@caveman-app/shared/nodeSqliteClient";
 import * as Effect from "effect/Effect";
@@ -40,7 +40,7 @@ export const PullRequestFileViewedMark = Schema.Struct({
    * rather than an empty one, and such a mark stays cleared until a press replaces it.
    *
    * This null is the only one this environment invents; the other two are in
- * upstream `docs/internals/pull-request-file-revisions.md`.
+   * T3's `docs/internals/pull-request-file-revisions.md`.
    */
   revision: Schema.NullOr(Schema.String),
 });

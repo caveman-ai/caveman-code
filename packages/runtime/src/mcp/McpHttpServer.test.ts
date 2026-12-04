@@ -1,4 +1,4 @@
-// ), apps/server/src/mcp/McpHttpServer.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/mcp/McpHttpServer.test.ts @ ab3a3cd1.
 import * as Orchestrator from "../orchestration-v2/Orchestrator.ts";
 import * as ProjectionStore from "../orchestration-v2/ProjectionStore.ts";
 import { expect, it } from "@effect/vitest";

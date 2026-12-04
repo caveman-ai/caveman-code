@@ -1,4 +1,4 @@
-// ), apps/server/src/persistence/Migrations/050_ProjectionThreadPullRequests.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/persistence/Migrations/050_ProjectionThreadPullRequests.test.ts @ ab3a3cd1.
 import { assert, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";

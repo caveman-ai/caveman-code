@@ -1,4 +1,4 @@
-// ), packages/contracts/src/orchestrationV2.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/contracts/src/orchestrationV2.ts @ ab3a3cd1.
 import { OrchestrationMessageContext } from "./composerContext.ts";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";

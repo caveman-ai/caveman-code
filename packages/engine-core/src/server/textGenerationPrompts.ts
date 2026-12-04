@@ -1,4 +1,4 @@
-// ), packages/provider-core/src/server/textGenerationPrompts.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/provider-core/src/server/textGenerationPrompts.ts @ ab3a3cd1.
 /**
  * Shared prompt builders for text generation providers.
  *

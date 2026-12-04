@@ -1,4 +1,4 @@
-// ), packages/provider-cursor/src/server/skills.ts @ 13aa882c22; perf from 167f5eca94, 52eba84734.
+// Ported from T3 Code (MIT), packages/provider-cursor/src/server/skills.ts @ 13aa882c22; perf from 167f5eca94, 52eba84734.
 /**
  * Cursor discovers Agent Skills recursively from user and project roots but
  * its ACP command catalog only appears after opening a real session. Scanning

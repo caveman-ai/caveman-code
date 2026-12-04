@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/providerMaintenanceRunner.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/provider/providerMaintenanceRunner.ts @ ab3a3cd1.
 import {
   defaultInstanceIdForDriver,
   ProviderDriverKind,

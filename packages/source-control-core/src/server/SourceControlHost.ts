@@ -1,4 +1,4 @@
-// ), packages/source-control-core/src/server/SourceControlHost.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/source-control-core/src/server/SourceControlHost.ts @ ab3a3cd1.
 /**
  * SourceControlHost — what a source control provider package may ask of the server it runs in.
  *
@@ -76,7 +76,7 @@ export class SourceControlHost extends Context.Service<
        * Like `get`, with each secret provider reference in one host kind's credentials replaced
        * by the secret it names. An unreadable reference reads as unset. Only a reader of that
        * kind should call it: resolving can wait on a secret provider.
- * (Ports upstream 81899ce04c, #27746.)
+       * (Ports T3 Code 81899ce04c, #27746.)
        */
       readonly getWithSecrets: (kind: string) => Effect.Effect<ServerSettings, ServerSettingsError>;
     };

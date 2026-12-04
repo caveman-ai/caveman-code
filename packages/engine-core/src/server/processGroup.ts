@@ -1,4 +1,4 @@
-// ), packages/provider-core/src/server/processGroup.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/provider-core/src/server/processGroup.ts @ ab3a3cd1.
 /**
  * Signals a POSIX process group this server spawned, as `process.kill(-pid)`.
  *

@@ -1,4 +1,4 @@
-// ), apps/server/src/git/remoteRefs.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/git/remoteRefs.ts @ ab3a3cd1.
 export function parseRemoteNamesInGitOrder(stdout: string): ReadonlyArray<string> {
   const remoteNames: Array<string> = [];
   for (const line of stdout.split("\n")) {

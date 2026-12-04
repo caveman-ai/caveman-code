@@ -1,4 +1,4 @@
-// ), oxlint-plugin-t3code/rules/require-suppression-reason.ts @ 67eebaca23.
+// Ported from T3 Code (MIT), oxlint-plugin-t3code/rules/require-suppression-reason.ts @ 67eebaca23.
 import { defineRule, type ESTree } from "@oxlint/plugins";
 
 const DIRECTIVE_PATTERN =

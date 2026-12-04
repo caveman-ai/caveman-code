@@ -1,4 +1,4 @@
-// ), packages/source-control-gitlab/src/server/GitLabPullRequestCli.test.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/source-control-gitlab/src/server/GitLabPullRequestCli.test.ts @ 13aa882c22.
 import { afterEach, assert, expect, it, vi } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

@@ -308,7 +308,7 @@ export function filterProjectsLabel(names: ReadonlyArray<string>): string | null
 }
 
 export function filterFolders(folders: ReadonlyArray<SidebarFolder>, filter: ChatFilter, projectIds: ReadonlyArray<string>, statuses: ReadonlyMap<string, ChatStatus | null>): ReadonlyArray<SidebarFolder> {
- // No project picked: every one (upstream #25284 lets several be picked at once).
+  // No project picked: every one (T3 Code's #25284 lets several be picked at once).
   if (filter === "all" && projectIds.length === 0) return folders;
   const scoped = projectIds.length === 0 ? folders : folders.filter((f) => projectIds.includes(f.project.id));
   if (filter === "all") return scoped;
@@ -518,7 +518,7 @@ export function pinnedFirst<P extends OrganizedProject>(projects: ReadonlyArray<
 }
 
 /**
- * The projects a picker offers (upstream pickableProjectGroups): archived ones left out, unless it is the one already
+ * The projects a picker offers (T3's pickableProjectGroups): archived ones left out, unless it is the one already
  * picked (`keep`), and pinned ones first.
  */
 export function pickableProjects<P extends OrganizedProject>(projects: ReadonlyArray<P>, keep?: string | null): P[] {
@@ -905,7 +905,7 @@ export function openInPanes(workspaces: ReadonlyArray<WorkspaceView>, openIds: R
   });
 }
 
-/** How long ago a queue row last moved, the way upstream sidebar says it: "now", "4m", "3h", "25d". */
+/** How long ago a queue row last moved, the way T3's sidebar says it: "now", "4m", "3h", "25d". */
 export function rowAge(at: string, now: number): string {
   const minutes = Math.floor((now - Date.parse(at)) / 60_000);
   if (Number.isNaN(minutes)) return "";

@@ -1,5 +1,5 @@
 // The sidebar's shape on this device: shown or tucked away (⌘B, as in Codex,
-// upstream and Claude's app), and how wide it is when shown (dragged or moved
+// T3 Code and Claude's app), and how wide it is when shown (dragged or moved
 // with the arrow keys on its edge, kept within bounds 
 // threadSidebarWidth). Kept in localStorage like the Queue toggle: a window
 // preference, not a runtime setting. On a phone the sidebar is a drawer over

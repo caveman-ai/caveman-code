@@ -1,4 +1,4 @@
-// ), packages/shared/src/themePreview.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/themePreview.ts @ ab3a3cd1.
 import type { ThemeAppearance } from "./themePalettes.js";
 
 export type ThemePreviewColors = Readonly<{

@@ -1,4 +1,4 @@
-// ), packages/provider-opencode/src/server/usageLimits.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-opencode/src/server/usageLimits.ts @ 13aa882c22.
 import * as NodeSqlite from "node:sqlite";
 
 import type { ServerProviderUsageWindow } from "@caveman-app/protocol";

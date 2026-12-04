@@ -1,4 +1,4 @@
-// Builds Caveman Code with electron-builder (upstream scripts/build-desktop-artifact.ts does the same with far
+// Builds Caveman Code with electron-builder (T3's scripts/build-desktop-artifact.ts does the same with far
 // more targets), for the machine it runs on:
 //
 // macOS: Caveman Code.app, a .dmg and the .zip the updater installs. Ad-hoc signed unless a signing identity
@@ -11,7 +11,7 @@
 //
 // Windows (x64): the app in release/win-unpacked and its NSIS installer, Caveman-Code-Setup-<version>-x64.exe
 // with its .blockmap and latest.yml, which the updater reads. Unsigned unless Azure Artifact Signing is in
-// the environment (upstream names): AZURE_TENANT_ID, AZURE_CLIENT_ID, AZURE_CLIENT_SECRET (the service
+// the environment (T3's names): AZURE_TENANT_ID, AZURE_CLIENT_ID, AZURE_CLIENT_SECRET (the service
 // principal) and AZURE_TRUSTED_SIGNING_ENDPOINT, _ACCOUNT_NAME, _CERTIFICATE_PROFILE_NAME, _PUBLISHER_NAME.
 // Then electron-builder signs every .exe, .dll and .node with Authenticode, the runtime's included, and
 // --release refuses to build without them and checks Windows accepts every signature.
@@ -109,7 +109,7 @@ const hostNatives = (arch) =>
 
 /**
  * Copies the compile-cache preload beside the runtime and runs it with the bundled Node to prepare the start's
- * bytecode (ported from upstream scripts/prepare-server-compile-cache.cjs). Before signing, which seals the files.
+ * bytecode (ported from T3's scripts/prepare-server-compile-cache.cjs). Before signing, which seals the files.
  * Skipped on Windows, whose Node compile cache stays off (its synchronous writes slowed the start by seconds), and
  * for an arch this Mac cannot run (an arm64 Mac runs an x64 Node under Rosetta).
  */
@@ -415,7 +415,7 @@ const artifacts = await build({
         if (!existsSync(join(dist, pkg))) throw new Error(`packages/runtime/dist has no ${pkg}: build the runtime (on ${win ? "Windows" : "a Mac"}, ${arch})`);
       }
       const resources = win ? join(appOutDir, "resources") : join(appOutDir, `${packager.appInfo.productFilename}.app/Contents/Resources`);
- // As upstream MAC_FILE_EXCLUSIONS: no source maps or debug symbols, no other platform's natives (node-pty's
+      // As T3's MAC_FILE_EXCLUSIONS: no source maps or debug symbols, no other platform's natives (node-pty's
       // win32 prebuild carries its own conpty.dll and OpenConsole.exe; third_party is its build input).
       const foreign = new RegExp(`^node_modules/node-pty/(third_party|prebuilds/(?!${process.platform}-${arch}(/|$)))`);
       cpSync(dist, join(resources, "runtime"), {

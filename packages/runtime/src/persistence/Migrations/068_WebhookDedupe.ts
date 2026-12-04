@@ -1,4 +1,4 @@
-// ), apps/server/src/persistence/Migrations/067_WebhookDedupe.ts @ 2ebe280e56 (our migration 68).
+// Ported from T3 Code (MIT), apps/server/src/persistence/Migrations/067_WebhookDedupe.ts @ 2ebe280e56 (our migration 68).
 import * as Effect from "effect/Effect";
 import * as SqlClient from "effect/sql/SqlClient";
 

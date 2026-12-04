@@ -1,4 +1,4 @@
-// ), packages/source-control-gitlab/src/server/gitLabMergeRequests.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/source-control-gitlab/src/server/gitLabMergeRequests.ts @ 13aa882c22.
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Exit from "effect/Exit";

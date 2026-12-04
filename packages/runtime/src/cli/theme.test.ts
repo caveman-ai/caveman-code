@@ -1,4 +1,4 @@
-// ), apps/server/src/cli/theme.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/cli/theme.test.ts @ ab3a3cd1.
 // @effect-diagnostics nodeBuiltinImport:off - CLI integration exercises the filesystem boundary.
 import * as NodeFS from "node:fs";
 import * as NodeOS from "node:os";

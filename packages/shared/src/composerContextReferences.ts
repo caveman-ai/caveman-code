@@ -1,4 +1,4 @@
-// ), packages/shared/src/composerContextReferences.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/composerContextReferences.ts @ ab3a3cd1.
 import {
   COMPOSER_CONTEXT_LABEL_MAX_CHARS,
   type ComposerContextId,

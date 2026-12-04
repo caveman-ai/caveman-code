@@ -1,6 +1,6 @@
 // Where the reader left a chat they had scrolled up in: the row at the top of the view and how far up it sat, kept past
 // the chat's view (its pane keeps only the chats it showed lately rendered). Opened again, the chat shows there, not at
-// its end; one they were following opens at its end (upstream rememberTimelinePosition, by row and offset).
+// its end; one they were following opens at its end (T3 Code's rememberTimelinePosition, by row and offset).
 
 export interface Place {
   /** The first row whose bottom is below the top of the view. */

@@ -1,4 +1,4 @@
-// ), apps/server/src/auth/PairingGrantStore.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/auth/PairingGrantStore.ts @ ab3a3cd1.
 import {
   AuthAdministrativeScopes,
   AuthStandardClientScopes,

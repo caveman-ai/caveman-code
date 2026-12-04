@@ -1,4 +1,4 @@
-// ), packages/provider-muse/src/server/protocol.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-muse/src/server/protocol.ts @ 13aa882c22.
 import type { ProviderApprovalDecision } from "@caveman-app/protocol";
 import * as Schema from "effect/Schema";
 

@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/ProviderTurnStartService.test.ts @ ab3a3cd1; perf from 39bd164d94.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/ProviderTurnStartService.test.ts @ ab3a3cd1; perf from 39bd164d94.
 import * as NodePath from "@effect/platform-node/NodePath";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";

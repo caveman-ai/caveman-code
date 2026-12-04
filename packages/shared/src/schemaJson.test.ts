@@ -1,4 +1,4 @@
-// ), packages/shared/src/schemaJson.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/schemaJson.test.ts @ ab3a3cd1.
 import * as Cause from "effect/Cause";
 import * as Exit from "effect/Exit";
 import * as Result from "effect/Result";

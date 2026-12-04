@@ -3,7 +3,7 @@
 // come back exactly as it was (folders, scroll, search, cursor) on the first
 // frame. Listings load lazily per folder, at most four at a time, and stay
 // cached after a collapse; an agent edit re-lists what is on screen and
-// forgets the rest. Modelled on upstream useDirectoryEntries (MIT,
+// forgets the rest. Modelled on T3 Code's useDirectoryEntries (MIT,
 // apps/web/src/components/files/useDirectoryEntries.ts @ ab3a3cd1).
 
 import type { Client } from "@caveman-app/session-protocol/client";

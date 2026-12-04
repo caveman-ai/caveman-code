@@ -1,4 +1,4 @@
-// ), packages/contracts/src/rpc.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/contracts/src/rpc.ts @ ab3a3cd1.
 import {
   OrchestrationV2SearchThreadError,
   OrchestrationV2SearchThreadInput,
@@ -631,7 +631,7 @@ const WsProviderAuthSubscribeRpc = Rpc.make(WS_METHODS.providerAuthSubscribe, {
   stream: true,
 });
 
-// ) @ 13aa882c22: Antigravity's managed ACP server install.
+// Ported from T3 Code (MIT) @ 13aa882c22: Antigravity's managed ACP server install.
 const WsProviderInstallStartRpc = Rpc.make(WS_METHODS.providerInstallStart, {
   payload: ProviderSetupInput,
   success: ProviderInstallState,

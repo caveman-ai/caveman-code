@@ -68,4 +68,15 @@ pnpm --filter @caveman-app/desktop dev
 
 The last command builds the web client and opens Electron with the runtime from your checkout. The repo also includes a Windows desktop target; the public download is for macOS.
 
+## Acknowledgments
+
+Caveman Code stands on the shoulders of generous open-source builders and creators. We are especially grateful to:
+
+- **[T3 Code](https://github.com/pingdotgg/t3code)** (T3 Tools Inc., MIT) — whose Electron desktop shell, runtime and protocol architecture, provider and source-control adapters, and browser test harness gave Caveman Code a huge head start.
+- **[MonoCode](https://github.com/hardbeat920/monocode)** (Nick, MIT) — for the streaming word-reveal, live run window, quote selection, and diff polish that give the transcript its feel.
+- **[Pi](https://github.com/earendil-works/pi)** (Mario Zechner & Earendil Works, MIT) — powering the model wire, turn loop, and QuickJS code mode inside [`@caveman-ai/harness`](https://github.com/caveman-ai/agent-sdk).
+- **[@pierre/trees](https://github.com/pierrecomputer/pierre)** (and **[@headless-tree/core](https://github.com/lukasbach/headless-tree)** by Lukas Bach), **[Hugeicons](https://github.com/hugeicons)**, **[Matt Pocock's skills](https://github.com/mattpocock/skills)**, **[Vercel Labs](https://github.com/vercel-labs)** (`agent-desktop` and `quickjs-wasi`), **[node-datachannel](https://github.com/murat-dogan/node-datachannel)** / **[libdatachannel](https://github.com/paullouisageneau/libdatachannel)**, **[Ahmed Hassan (@supervisuals)](https://www.figma.com/@supervisuals)**, and the open-dataset and Wikimedia/NASA/ESO contributors whose work ships with the app.
+
+Every ported file keeps its upstream attribution header, and full copyright and license notices travel with source and binary builds in [`NOTICE`](./NOTICE) and [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md).
+
 See [Contributing](./CONTRIBUTING.md) for checks and [Security](./SECURITY.md) for private reports. Caveman Code is [Apache-2.0](./LICENSE). Some modules come from T3 Code (MIT); see [NOTICE](./NOTICE) and the [third-party notices](./THIRD_PARTY_NOTICES.md).

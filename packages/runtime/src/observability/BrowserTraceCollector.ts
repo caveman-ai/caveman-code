@@ -1,4 +1,4 @@
-// ), apps/server/src/observability/BrowserTraceCollector.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/observability/BrowserTraceCollector.ts @ ab3a3cd1.
 import type { TraceRecord, TraceSink } from "@caveman-app/shared/observability";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

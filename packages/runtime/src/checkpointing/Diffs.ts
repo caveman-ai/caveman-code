@@ -1,4 +1,4 @@
-// ), apps/server/src/checkpointing/Diffs.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/checkpointing/Diffs.ts @ ab3a3cd1.
 export interface TurnDiffFileSummary {
   readonly path: string;
   readonly previousPath?: string;

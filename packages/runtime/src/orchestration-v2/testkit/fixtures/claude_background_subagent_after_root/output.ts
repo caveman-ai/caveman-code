@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/testkit/fixtures/claude_background_subagent_after_root/output.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/testkit/fixtures/claude_background_subagent_after_root/output.ts @ ab3a3cd1.
 import { assert } from "@effect/vitest";
 import type {
   OrchestrationV2DomainEvent,

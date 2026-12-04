@@ -1,4 +1,4 @@
-// ), apps/server/src/entrypoint.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/entrypoint.ts @ ab3a3cd1.
 // @effect-diagnostics nodeBuiltinImport:off
 // Entrypoint detection runs before any Effect runtime is built, so it stays on
 // Node built-ins.

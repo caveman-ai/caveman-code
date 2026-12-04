@@ -1,4 +1,4 @@
-// ), packages/contracts/src/settings.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/contracts/src/settings.ts @ ab3a3cd1.
 import {
   AuthOrchestrationOperateScope,
   AuthSettingsWriteScope,
@@ -827,7 +827,7 @@ export const ClaudeSettings = makeProviderSettingsSchema(
 );
 export type ClaudeSettings = typeof ClaudeSettings.Type;
 
-// ), packages/contracts/src/settings.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/contracts/src/settings.ts @ 13aa882c22.
 export const ANTIGRAVITY_AUTH_METHODS = [
   { value: "oauth-personal", label: "Google account" },
   { value: "oauth-business", label: "Gemini Enterprise" },
@@ -921,7 +921,7 @@ export const GitHubHost = TrimmedNonEmptyString.pipe(
 export const SourceControlHostSettings = Schema.Record(Schema.String, Schema.Unknown);
 export type SourceControlHostSettings = typeof SourceControlHostSettings.Type;
 
-// Secret providers. Ports upstream 7a4f5b6188 (#25709) and ee81ea4ce8 (#27044); the slug schemas
+// Secret providers. Ports T3 Code 7a4f5b6188 (#25709) and ee81ea4ce8 (#27044); the slug schemas
 // live in secretReference.ts, where 97e35bcf23 (#27115) moved them.
 
 const ONE_PASSWORD_ACCOUNT_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
@@ -1100,7 +1100,7 @@ export type BackgroundActivitySettings = typeof BackgroundActivitySettings.Type;
  * - `live`: deliver the text as it arrives (the engine's own ~50 ms batches); the
  *   client renders the unfinished tail so its markdown never reshapes.
  *
- * upstream `paragraph` (each finished paragraph, at most every 400 ms) is retired: a
+ * T3's `paragraph` (each finished paragraph, at most every 400 ms) is retired: a
  * one-paragraph answer showed only when done. It reads as `live`, so a settings
  * file or client that still says it keeps working (README.md).
  */
@@ -1562,7 +1562,7 @@ export const ServerSettings = Schema.Struct({
   enableProviderUpdateChecks: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(true))),
   /**
    * After a completed Caveman engine, Claude Agent or Codex turn, the engine predicts the person's next message; the empty
- * composer shows it and Tab takes it (upstream #28047). Codex follows a change at once; an open Claude
+   * composer shows it and Tab takes it (T3 Code's #28047). Codex follows a change at once; an open Claude
    * Agent chat once its engine restarts. Off by default: each guess is one more request carrying the whole chat, after
    * every turn (on ADEMark's read-only prompt, a third of what Claude Agent sent).
    */

@@ -1,4 +1,4 @@
-// ), apps/server/src/scheduledTasks/webhookDedupe.ts @ 2ebe280e56.
+// Ported from T3 Code (MIT), apps/server/src/scheduledTasks/webhookDedupe.ts @ 2ebe280e56.
 // @effect-diagnostics-next-line nodeBuiltinImport:off -- Keys need a deterministic digest, not random bytes.
 import * as NodeCrypto from "node:crypto";
 import { ScheduledTask, ScheduledTaskError } from "@caveman-app/protocol";

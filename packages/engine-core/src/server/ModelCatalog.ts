@@ -1,4 +1,4 @@
-// ), packages/provider-core/src/server/ModelCatalog.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/provider-core/src/server/ModelCatalog.ts @ ab3a3cd1.
 /**
  * ModelCatalog — the model metadata a provider reads from upstream model manifest.
  *

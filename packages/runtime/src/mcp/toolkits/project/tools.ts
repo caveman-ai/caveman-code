@@ -1,4 +1,4 @@
-// ), apps/server/src/mcp/toolkits/project/tools.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/mcp/toolkits/project/tools.ts @ ab3a3cd1.
 import { McpAttachmentInput } from "../attachment/input.ts";
 import {
   NonNegativeInt,

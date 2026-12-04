@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/Drivers/ClaudeSkillDispatch.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/provider/Drivers/ClaudeSkillDispatch.ts @ ab3a3cd1.
 /**
  * ClaudeSkillDispatch — turns `$skill` mentions in a composer prompt into the
  * slash invocation Claude Code actually runs.

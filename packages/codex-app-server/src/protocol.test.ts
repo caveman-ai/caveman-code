@@ -1,4 +1,4 @@
-// ), packages/effect-codex-app-server/src/protocol.test.ts @ ab3a3cd1; perf from e859e318a0.
+// Ported from T3 Code (MIT), packages/effect-codex-app-server/src/protocol.test.ts @ ab3a3cd1; perf from e859e318a0.
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";

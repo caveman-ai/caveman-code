@@ -1,4 +1,4 @@
-// ), apps/server/src/pullRequest/pullRequestViewedFiles.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/pullRequest/pullRequestViewedFiles.ts @ ab3a3cd1.
 /**
  * The marks a reader has ticked off, for a host that keeps none of its own, and the held record of
  * what the head has of those files. The revisions cache is filed here because this is its only

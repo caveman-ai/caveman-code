@@ -1,4 +1,4 @@
-// ), packages/shared/src/codexMarkdownDirectives.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/codexMarkdownDirectives.ts @ ab3a3cd1.
 import { directiveFromMarkdown } from "mdast-util-directive";
 import { directive } from "micromark-extension-directive";
 import {

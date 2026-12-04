@@ -1,4 +1,4 @@
-// ), apps/server/src/cli/project.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/cli/project.test.ts @ ab3a3cd1.
 import * as OtelEnvironment from "@caveman-app/shared/otelEnvironment";
 import { DEFAULT_SIGNAL_EXPORT } from "@caveman-app/shared/observability";
 // @effect-diagnostics nodeBuiltinImport:off - CLI integration uses temporary Node paths.

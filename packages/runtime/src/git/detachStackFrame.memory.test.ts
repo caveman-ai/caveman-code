@@ -1,4 +1,4 @@
-// ), apps/server/src/git/detachStackFrame.memory.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/git/detachStackFrame.memory.test.ts @ ab3a3cd1.
 // @effect-diagnostics nodeBuiltinImport:off - retention assertions need an isolated process with explicit GC.
 import * as NodeChildProcess from "node:child_process";
 import * as NodeURL from "node:url";

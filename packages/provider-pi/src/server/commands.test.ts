@@ -1,4 +1,4 @@
-// ), packages/provider-pi/src/server/commands.test.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-pi/src/server/commands.test.ts @ 13aa882c22.
 import { expect, it } from "@effect/vitest";
 
 import {

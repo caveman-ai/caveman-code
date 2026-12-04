@@ -1,4 +1,4 @@
-// ), packages/contracts/src/auth.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/contracts/src/auth.ts @ ab3a3cd1.
 import * as Schema from "effect/Schema";
 import * as HttpApiSchema from "effect/http-api/HttpApiSchema";
 
@@ -97,7 +97,7 @@ export const AuthFilesystemWriteScope = "filesystem:write" as const;
 const AuthReviewWriteScope = "review:write" as const;
 export const AuthAccessReadScope = "access:read" as const;
 export const AuthAccessWriteScope = "access:write" as const;
-/** upstream relay scopes: retained for decoding existing credentials; never granted. */
+/** T3's relay scopes: retained for decoding existing credentials; never granted. */
 const AuthRelayReadScope = "relay:read" as const;
 const AuthRelayWriteScope = "relay:write" as const;
 const retiredScopes = new Set<string>([AuthReviewWriteScope, AuthRelayReadScope, AuthRelayWriteScope]);

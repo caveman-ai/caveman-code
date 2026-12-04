@@ -1,4 +1,4 @@
-// ), apps/server/src/process/agentScope.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/process/agentScope.ts @ ab3a3cd1.
 // @effect-diagnostics nodeBuiltinImport:off -- unit names and RAM size come from the host.
 import * as NodeCrypto from "node:crypto";
 import * as NodeOS from "node:os";

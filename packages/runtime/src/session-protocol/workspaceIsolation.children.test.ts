@@ -1,7 +1,7 @@
 // What the projector adopts gets what is a workspace's own too (finding P7): a delegated child in its lead's
 // checkout shares the lead's variables, one with a worktree of its own has its own until it is archived, and an
 // automation run has one set for its command steps, its checks and its steps' agents until it ends. Each is adopted by
-// the real projector (daemon.ts) from upstream own events and read off what a terminal of its workspace is started with;
+// the real projector (daemon.ts) from T3's own events and read off what a terminal of its workspace is started with;
 // the run's commands go through the real runner.
 import * as fs from "node:fs";
 import * as path from "node:path";

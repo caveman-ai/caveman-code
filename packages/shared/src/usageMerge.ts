@@ -1,4 +1,4 @@
-// ), packages/shared/src/usageMerge.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/usageMerge.ts @ ab3a3cd1.
 /**
  * Merges per-environment usage summaries into the single view the page renders.
  *

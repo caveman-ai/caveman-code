@@ -401,7 +401,7 @@ describe("RuntimeSupervisor", () => {
     started.push(owner);
     owner.start();
     await owner.waitReady(10_000);
- // What a runtime publishes once it serves: upstream server-runtime.json and its 0600 token file.
+    // What a runtime publishes once it serves: T3's server-runtime.json and its 0600 token file.
     const base = mkdtempSync(join(tmpdir(), "caveman-desktop-attach-"));
     mkdirSync(join(base, "userdata"));
     const origin = owner.endpoint.url.replace(/^ws/, "http").replace(/\/session\/v1$/, "");

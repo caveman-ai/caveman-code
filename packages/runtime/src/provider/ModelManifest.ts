@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/ModelManifest.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/provider/ModelManifest.ts @ ab3a3cd1.
 /**
  * ModelManifest — remote provider-model metadata with a bundled offline
  * fallback.
@@ -48,7 +48,7 @@ import { loadModelsDevCache, refreshModelsDev } from "@caveman-app/engine-core/s
 /**
  * Where a newer model manifest may be fetched from. Caveman Code ships its
  * manifest in the build and fetches nothing unless this is set: upstream upstream
- * manifest describes upstream releases, not ours, and a closed app does not phone
+ * manifest describes T3's releases, not ours, and a closed app does not phone
  * a third party's repository.
  */
 const modelManifestUrl = (): string | undefined =>

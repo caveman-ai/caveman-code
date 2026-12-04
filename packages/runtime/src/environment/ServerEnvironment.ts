@@ -1,4 +1,4 @@
-// ), apps/server/src/environment/ServerEnvironment.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/environment/ServerEnvironment.ts @ ab3a3cd1.
 import {
   EnvironmentId,
   ORCHESTRATION_PROTOCOL_VERSION,
@@ -189,7 +189,7 @@ export const make = Effect.gen(function* () {
   const cwdBaseName = path.basename(serverConfig.cwd).trim();
   const label = yield* resolveServerEnvironmentLabel({ cwdBaseName });
   const machine = yield* detectServerEnvironmentMachineKind();
- // upstream server self-update and desktop-update handoff are not ported. The
+  // T3's server self-update and desktop-update handoff are not ported. The
   // desktop app manages its bundled runtime; other installs are reported so
   // clients can show how to update them.
   const serverInstallation = serverConfig.mode === "desktop" ? null : yield* resolveServerInstallation;

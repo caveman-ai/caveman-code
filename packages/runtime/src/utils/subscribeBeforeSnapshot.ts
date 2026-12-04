@@ -1,4 +1,4 @@
-// ), apps/server/src/utils/subscribeBeforeSnapshot.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/utils/subscribeBeforeSnapshot.ts @ ab3a3cd1.
 import * as Effect from "effect/Effect";
 import * as PubSub from "effect/PubSub";
 import * as Semaphore from "effect/Semaphore";

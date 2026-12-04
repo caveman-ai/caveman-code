@@ -1,4 +1,4 @@
-// ), apps/server/src/project/RepositoryIdentityResolver.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/project/RepositoryIdentityResolver.ts @ ab3a3cd1.
 import type { RepositoryIdentity, SourceControlProviderError } from "@caveman-app/protocol";
 import { repositoryPathFromRemoteUrl } from "@caveman-app/source-control-core/server/SourceControlProvider";
 import {

@@ -1,4 +1,4 @@
-// ), apps/server/src/usage/UsageService.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/usage/UsageService.test.ts @ ab3a3cd1.
 // @effect-diagnostics nodeBuiltinImport:off - the suite seeds and grows real
 // transcript trees on disk, outside the service's Effect FileSystem.
 import * as NodeChildProcess from "node:child_process";

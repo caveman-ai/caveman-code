@@ -1,4 +1,4 @@
-// ), packages/shared/src/testing/TraceRetention.fixture.mjs @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/testing/TraceRetention.fixture.mjs @ ab3a3cd1.
 import * as NodeAssert from "node:assert/strict";
 import * as NodeCrypto from "node:crypto";
 import * as NodeModule from "node:module";

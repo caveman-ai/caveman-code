@@ -33,7 +33,7 @@ import { intentsParagraph, MAY_HAVE_RUN, type ToolIntent } from "./toolIntents.t
 export const NATIVE_KIND = { "claude-agent": "claude", codex: "codex" } as const;
 export type NativeEngine = keyof typeof NATIVE_KIND;
 export const isNativeEngine = (engine: string): engine is NativeEngine => engine === "claude-agent" || engine === "codex";
-/** upstream driver for each (the provider thread an adopted chat resumes on). */
+/** T3's driver for each (the provider thread an adopted chat resumes on). */
 export const NATIVE_DRIVER: Record<NativeEngine, string> = { "claude-agent": "claudeAgent", codex: "codex" };
 export const ENGINE_LABEL: Record<string, string> = { caveman: "Caveman", "claude-agent": "Claude Agent", codex: "Codex" };
 

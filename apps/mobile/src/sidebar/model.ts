@@ -1,6 +1,6 @@
 // The sidebar's lists, worked out with no React and no store, so they are the same on every render and can be tested
 // alone. Two ways to read the chats (shell/drawer.ts SidebarMode): by project, for clean mobile navigation
-// (Pinned, a folder per project, Recent), or as the queue, upstream standard sidebar sorted by state (its
+// (Pinned, a folder per project, Recent), or as the queue, T3's standard sidebar sorted by state (its
 // resolveSidebarThreadSection: pinned, active, working, snoozed, settled). The Chiefs lead both, the ones you opened
 // last first.
 //
@@ -262,7 +262,7 @@ export function projectsView(chats: readonly SideChat[], f: Folds, here: Here, n
 // ---------------------------------------------------------------- the queue
 
 /**
- * upstream sidebar sorted by state (Sidebar.logic.ts resolveSidebarThreadSection, the desktop's queueSections): Pinned;
+ * T3's sidebar sorted by state (Sidebar.logic.ts resolveSidebarThreadSection, the desktop's queueSections): Pinned;
  * then the queue, what asks first and the oldest ask first, then what is ready, new before looked-at; then the shelves:
  * Working (by when it started, so rows hold still while lines land), Snoozed (the next to wake first) and Done (the
  * newest first, ten before "Load more"). Snoozed and Done start folded (shell/drawer.ts).
@@ -299,7 +299,7 @@ export function queueView(chats: readonly SideChat[], f: Folds, here: Here): Sec
 }
 
 /**
- * A queue row's state word and its tone (upstream row labels): Ready says nothing, its check already does, and a shelf
+ * A queue row's state word and its tone (T3's row labels): Ready says nothing, its check already does, and a shelf
  * that says the word in its head (Working, Done) doesn't say it again on every row.
  */
 export function stateWord(row: Pick<SideChat, "phase" | "pr">, shelf?: SectionKind): { word: string; tone: "needs" | "quiet" } | null {

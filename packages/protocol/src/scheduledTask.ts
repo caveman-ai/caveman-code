@@ -1,4 +1,4 @@
-// ), packages/contracts/src/scheduledTask.ts @ ab3a3cd1; the once schedule @ 4ac97be2b6 (#28104).
+// Ported from T3 Code (MIT), packages/contracts/src/scheduledTask.ts @ ab3a3cd1; the once schedule @ 4ac97be2b6 (#28104).
 import * as Schema from "effect/Schema";
 
 import {
@@ -28,7 +28,7 @@ export const MIN_SCHEDULED_TASK_INTERVAL_MS = 60_000;
 
 const ScheduledTaskIntervalMs = Schema.Int.check(Schema.isGreaterThan(0));
 
-// Ports upstream 4ac97be2b6 (#28104): an instant with an offset, checked by filter
+// Ports T3 Code 4ac97be2b6 (#28104): an instant with an offset, checked by filter
 // rather than pattern to keep the MCP tool schema small.
 const ISO_WITH_OFFSET =
   /^(\d{4})-(\d{2})-(\d{2})T([01]\d|2[0-3]):[0-5]\d(:[0-5]\d(\.\d+)?)?(Z|[+-]\d{2}:\d{2})$/;

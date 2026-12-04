@@ -1,4 +1,4 @@
-// A webhook automation's filters and dedupe: as words, and as the rows its editor saves (upstream #22194, #22234, #23282).
+// A webhook automation's filters and dedupe: as words, and as the rows its editor saves (T3's #22194, #22234, #23282).
 import { describe, expect, test } from "vitest";
 import { dedupeChanged, dedupeDraft, dedupeWords, emptyFilter, filterDrafts, filtersChanged, filterWords, parseDedupe, parseFilters, windowWords, type Filter } from "./webhook-rules.ts";
 

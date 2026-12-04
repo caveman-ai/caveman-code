@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/ProviderRegistry.test.ts @ ab3a3cd1; perf from 5932c193a0, e9bd77ea2f, 76ff0eb2a1, 6e45544850.
+// Ported from T3 Code (MIT), apps/server/src/provider/ProviderRegistry.test.ts @ ab3a3cd1; perf from 5932c193a0, e9bd77ea2f, 76ff0eb2a1, 6e45544850.
 import * as OpenCodeRuntime from "@caveman-app/provider-opencode/server/OpenCodeRuntime";
 import * as OpenCodeServerLedger from "@caveman-app/provider-opencode/server/OpenCodeServerLedger";
 import * as ClaudeSdk from "@anthropic-ai/claude-agent-sdk";

@@ -1,4 +1,4 @@
-// ), packages/shared/src/markdownListIndentation.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/markdownListIndentation.ts @ ab3a3cd1.
 interface MarkdownPosition {
   readonly start?: {
     readonly line?: number;

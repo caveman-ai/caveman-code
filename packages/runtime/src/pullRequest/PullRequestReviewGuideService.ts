@@ -1,4 +1,4 @@
-// ), apps/server/src/pullRequest/PullRequestReviewGuideService.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/pullRequest/PullRequestReviewGuideService.ts @ ab3a3cd1.
 /**
  * Guided reviews: a maintainer-facing brief on a pull request, written by the environment's
  * source-control writer model. See `PullRequestReviewGuide` in contracts for what a guide is for.

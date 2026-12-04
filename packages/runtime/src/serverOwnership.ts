@@ -1,4 +1,4 @@
-// ), apps/server/src/serverOwnership.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/serverOwnership.ts @ ab3a3cd1.
 // @effect-diagnostics nodeBuiltinImport:off - The ownership lock is a native SQLite handle held for the server's lifetime.
 import * as NodeFS from "node:fs";
 import * as NodePath from "node:path";

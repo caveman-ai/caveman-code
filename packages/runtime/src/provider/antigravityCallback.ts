@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/antigravityCallback.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), apps/server/src/provider/antigravityCallback.ts @ 13aa882c22.
 // @effect-diagnostics nodeBuiltinImport:off - node:http sends the one-shot loopback callback with no proxy, redirect handling, or response logging.
 import * as NodeHttp from "node:http";
 

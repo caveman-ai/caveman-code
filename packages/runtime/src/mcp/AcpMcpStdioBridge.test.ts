@@ -1,4 +1,4 @@
-// ), apps/server/src/mcp/AcpMcpStdioBridge.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/mcp/AcpMcpStdioBridge.test.ts @ ab3a3cd1.
 // The harness asserts raw JSON-RPC wire strings, mirroring the bridge's
 // schema-free passthrough.
 // @effect-diagnostics nodeBuiltinImport:off globalTimers:off

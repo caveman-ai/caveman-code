@@ -27,7 +27,7 @@ export const LEVEL_LABEL: Record<Level, string> = { read: "Read", supervised: "S
 /** The lower of a stored level and the `--at-most` the command was started with. */
 export const lowerLevel = (level: Level, atMost: Level | undefined): Level => (atMost !== undefined && LEVEL_RANK[atMost] < LEVEL_RANK[level] ? atMost : level);
 
-/** Access modes as upstream runtimeModeRank orders them (DispatchModeLimit.ts). */
+/** Access modes as T3's runtimeModeRank orders them (DispatchModeLimit.ts). */
 const ACCESS_RANK: Record<AccessMode, number> = { ask: 0, auto: 1, review: 2, full: 3 };
 export const ACCESS_LABEL: Record<AccessMode, string> = { ask: "Supervised", auto: "Auto-accept edits", review: "Auto", full: "Full access" };
 /** The most a level's chats run with: Supervised's wait for the person on every command and edit it hasn't allowed. */
@@ -221,9 +221,9 @@ export interface GateDeps {
   readonly defaultAccess: (engine: string, repoPath: string) => Effect.Effect<AccessMode>;
   /** The access modes an engine honours: ["full"] for one that can't ask before acting (accessFor); undefined: all. */
   readonly accessModes: (engine: string) => Effect.Effect<ReadonlyArray<AccessMode> | undefined>;
- /** What the chat's thread runs at now (upstream runtime and interaction mode), when it has one. */
+  /** What the chat's thread runs at now (T3's runtime and interaction mode), when it has one. */
   readonly threadModes: (record: WorkspaceRecord) => Effect.Effect<{ readonly access: AccessMode; readonly grill: boolean } | undefined>;
- /** The engine's request the runtime holds under this ask id while it waits (upstream runtime request): its kind. */
+  /** The engine's request the runtime holds under this ask id while it waits (T3's runtime request): its kind. */
   readonly pendingRequest: (record: WorkspaceRecord, askId: string) => Effect.Effect<{ readonly kind: string } | undefined>;
   /** The ask.user the chat journaled under this id. */
   readonly askEvent: (record: WorkspaceRecord, askId: string) => Effect.Effect<AskUser | undefined>;

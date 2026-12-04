@@ -1,4 +1,4 @@
-// ), packages/provider-pi/src/server/thinkingCapabilities.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-pi/src/server/thinkingCapabilities.ts @ 13aa882c22.
 import { type ModelCapabilities, type ProviderOptionChoice } from "@caveman-app/protocol";
 import { createModelCapabilities } from "@caveman-app/shared/model";
 import * as Predicate from "effect/Predicate";

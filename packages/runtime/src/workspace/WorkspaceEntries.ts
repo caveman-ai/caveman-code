@@ -1,4 +1,4 @@
-// ), apps/server/src/workspace/WorkspaceEntries.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/workspace/WorkspaceEntries.ts @ ab3a3cd1.
 // @effect-diagnostics nodeBuiltinImport:off
 import * as NodeFSP from "node:fs/promises";
 

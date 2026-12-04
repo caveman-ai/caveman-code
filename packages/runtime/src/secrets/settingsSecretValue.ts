@@ -1,4 +1,4 @@
-// ), apps/server/src/secrets/settingsSecretValue.ts @ 84537c4dd9 (#27756).
+// Ported from T3 Code (MIT), apps/server/src/secrets/settingsSecretValue.ts @ 84537c4dd9 (#27756).
 import { secretReferencesInSettings, withSettingsSecrets } from "@caveman-app/protocol";
 import * as Effect from "effect/Effect";
 import type * as Schema from "effect/Schema";

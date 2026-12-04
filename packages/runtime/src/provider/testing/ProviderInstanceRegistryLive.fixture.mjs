@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// ), apps/server/src/provider/testing/ProviderInstanceRegistryLive.fixture.mjs @ ab3a3cd1; perf from 76ff0eb2a1, 6e45544850.
+// Ported from T3 Code (MIT), apps/server/src/provider/testing/ProviderInstanceRegistryLive.fixture.mjs @ ab3a3cd1; perf from 76ff0eb2a1, 6e45544850.
 import * as NodeFS from "node:fs";
 import * as NodeReadline from "node:readline";
 // Opt-in: act like a `claude` wrapper that only runs inside one directory.

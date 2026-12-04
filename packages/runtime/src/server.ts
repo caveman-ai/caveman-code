@@ -1,4 +1,4 @@
-// ), apps/server/src/server.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/server.ts @ ab3a3cd1.
 import * as ProviderEventLoggers from "@caveman-app/engine-core/server/ProviderEventLoggers";
 import * as DatabaseStorage from "./persistence/DatabaseStorage.ts";
 import * as StorageCleanup from "./storageCleanup.ts";
@@ -178,7 +178,7 @@ const HTTP_ROUTER_CONFIG = {
 } as const;
 
 // Effect's default preemptive shutdown waits 20s before finalizing request scopes.
-// upstream primary transport is long-lived WebSocket RPC, whose Effect scope finalizer
+// T3's primary transport is long-lived WebSocket RPC, whose Effect scope finalizer
 // already closes the websocket gracefully. Do not add an artificial drain before
 // those finalizers get a chance to run.
 const HTTP_PREEMPTIVE_SHUTDOWN_GRACE_MS = 0;
@@ -490,7 +490,7 @@ const layerThreadPullRequestWorker = Layer.effectDiscard(
   ThreadPullRequestService.make.pipe(Effect.flatMap((service) => service.start())),
 ).pipe(Layer.provide(layerPullRequestService));
 
-// ), apps/server/src/server.ts @ 13aa882c22 (Antigravity only).
+// Ported from T3 Code (MIT), apps/server/src/server.ts @ 13aa882c22 (Antigravity only).
 const layerAntigravityInstallationRefresh = Layer.effectDiscard(
   Effect.gen(function* () {
     const antigravity = yield* AntigravityInstallation.AntigravityInstallation;

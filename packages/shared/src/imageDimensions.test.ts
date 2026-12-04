@@ -1,4 +1,4 @@
-// ), packages/shared/src/imageDimensions.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/imageDimensions.test.ts @ ab3a3cd1.
 import { describe, expect, it } from "vitest";
 
 import { readImageDimensions } from "./imageDimensions.ts";

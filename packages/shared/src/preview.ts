@@ -1,4 +1,4 @@
-// ), packages/shared/src/preview.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/preview.ts @ ab3a3cd1.
 /**
  * Pure URL helpers shared between the preview server, desktop main process,
  * and web renderer. Centralising these guarantees the four call sites agree

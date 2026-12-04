@@ -1,4 +1,4 @@
-// ), packages/provider-core/src/server/mcpToolPresentation.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/provider-core/src/server/mcpToolPresentation.ts @ ab3a3cd1.
 import type { ToolActivityIcon, ToolActivitySource } from "@caveman-app/protocol";
 import { resolveCavemanMcpToolDefinition } from "@caveman-app/shared/cavemanMcpToolPresentation";
 

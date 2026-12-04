@@ -1,4 +1,4 @@
-// ), apps/server/src/persistence/initializeV2Database.ts @ ab3a3cd1; abandoned copies from 293669d759.
+// Ported from T3 Code (MIT), apps/server/src/persistence/initializeV2Database.ts @ ab3a3cd1; abandoned copies from 293669d759.
 import * as NodeSqlite from "node:sqlite";
 
 import * as Clock from "effect/Clock";

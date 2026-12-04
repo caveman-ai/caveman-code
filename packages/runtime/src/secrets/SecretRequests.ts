@@ -1,4 +1,4 @@
-// ), apps/server/src/secrets/SecretRequests.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/secrets/SecretRequests.ts @ ab3a3cd1.
 /**
  * SecretRequests - secrets an agent asks the user for.
  *

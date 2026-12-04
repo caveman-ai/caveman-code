@@ -1,4 +1,4 @@
-// ), apps/server/src/persistence/initializeV2Database.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/persistence/initializeV2Database.test.ts @ ab3a3cd1.
 // @effect-diagnostics nodeBuiltinImport:off
 import * as NodeChildProcess from "node:child_process";
 import * as NodeFS from "node:fs";
@@ -200,7 +200,7 @@ it.effect("starts fresh without V1 and never imports over existing V2 state", ()
   );
 });
 
-// , with copies a live process may still be writing kept.
+// Ported from T3 Code 293669d759, with copies a live process may still be writing kept.
 it.live("removes copies a killed start left, never one a live process may still write", () => {
   const directory = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "t3-v2-abandoned-"));
   const dead = NodeChildProcess.spawnSync(process.execPath, ["-e", ""]).pid;

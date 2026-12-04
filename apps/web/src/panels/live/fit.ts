@@ -1,4 +1,4 @@
-// ), apps/web/src/browser/ServerBrowserSurface.tsx @ ab3a3cd1
+// Ported from T3 Code (MIT), apps/web/src/browser/ServerBrowserSurface.tsx @ ab3a3cd1
 // (pagePoint, placeAgentCursor). Where a streamed frame sits in its box under
 // `object-fit: contain`, and the two mappings between box points and frame
 // pixels: the user's pointer goes one way, the agent's cursor the other.

@@ -1,4 +1,4 @@
-// ), packages/shared/src/devProxy.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/devProxy.ts @ ab3a3cd1.
 /**
  * Backend paths the web dev server proxies in single-origin browser dev.
  *

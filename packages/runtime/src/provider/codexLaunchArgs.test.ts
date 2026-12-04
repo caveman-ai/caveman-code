@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/codexLaunchArgs.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/provider/codexLaunchArgs.test.ts @ ab3a3cd1.
 import * as NodeAssert from "node:assert/strict";
 
 import { describe, it } from "vitest";

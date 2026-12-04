@@ -1,4 +1,4 @@
-// ), packages/provider-opencode/src/server/usage.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-opencode/src/server/usage.ts @ 13aa882c22.
 import { expandHomePath } from "@caveman-app/engine-core/server/pathExpansion";
 import {
   totalTokens,

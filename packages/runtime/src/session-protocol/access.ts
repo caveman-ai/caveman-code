@@ -1,4 +1,4 @@
-// Permissions (Session Protocol AccessMode) are upstream runtime modes under
+// Permissions (Session Protocol AccessMode) are T3 Code's runtime modes under
 // shorter names: Supervised, Auto-accept edits, Auto, Full access.
 import type { RuntimeMode } from "@caveman-app/protocol";
 import type { AccessMode } from "@caveman-app/session-protocol";
@@ -17,5 +17,5 @@ export const RUNTIME_MODE_TO_ACCESS: Record<RuntimeMode, AccessMode> = {
   "full-access": "full",
 };
 
-/** upstream initial default for new threads. */
+/** T3's initial default for new threads. */
 export const DEFAULT_ACCESS: AccessMode = "full";

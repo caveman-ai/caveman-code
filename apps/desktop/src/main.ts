@@ -1,6 +1,6 @@
-// ), apps/desktop/src/main.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/desktop/src/main.ts @ ab3a3cd1.
 // Also from app/DesktopApp.ts, window/DesktopWindow.ts and
-// window/DesktopApplicationMenu.ts, without upstream Effect layer graph: one
+// window/DesktopApplicationMenu.ts, without T3's Effect layer graph: one
 // window, one local runtime.
 // Dropped from T3: Clerk and T3 Connect, mobile pairing, SSH/WSL/Tailscale
 // backends, previews and snapshots, legacy localStorage migration. Updates,
@@ -39,7 +39,14 @@ import {
 import { connect } from "@caveman-app/session-protocol/client";
 import { APP_SCHEME, APP_URL, isOwnFrame, micOnly, serveAsset } from "./assets.ts";
 import { HtmlPreviews, HTML_PREVIEW_HOST } from "./htmlPreview.ts";
-import { BROWSER_PARTITION, GUEST_PERMISSIONS, guestWindowOpenAction, isGuestUrl, mayAttach, POPUP_WINDOW_OPTIONS } from "./browser.ts";
+import {
+  BROWSER_PARTITION,
+  GUEST_PERMISSIONS,
+  guestWindowOpenAction,
+  isGuestUrl,
+  mayAttach,
+  POPUP_WINDOW_OPTIONS,
+} from "./browser.ts";
 import { CaptureWindow, DEFAULT_CAPTURE_SHORTCUT } from "./capture.ts";
 import { ComputerGuide } from "./computerGuide.ts";
 import { notchAction, NotchWindow, type NotchAction } from "./notch.ts";
@@ -47,7 +54,14 @@ import { isCloseChord, windowCloseAction } from "./closeRouter.ts";
 import { folderToOpen, terminalCommand } from "./folders.ts";
 import { chordOfInput, forwardedChords } from "./guestKeys.ts";
 import { contextMenuTemplate } from "./contextMenu.ts";
-import { addToUserPath, cliStatus, installOnPath, registryUserPath, userPathStatus, writeLauncher } from "./cli.ts";
+import {
+  addToUserPath,
+  cliStatus,
+  installOnPath,
+  registryUserPath,
+  userPathStatus,
+  writeLauncher,
+} from "./cli.ts";
 import { badgeCount } from "./badge.ts";
 import {
   BADGE_CHANNEL,
@@ -124,8 +138,22 @@ import {
   writeMoveRecord,
 } from "./moveToApplications.ts";
 import { openPicture, readWebMedia, sharePicture } from "./media.ts";
-import { assertNoSigusr1Inspector, bundledNode, requestInspector, runtimeCommand, RuntimeSupervisor, versionSkew } from "./runtime.ts";
-import { holdAwake, KEEP_AWAKE_POLL_MS, KeepAwake, readKeepAwake, WorkingSet, writeKeepAwake } from "./keepAwake.ts";
+import {
+  assertNoSigusr1Inspector,
+  bundledNode,
+  requestInspector,
+  runtimeCommand,
+  RuntimeSupervisor,
+  versionSkew,
+} from "./runtime.ts";
+import {
+  holdAwake,
+  KEEP_AWAKE_POLL_MS,
+  KeepAwake,
+  readKeepAwake,
+  WorkingSet,
+  writeKeepAwake,
+} from "./keepAwake.ts";
 import { DesktopAgentsKey } from "./agentsKey.ts";
 import { DesktopDeviceKey, macName } from "./deviceKey.ts";
 import { closeLid, lidReport } from "./lid.ts";
@@ -138,7 +166,15 @@ import { Updates } from "./updates/DesktopUpdates.ts";
 import { channelOf } from "./updates/updateChannels.ts";
 import { RECOVERY_DELAY_MS, RendererRecovery } from "./rendererRecovery.ts";
 import { RotatingLog } from "./rotatingLog.ts";
-import { initialBounds, MIN_SIZE, readWindowState, SAVE_DELAY_MS, sameState, writeWindowState, type WindowState } from "./windowState.ts";
+import {
+  initialBounds,
+  MIN_SIZE,
+  readWindowState,
+  SAVE_DELAY_MS,
+  sameState,
+  writeWindowState,
+  type WindowState,
+} from "./windowState.ts";
 
 // Before anything spawns: Windows looks for a bare command name (`git`, `node` in development) in the current directory
 // before PATH. Off for this process and the shells it starts (packages/shared/src/exeSearch.ts, which tests it).
@@ -149,7 +185,8 @@ const MAC = process.platform === "darwin";
 const WINDOWS = process.platform === "win32";
 // Builds made without --release carry Resources/test-build (scripts/package.mjs):
 // they, development and the smoke test take the test overrides below.
-const TEST_BUILD = !app.isPackaged || SMOKE || existsSync(join(process.resourcesPath, "test-build"));
+const TEST_BUILD =
+  !app.isPackaged || SMOKE || existsSync(join(process.resourcesPath, "test-build"));
 const REPO_ROOT = resolve(__dirname, "../../..");
 // A smoke run never touches a keychain. Its HOME is a temp dir with no login keychain, so the first safeStorage seal
 // (the device key Settings > General shows, the agents key) would wait on macOS's prompt to make one, which a headless
@@ -161,7 +198,14 @@ if (SMOKE && MAC) app.commandLine.appendSwitch("use-mock-keychain");
 protocol.registerSchemesAsPrivileged([
   {
     scheme: APP_SCHEME,
-    privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: true, stream: true, codeCache: true },
+    privileges: {
+      standard: true,
+      secure: true,
+      supportFetchAPI: true,
+      corsEnabled: true,
+      stream: true,
+      codeCache: true,
+    },
   },
 ]);
 
@@ -170,7 +214,7 @@ if (!app.isPackaged && !app.commandLine.hasSwitch("user-data-dir")) {
   app.setPath("userData", join(app.getPath("appData"), "Caveman Code (Dev)"));
 }
 // Windows groups the taskbar button and attributes notifications by this id; the installer's shortcut carries the
-// same one (electron-builder's appId, scripts/package.mjs). Ported from upstream DesktopAppIdentity.
+// same one (electron-builder's appId, scripts/package.mjs). Ported from T3's DesktopAppIdentity.
 if (WINDOWS) app.setAppUserModelId("so.caveman.code");
 
 const logDir = join(app.getPath("userData"), "logs");
@@ -204,14 +248,22 @@ declare const __CAVEMAN_CRASH_DSN__: string | undefined;
  * Caveman's crash service for this build; a test build may name its own receiver instead, and the smoke test of a
  * release build reports only to one it names. None: no crash reports.
  */
-const crashDsn = (TEST_BUILD && process.env.CAVEMAN_CRASH_DSN?.trim()) || (!SMOKE && typeof __CAVEMAN_CRASH_DSN__ === "string" ? __CAVEMAN_CRASH_DSN__ : "") || undefined;
+const crashDsn =
+  (TEST_BUILD && process.env.CAVEMAN_CRASH_DSN?.trim()) ||
+  (!SMOKE && typeof __CAVEMAN_CRASH_DSN__ === "string" ? __CAVEMAN_CRASH_DSN__ : "") ||
+  undefined;
 /** Where the runtime this app starts writes its crash reports, for the app to send (src/crashReports.ts). */
 const crashSpool = join(app.getPath("userData"), "crash-reports");
 let crashReports: CrashReports | undefined;
 /** Crash reports loading (they load once the app is ready, and only where they could go); undefined: not started. */
 let crashReportsStarting: Promise<CrashReports | undefined> | undefined;
 const startCrashReports = () => {
-  if (crashDsn === undefined || crashReportsStarting !== undefined || !telemetry.crashReportsPossible) return;
+  if (
+    crashDsn === undefined ||
+    crashReportsStarting !== undefined ||
+    !telemetry.crashReportsPossible
+  )
+    return;
   crashReportsStarting = Promise.resolve()
     // Bundled on its own (scripts/build.mjs): Sentry is read from disk only here.
     .then(() => require(join(__dirname, "crash-reports.cjs")) as typeof import("./crashReports.ts"))
@@ -237,12 +289,19 @@ const startCrashReports = () => {
     )
     .then(
       (started) => (crashReports = started),
-      (error: unknown) => (log(`crash reports: could not start: ${error instanceof Error ? error.message : String(error)}`), undefined),
+      (error: unknown) => (
+        log(
+          `crash reports: could not start: ${error instanceof Error ? error.message : String(error)}`,
+        ),
+        undefined
+      ),
     );
 };
 // The monitor counts, and reports, without changing what Electron does with the error.
 process.on("uncaughtExceptionMonitor", (error, origin) => {
-  log(`main: ${origin}: ${error instanceof Error ? (error.stack ?? error.message) : String(error)}`);
+  log(
+    `main: ${origin}: ${error instanceof Error ? (error.stack ?? error.message) : String(error)}`,
+  );
   const kind = origin === "unhandledRejection" ? "main_rejection" : "main_exception";
   telemetry.crash(kind, error instanceof Error ? error.name : undefined);
   crashReports?.capture(error, kind);
@@ -278,7 +337,9 @@ const bundleString = (bundle: string, key: string): string | null => {
 // and still runs it the packaged way, so the smoke covers the real spawn.
 const runtimeEntry =
   (!app.isPackaged || SMOKE ? process.env.CAVEMAN_RUNTIME_ENTRY : undefined) ??
-  (app.isPackaged ? join(process.resourcesPath, "runtime", "bin.mjs") : join(REPO_ROOT, "packages/runtime/src/bin.ts"));
+  (app.isPackaged
+    ? join(process.resourcesPath, "runtime", "bin.mjs")
+    : join(REPO_ROOT, "packages/runtime/src/bin.ts"));
 // Packaged: the Node shipped beside the bundle (scripts/package.mjs; node.exe
 // on Windows), so the Electron binary never acts as Node and its runAsNode
 // fuse stays off. Development: the system Node 22, whose ABI matches node-pty
@@ -286,11 +347,16 @@ const runtimeEntry =
 const runtimeNode = app.isPackaged ? bundledNode(process.resourcesPath) : "node";
 // Packaged on macOS: the runtime's start as prepared bytecode (src/serverCompileCache.ts). Never on Windows, where
 // Node's compile cache stays off (its synchronous writes slowed the start by seconds), and never for a test's entry.
-const compileCachePreload = app.isPackaged && !WINDOWS && runtimeEntry === join(process.resourcesPath, "runtime", "bin.mjs") ? join(process.resourcesPath, "runtime", "serverCompileCache.mjs") : undefined;
+const compileCachePreload =
+  app.isPackaged && !WINDOWS && runtimeEntry === join(process.resourcesPath, "runtime", "bin.mjs")
+    ? join(process.resourcesPath, "runtime", "serverCompileCache.mjs")
+    : undefined;
 
 // Packaged: the one copy of the web client, inside the runtime bundle, which
 // also serves it at / for a browser link from `caveman code`.
-const webDir = app.isPackaged ? join(process.resourcesPath, "runtime", "client") : join(REPO_ROOT, "apps/web/dist");
+const webDir = app.isPackaged
+  ? join(process.resourcesPath, "runtime", "client")
+  : join(REPO_ROOT, "apps/web/dist");
 let mainWindow: BrowserWindow | null = null;
 /** Main's own calls to its runtime, on one kept socket (src/runtimeClient.ts); set once the runtime has started. */
 let runtime: RuntimeClient | null = null;
@@ -304,11 +370,12 @@ let quitting = false;
 // The app's chords a side-panel browser page hands back (src/guestKeys.ts); the page sends its bound ones.
 let guestChords = forwardedChords([]);
 
-const setRoute = (win: BrowserWindow, route: string) => void win.webContents.executeJavaScript(`location.hash = ${JSON.stringify(`#${route}`)}`);
+const setRoute = (win: BrowserWindow, route: string) =>
+  void win.webContents.executeJavaScript(`location.hash = ${JSON.stringify(`#${route}`)}`);
 
 /**
  * A page still loading takes the route once it has loaded (did-finish-load below). Only the page's own load counts, as
- * in upstream dispatchRendererEvent: isLoading is also true while an iframe in it loads (the side panel's HTML preview),
+ * in T3's dispatchRendererEvent: isLoading() is also true while an iframe in it loads (the side panel's HTML preview),
  * and no did-finish-load follows that.
  */
 function navigate(route: string): void {
@@ -328,6 +395,14 @@ function openWhatsNew(): void {
   const win = showWindow();
   if (win.webContents.isLoadingMainFrame()) return navigate("/whats-new");
   void win.webContents.executeJavaScript(`window.dispatchEvent(new Event("caveman:whats-new"))`);
+}
+
+function openOpenSourceCredits(): void {
+  const win = showWindow();
+  if (win.webContents.isLoadingMainFrame()) return navigate("/settings/general?credits=1");
+  void win.webContents.executeJavaScript(
+    `window.dispatchEvent(new Event("caveman:open-source-credits"))`,
+  );
 }
 
 /**
@@ -357,7 +432,9 @@ function openReport(detail: { surface: string; error?: { name?: string; message:
 
 function sendReport(win: BrowserWindow, detail: unknown): void {
   const json = JSON.stringify(detail);
-  void win.webContents.executeJavaScript(`window.cavemanPendingReport = ${json}; window.dispatchEvent(new CustomEvent("caveman:report-problem", { detail: ${json} }))`);
+  void win.webContents.executeJavaScript(
+    `window.cavemanPendingReport = ${json}; window.dispatchEvent(new CustomEvent("caveman:report-problem", { detail: ${json} }))`,
+  );
 }
 
 function openDeepLink(raw: string): void {
@@ -375,14 +452,17 @@ function trackWindowState(win: BrowserWindow, file: string, saved: WindowState |
     clearTimeout(timer);
     if (win.isDestroyed() || win.isMinimized()) return;
     // Maximized or full screen: keep the size it returns to.
-    const bounds = win.isMaximized() || win.isFullScreen() ? win.getNormalBounds() : win.getBounds();
+    const bounds =
+      win.isMaximized() || win.isFullScreen() ? win.getNormalBounds() : win.getBounds();
     const next = { bounds, maximized: win.isMaximized() };
     if (sameState(last, next)) return;
     try {
       writeWindowState(file, next);
       last = next;
     } catch (error) {
-      log(`window: could not save its state: ${error instanceof Error ? error.message : String(error)}`);
+      log(
+        `window: could not save its state: ${error instanceof Error ? error.message : String(error)}`,
+      );
     }
   };
   const later = () => {
@@ -402,9 +482,13 @@ const TITLE_BAND = 40;
 /**
  * Off macOS: Windows' minimize, maximize and close buttons drawn over the page's title band, on a clear background
  * (the page's band shows through; T3 found #00000000 drawn wrong on Linux), their glyphs in the theme's foreground.
- * Ported from upstream DesktopWindow.
+ * Ported from T3 Code's DesktopWindow.
  */
-const captionButtons = () => ({ color: "#01000000", symbolColor: nativeTheme.shouldUseDarkColors ? "#e4e4e7" : "#27272a", height: TITLE_BAND });
+const captionButtons = () => ({
+  color: "#01000000",
+  symbolColor: nativeTheme.shouldUseDarkColors ? "#e4e4e7" : "#27272a",
+  height: TITLE_BAND,
+});
 /** Off macOS, the window's own colour before the page paints: the shell's (packages/ui --sidebar), no material behind it. */
 const solidBackground = () => (nativeTheme.shouldUseDarkColors ? "#09090a" : "#f5f5f5");
 
@@ -413,7 +497,10 @@ function createWindow(): BrowserWindow {
   const saved = SMOKE ? null : readWindowState(stateFile);
   const devIcon = join(__dirname, "../resources/icon.png");
   const win = new BrowserWindow({
-    ...initialBounds(saved, screen.getAllDisplays().map((d) => d.bounds)),
+    ...initialBounds(
+      saved,
+      screen.getAllDisplays().map((d) => d.bounds),
+    ),
     minWidth: MIN_SIZE.width,
     minHeight: MIN_SIZE.height,
     show: false,
@@ -452,7 +539,7 @@ function createWindow(): BrowserWindow {
       disableHtmlFullscreenWindowResize: true,
     },
   });
- // Ported from upstream DesktopWindow: whatever the page asks for, a guest is sandboxed, without Node or a preload.
+  // Ported from T3's DesktopWindow: whatever the page asks for, a guest is sandboxed, without Node or a preload.
   win.webContents.on("will-attach-webview", (event, webPreferences, params) => {
     if (!mayAttach(params)) return event.preventDefault();
     delete webPreferences.preload;
@@ -497,7 +584,7 @@ function createWindow(): BrowserWindow {
     // Not navigate(): Electron still says the page is loading while it reports the load finished.
     setRoute(win, route);
   });
- // Ported from upstream DesktopWebLinks: links leave the app for the browser.
+  // Ported from T3's DesktopWebLinks: links leave the app for the browser.
   win.webContents.setWindowOpenHandler(({ url }) => {
     if (/^https?:/.test(url)) void shell.openExternal(url);
     return { action: "deny" };
@@ -519,7 +606,12 @@ function createWindow(): BrowserWindow {
   // you or finished still posts its notice and badges the Dock, and the window comes back as it was. Elsewhere it
   // quits the app, by way of the question before a quit (before-quit below): Cancel keeps the window.
   win.on("close", (event) => {
-    const action = windowCloseAction({ platform: process.platform, quitting, smoke: SMOKE, fullScreen: win.isFullScreen() });
+    const action = windowCloseAction({
+      platform: process.platform,
+      quitting,
+      smoke: SMOKE,
+      fullScreen: win.isFullScreen(),
+    });
     if (action === "close") return;
     event.preventDefault();
     if (action === "quit") return app.quit();
@@ -549,7 +641,8 @@ function createWindow(): BrowserWindow {
         .showMessageBox(win, {
           type: "error",
           message: "Caveman Code's window keeps stopping",
-          detail: "It stopped several times in a few minutes. Your chats are safe: they live in the runtime, which is still running.",
+          detail:
+            "It stopped several times in a few minutes. Your chats are safe: they live in the runtime, which is still running.",
           buttons: ["Reload", "Report a Problem…", "Show Logs", "Close"],
           defaultId: 0,
           cancelId: 3,
@@ -558,7 +651,13 @@ function createWindow(): BrowserWindow {
           if (response === 0) reload();
           else if (response === 1) {
             reload();
-            openReport({ surface: "other", error: { name: "WindowGone", message: `The window stopped several times in a few minutes (${details.reason}, exit ${details.exitCode}).` } });
+            openReport({
+              surface: "other",
+              error: {
+                name: "WindowGone",
+                message: `The window stopped several times in a few minutes (${details.reason}, exit ${details.exitCode}).`,
+              },
+            });
           } else if (response === 2) void shell.openPath(logDir);
         });
   });
@@ -593,7 +692,10 @@ function installContextMenu(contents: WebContents): void {
     );
     if (template.length === 0) return;
     const win = BrowserWindow.fromWebContents(contents.hostWebContents ?? contents);
-    Menu.buildFromTemplate(template).popup({ ...(win ? { window: win } : {}), ...(params.frame ? { frame: params.frame } : {}) });
+    Menu.buildFromTemplate(template).popup({
+      ...(win ? { window: win } : {}),
+      ...(params.frame ? { frame: params.frame } : {}),
+    });
   });
 }
 
@@ -613,15 +715,26 @@ function buildMenu(): void {
     ...(key ? { accelerator: `CmdOrCtrl+${key}` } : {}),
     click: () => navigate(route),
   });
-  const checkForUpdates: MenuItemConstructorOptions = { label: "Check for Updates…", click: () => (navigate("/settings/general"), void updates.check()) };
-  const settings: MenuItemConstructorOptions = { label: "Settings…", accelerator: "CmdOrCtrl+,", click: () => navigate("/settings") };
-  const installCli: MenuItemConstructorOptions = { label: "Install Command Line Tool…", click: () => navigate("/settings/general") };
+  const checkForUpdates: MenuItemConstructorOptions = {
+    label: "Check for Updates…",
+    click: () => (navigate("/settings/general"), void updates.check()),
+  };
+  const settings: MenuItemConstructorOptions = {
+    label: "Settings…",
+    accelerator: "CmdOrCtrl+,",
+    click: () => navigate("/settings"),
+  };
+  const installCli: MenuItemConstructorOptions = {
+    label: "Install Command Line Tool…",
+    click: () => navigate("/settings/general"),
+  };
   const close: MenuItemConstructorOptions = {
     // Shown as ⌘W but not registered: the chord reaches the page first.
     label: "Close",
     accelerator: "CmdOrCtrl+W",
     registerAccelerator: false,
-    click: (_item, win) => (win as BrowserWindow | undefined)?.webContents.send(CLOSE_REQUEST_CHANNEL),
+    click: (_item, win) =>
+      (win as BrowserWindow | undefined)?.webContents.send(CLOSE_REQUEST_CHANNEL),
   };
   const macMenus: MenuItemConstructorOptions[] = [
     {
@@ -646,14 +759,32 @@ function buildMenu(): void {
   ];
   // Windows has no app menu (the menu bar hides behind Alt there, autoHideMenuBar): its items move to File and Help.
   const otherMenus: MenuItemConstructorOptions[] = [
-    { label: "File", submenu: [go("New Chat", "/new", "N"), { type: "separator" }, settings, installCli, { type: "separator" }, close, { role: "quit", label: "Exit" }] },
+    {
+      label: "File",
+      submenu: [
+        go("New Chat", "/new", "N"),
+        { type: "separator" },
+        settings,
+        installCli,
+        { type: "separator" },
+        close,
+        { role: "quit", label: "Exit" },
+      ],
+    },
   ];
   const helpItems: MenuItemConstructorOptions[] = [
     { label: "What's New", click: openWhatsNew },
+    { label: "Open-Source Credits", click: openOpenSourceCredits },
     go("Show the Tour", "/tour"),
     { label: "Show Logs", click: () => void shell.openPath(logDir) },
     { label: "Report a Problem…", click: () => openReport({ surface: "other" }) },
-    ...(MAC ? [] : [{ type: "separator" as const }, checkForUpdates, { role: "about" as const, label: "About Caveman Code" }]),
+    ...(MAC
+      ? []
+      : [
+          { type: "separator" as const },
+          checkForUpdates,
+          { role: "about" as const, label: "About Caveman Code" },
+        ]),
   ];
   const template: MenuItemConstructorOptions[] = [
     ...(MAC ? macMenus : otherMenus),
@@ -673,10 +804,25 @@ function buildMenu(): void {
       ],
     },
     // ⌘1..⌘9 are the window's tabs (the page takes them, apps/web shell/TabStrip.tsx): these go without keys.
-    { label: "Go", submenu: [go("Chief", "/chief"), go("Plugins", "/plugins"), go("Automations", "/automations")] },
+    {
+      label: "Go",
+      submenu: [
+        go("Chief", "/chief"),
+        go("Plugins", "/plugins"),
+        go("Automations", "/automations"),
+      ],
+    },
     { role: "windowMenu" },
     { role: "help", submenu: helpItems },
   ];
+  app.setAboutPanelOptions({
+    applicationName: "Caveman Code",
+    applicationVersion: app.getVersion(),
+    copyright: "Copyright © 2026 Caveman AI, Inc. (Apache-2.0)",
+    credits:
+      "Built gratefully with open-source software including T3 Code (MIT), MonoCode (MIT), and Pi (MIT). See Help → Open-Source Credits or THIRD_PARTY_NOTICES.md.",
+    website: "https://github.com/caveman-ai/caveman-code",
+  });
   Menu.setApplicationMenu(Menu.buildFromTemplate(template));
   // Right-click the Dock icon: start something without finding the window first.
   app.dock?.setMenu(
@@ -706,14 +852,24 @@ const RENDERER_PROBE = `new Promise((resolve, reject) => {
 })`;
 
 /** The preloads the windows load (scripts/build.mjs); a packaged app missing one has a window with no bridge. */
-const PRELOADS = ["preload.cjs", "capture-preload.cjs", "computer-guide-preload.cjs", "notch-preload.cjs"];
+const PRELOADS = [
+  "preload.cjs",
+  "capture-preload.cjs",
+  "computer-guide-preload.cjs",
+  "notch-preload.cjs",
+];
 
 async function smokeTest(win: BrowserWindow, supervisor: RuntimeSupervisor): Promise<void> {
   const missing = PRELOADS.filter((name) => !existsSync(join(__dirname, name)));
-  if (missing.length) throw new Error(`missing from the app: ${missing.map((name) => join(__dirname, name)).join(", ")}`);
+  if (missing.length)
+    throw new Error(
+      `missing from the app: ${missing.map((name) => join(__dirname, name)).join(", ")}`,
+    );
   log(`SMOKE preloads: ${PRELOADS.join(", ")} present`);
   const engines = await supervisor.waitReady(30_000);
-  log(`SMOKE main: runtime pid=${supervisor.pid ?? `${supervisor.attachedPid} (attached)`} answered engine.list on ${supervisor.endpoint.url}: [${engines.map((e) => e.id).join(", ")}]`);
+  log(
+    `SMOKE main: runtime pid=${supervisor.pid ?? `${supervisor.attachedPid} (attached)`} answered engine.list on ${supervisor.endpoint.url}: [${engines.map((e) => e.id).join(", ")}]`,
+  );
   // --disable-sigusr1: SIGUSR1 must neither open an inspector (smoke-test.mjs fails on
   // "Debugger listening") nor stop the runtime. Windows has no SIGUSR1: requestInspector
   // asks through process._debugProcess, its way in.
@@ -722,15 +878,21 @@ async function smokeTest(win: BrowserWindow, supervisor: RuntimeSupervisor): Pro
     // Attached to a runtime this app did not start: never signal it (an old one would open an
     // inspector); check from its runtime record's pid that it runs with the flag.
     const owner = supervisor.attachedPid;
-    if (owner === undefined) throw new Error("no runtime pid to check: no child of this app and no attached runtime");
+    if (owner === undefined)
+      throw new Error("no runtime pid to check: no child of this app and no attached runtime");
     assertNoSigusr1Inspector(owner);
-    log(`SMOKE sigusr1: attached runtime pid=${owner} runs with --disable-sigusr1 (not signalled: this app did not start it)`);
+    log(
+      `SMOKE sigusr1: attached runtime pid=${owner} runs with --disable-sigusr1 (not signalled: this app did not start it)`,
+    );
   } else {
     const delivered = requestInspector(pid);
     await new Promise((r) => setTimeout(r, 1_000));
     await supervisor.waitReady(5_000);
-    if (supervisor.pid !== pid) throw new Error(`SIGUSR1 stopped the runtime (pid ${pid} is now ${supervisor.pid})`);
-    log(`SMOKE sigusr1: runtime pid=${pid} still answers, no inspector${delivered ? "" : " (it has no debug handler to run)"}`);
+    if (supervisor.pid !== pid)
+      throw new Error(`SIGUSR1 stopped the runtime (pid ${pid} is now ${supervisor.pid})`);
+    log(
+      `SMOKE sigusr1: runtime pid=${pid} still answers, no inspector${delivered ? "" : " (it has no debug handler to run)"}`,
+    );
     // The runtime this app started holds the agents key sealed here, from its first start's descriptor: its chats can
     // sign mail to the person's other Macs.
     const client = connect(supervisor.endpoint.url, supervisor.endpoint.token);
@@ -738,12 +900,23 @@ async function smokeTest(win: BrowserWindow, supervisor: RuntimeSupervisor): Pro
     const pem = existsSync(AGENTS_KEY_FILE) ? agentsKey.pem() : undefined;
     if (pem === undefined) throw new Error(`no agents key sealed in ${AGENTS_KEY_FILE}`);
     const sealed = createPublicKey(pem).export({ format: "jwk" });
-    if (held.agents === undefined || held.agents.public_key.x !== sealed.x || held.agents.public_key.y !== sealed.y)
-      throw new Error("the runtime does not hold this Mac's sealed agents key: its chats would sign no mail to the person's other Macs");
-    log(`SMOKE agents key: the runtime holds the key sealed in agents-key.bin (device ${held.agents.device_id})`);
+    if (
+      held.agents === undefined ||
+      held.agents.public_key.x !== sealed.x ||
+      held.agents.public_key.y !== sealed.y
+    )
+      throw new Error(
+        "the runtime does not hold this Mac's sealed agents key: its chats would sign no mail to the person's other Macs",
+      );
+    log(
+      `SMOKE agents key: the runtime holds the key sealed in agents-key.bin (device ${held.agents.device_id})`,
+    );
   }
   if (win.webContents.isLoading()) await once(win.webContents, "did-finish-load");
-  const probe = (await win.webContents.executeJavaScript(RENDERER_PROBE)) as Record<string, unknown>;
+  const probe = (await win.webContents.executeJavaScript(RENDERER_PROBE)) as Record<
+    string,
+    unknown
+  >;
   log(`SMOKE renderer: ${JSON.stringify(probe)}`);
   // Exercise the real preload, IPC, protocol response and production app CSP.
   // Vite-only checks miss CSP inheritance from blob/srcDoc documents.
@@ -775,11 +948,16 @@ async function smokeTest(win: BrowserWindow, supervisor: RuntimeSupervisor): Pro
     // Tall enough for a whole Settings page; the smoke window is never shown.
     win.setContentSize(1280, 1500);
     // The smoke profile is new: past the first-run welcome to the screen asked for.
-    await win.webContents.executeJavaScript(`localStorage.setItem("caveman.firstRunDone", "1"); location.hash = ${JSON.stringify(`#${route}`)}; location.reload()`);
+    await win.webContents.executeJavaScript(
+      `localStorage.setItem("caveman.firstRunDone", "1"); location.hash = ${JSON.stringify(`#${route}`)}; location.reload()`,
+    );
     await once(win.webContents, "did-finish-load");
     // CAVEMAN_SMOKE_SHORTCUT (smoke only): binds another capture shortcut through the page's bridge, as Settings > Chief does.
     const chord = process.env.CAVEMAN_SMOKE_SHORTCUT;
-    if (chord) log(`SMOKE shortcut: ${JSON.stringify(await win.webContents.executeJavaScript(`window.cavemanDesktop.capture.setShortcut(${JSON.stringify(chord)})`))}`);
+    if (chord)
+      log(
+        `SMOKE shortcut: ${JSON.stringify(await win.webContents.executeJavaScript(`window.cavemanDesktop.capture.setShortcut(${JSON.stringify(chord)})`))}`,
+      );
   }
   // Let the client finish its first refresh, then keep a picture of it.
   await new Promise((r) => setTimeout(r, 1_500));
@@ -800,7 +978,9 @@ async function smokeTest(win: BrowserWindow, supervisor: RuntimeSupervisor): Pro
     await new Promise((r) => setTimeout(r, 300));
     const capShot = join(app.getPath("userData"), "smoke-capture.png");
     writeFileSync(capShot, (await box.webContents.capturePage()).toPNG());
-    log(`SMOKE capture screenshot: ${capShot} (shortcut ${JSON.stringify(capture.shortcut.state)})`);
+    log(
+      `SMOKE capture screenshot: ${capShot} (shortcut ${JSON.stringify(capture.shortcut.state)})`,
+    );
     box.webContents.sendInputEvent({ type: "keyDown", keyCode: "Return" });
     box.webContents.sendInputEvent({ type: "keyUp", keyCode: "Return" });
     const client = connect(supervisor.endpoint.url, supervisor.endpoint.token);
@@ -809,10 +989,14 @@ async function smokeTest(win: BrowserWindow, supervisor: RuntimeSupervisor): Pro
       let landed: { state: string; source: string } | undefined;
       while (!landed && Date.now() < deadline) {
         await new Promise((r) => setTimeout(r, 250));
-        landed = (await client.call("chief.items.list", {})).items.find((i) => i.text === note.trim() && i.source === "capture");
+        landed = (await client.call("chief.items.list", {})).items.find(
+          (i) => i.text === note.trim() && i.source === "capture",
+        );
       }
       if (!landed) throw new Error("the captured note never reached the Chief's board");
-      log(`SMOKE capture: the note landed on the board (state ${landed.state}, source ${landed.source}); window ${box.isVisible() ? "still open" : "hidden"}`);
+      log(
+        `SMOKE capture: the note landed on the board (state ${landed.state}, source ${landed.source}); window ${box.isVisible() ? "still open" : "hidden"}`,
+      );
     } finally {
       client.close();
     }
@@ -824,17 +1008,29 @@ const clickScreen = (point: { x: number; y: number }) =>
   new Promise<void>((resolve, reject) => {
     const { x, y } = screen.dipToScreenPoint(point);
     const user32 =
-      "[DllImport(\"user32.dll\")] public static extern bool SetCursorPos(int x, int y); [DllImport(\"user32.dll\")] public static extern void mouse_event(uint flags, uint dx, uint dy, uint data, System.UIntPtr extra);";
+      '[DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y); [DllImport("user32.dll")] public static extern void mouse_event(uint flags, uint dx, uint dy, uint data, System.UIntPtr extra);';
     const script = [
       `Add-Type -Namespace CavemanSmoke -Name Mouse -MemberDefinition '${user32}'`,
       `[void][CavemanSmoke.Mouse]::SetCursorPos(${Math.round(x)}, ${Math.round(y)}); Start-Sleep -Milliseconds 200`,
       "[CavemanSmoke.Mouse]::mouse_event(2, 0, 0, 0, [System.UIntPtr]::Zero); Start-Sleep -Milliseconds 80",
       "[CavemanSmoke.Mouse]::mouse_event(4, 0, 0, 0, [System.UIntPtr]::Zero)",
     ].join("\n");
-    const powershell = join(process.env.SystemRoot ?? "C:\\Windows", "System32", "WindowsPowerShell", "v1.0", "powershell.exe");
-    const child = spawn(powershell, ["-NoLogo", "-NoProfile", "-NonInteractive", "-Command", script], { stdio: "ignore", windowsHide: true });
+    const powershell = join(
+      process.env.SystemRoot ?? "C:\\Windows",
+      "System32",
+      "WindowsPowerShell",
+      "v1.0",
+      "powershell.exe",
+    );
+    const child = spawn(
+      powershell,
+      ["-NoLogo", "-NoProfile", "-NonInteractive", "-Command", script],
+      { stdio: "ignore", windowsHide: true },
+    );
     child.on("error", reject);
-    child.on("exit", (code) => (code === 0 ? resolve() : reject(new Error(`the click exited ${code}`))));
+    child.on("exit", (code) =>
+      code === 0 ? resolve() : reject(new Error(`the click exited ${code}`)),
+    );
   });
 
 /**
@@ -845,7 +1041,11 @@ const clickScreen = (point: { x: number; y: number }) =>
 async function smokeCaptionButtons(win: BrowserWindow, out: string): Promise<void> {
   // On the screen as a person would have it: within its work area (CAVEMAN_SMOKE_ROUTE makes it 1500px tall).
   const { workArea } = screen.getDisplayMatching(win.getBounds());
-  win.setBounds({ ...workArea, width: Math.min(win.getBounds().width, workArea.width), height: Math.min(win.getBounds().height, workArea.height) });
+  win.setBounds({
+    ...workArea,
+    width: Math.min(win.getBounds().width, workArea.width),
+    height: Math.min(win.getBounds().height, workArea.height),
+  });
   win.show();
   win.moveTop();
   await new Promise((r) => setTimeout(r, 1_500));
@@ -855,10 +1055,17 @@ async function smokeCaptionButtons(win: BrowserWindow, out: string): Promise<voi
       `(() => { const o = navigator.windowControlsOverlay; if (!o || !o.visible) return null; const r = o.getTitlebarAreaRect(); return { x: r.x, y: r.y, width: r.width, height: r.height, page: window.innerWidth }; })()`,
     )) as { x: number; y: number; width: number; height: number; page: number } | null;
   const band = await readBand();
-  if (!band) throw new Error("the window draws no caption buttons (navigator.windowControlsOverlay is not visible)");
-  log(`SMOKE caption buttons: ${band.page - band.x - band.width}x${band.height} px at the right of the ${band.page} px page (its title band: ${JSON.stringify(band)})`);
+  if (!band)
+    throw new Error(
+      "the window draws no caption buttons (navigator.windowControlsOverlay is not visible)",
+    );
+  log(
+    `SMOKE caption buttons: ${band.page - band.x - band.width}x${band.height} px at the right of the ${band.page} px page (its title band: ${JSON.stringify(band)})`,
+  );
   const [width, height] = win.getSize() as [number, number];
-  const picture = (await desktopCapturer.getSources({ types: ["window"], thumbnailSize: { width, height } })).find((s) => s.id === win.getMediaSourceId());
+  const picture = (
+    await desktopCapturer.getSources({ types: ["window"], thumbnailSize: { width, height } })
+  ).find((s) => s.id === win.getMediaSourceId());
   if (!picture || picture.thumbnail.isEmpty()) throw new Error("could not picture the window");
   writeFileSync(out, picture.thumbnail.toPNG());
   log(`SMOKE window screenshot: ${out}`);
@@ -867,11 +1074,20 @@ async function smokeCaptionButtons(win: BrowserWindow, out: string): Promise<voi
     const now = (await readBand()) ?? band;
     const content = win.getContentBounds();
     const left = now.x + now.width;
-    await clickScreen({ x: content.x + left + (now.page - left) / 2, y: content.y + now.y + now.height / 2 });
+    await clickScreen({
+      x: content.x + left + (now.page - left) / 2,
+      y: content.y + now.y + now.height / 2,
+    });
     const deadline = Date.now() + 5_000;
-    while (win.isMaximized() !== want && Date.now() < deadline) await new Promise((r) => setTimeout(r, 100));
-    if (win.isMaximized() !== want) throw new Error(`clicking the maximize button did not ${want ? "maximize" : "restore"} the window`);
-    log(`SMOKE caption buttons: a click on the maximize button ${want ? "maximized" : "restored"} the window`);
+    while (win.isMaximized() !== want && Date.now() < deadline)
+      await new Promise((r) => setTimeout(r, 100));
+    if (win.isMaximized() !== want)
+      throw new Error(
+        `clicking the maximize button did not ${want ? "maximize" : "restore"} the window`,
+      );
+    log(
+      `SMOKE caption buttons: a click on the maximize button ${want ? "maximized" : "restored"} the window`,
+    );
   }
 }
 
@@ -884,15 +1100,29 @@ const agentsKey = new DesktopAgentsKey(AGENTS_KEY_FILE, safeStorage);
  * app.whenReady: its first answer comes that much sooner. Nothing here needs Electron ready (showErrorBox may run
  * before it; the startup recovery window waits for it).
  */
-async function startRuntime(): Promise<{ supervisor: RuntimeSupervisor; hasEntry: boolean; recovery: StartupRecovery }> {
-  const command = runtimeCommand(runtimeNode, runtimeEntry, homedir(), compileCachePreload && existsSync(compileCachePreload) ? compileCachePreload : undefined);
+async function startRuntime(): Promise<{
+  supervisor: RuntimeSupervisor;
+  hasEntry: boolean;
+  recovery: StartupRecovery;
+}> {
+  const command = runtimeCommand(
+    runtimeNode,
+    runtimeEntry,
+    homedir(),
+    compileCachePreload && existsSync(compileCachePreload) ? compileCachePreload : undefined,
+  );
   // A problem report from the runtime carries this app's log (every runtime line lands there), version and channel.
-  Object.assign(command.env, { CAVEMAN_DESKTOP_LOGS_DIR: logDir, CAVEMAN_APP_VERSION: app.getVersion(), CAVEMAN_BUILD_CHANNEL: BUILD_CHANNEL });
+  Object.assign(command.env, {
+    CAVEMAN_DESKTOP_LOGS_DIR: logDir,
+    CAVEMAN_APP_VERSION: app.getVersion(),
+    CAVEMAN_BUILD_CHANNEL: BUILD_CHANNEL,
+  });
   // Its crash reports go into the spool for this app to send through its gate, never straight from the runtime: never
   // a DSN of its own from this app's environment (a test build's), and none at all where they cannot go.
   delete command.env.CAVEMAN_CRASH_DSN;
   delete command.env.CAVEMAN_CRASH_SPOOL;
-  if (crashDsn !== undefined && telemetry.crashReportsPossible) Object.assign(command.env, { CAVEMAN_CRASH_DSN: crashDsn, CAVEMAN_CRASH_SPOOL: crashSpool });
+  if (crashDsn !== undefined && telemetry.crashReportsPossible)
+    Object.assign(command.env, { CAVEMAN_CRASH_DSN: crashDsn, CAVEMAN_CRASH_SPOOL: crashSpool });
   // When the runtime cannot start, its own window says why and what to do (src/startupRecovery.ts).
   const recovery = new StartupRecovery({
     appVersion: app.getVersion(),
@@ -905,7 +1135,10 @@ async function startRuntime(): Promise<{ supervisor: RuntimeSupervisor; hasEntry
     install: () => restartToUpdate(),
     retry: () => {
       supervisor.retry();
-      supervisor.waitReady(60_000).then(() => ownRuntimeStarted(), () => undefined);
+      supervisor.waitReady(60_000).then(
+        () => ownRuntimeStarted(),
+        () => undefined,
+      );
     },
     // The page prepares it from this app's logs while the runtime is down; closing it brings the window back.
     report: (report) => openReport(report),
@@ -980,7 +1213,11 @@ async function askToMove(): Promise<boolean> {
   const version = app.getVersion();
   try {
     const icon = nativeImage.createFromPath(join(process.resourcesPath, "icon.icns"));
-    const { response } = await dialog.showMessageBox({ ...MOVE_QUESTION, buttons: [...MOVE_QUESTION.buttons], ...(icon.isEmpty() ? {} : { icon }) });
+    const { response } = await dialog.showMessageBox({
+      ...MOVE_QUESTION,
+      buttons: [...MOVE_QUESTION.buttons],
+      ...(icon.isEmpty() ? {} : { icon }),
+    });
     if (response !== MOVE_QUESTION.defaultId) {
       log("move: not now");
       writeMoveRecord(moveFile, { ...moveRecord, notNow: version });
@@ -1028,7 +1265,9 @@ async function ejectInstaller(): Promise<void> {
   if (movedFrom === undefined) return;
   try {
     const inApplications = app.isInApplicationsFolder();
-    const mounts = inApplications ? diskImageMounts((await execFileAsync("hdiutil", ["info", "-plist"])).stdout) : [];
+    const mounts = inApplications
+      ? diskImageMounts((await execFileAsync("hdiutil", ["info", "-plist"])).stdout)
+      : [];
     const volume = installerToEject({
       inApplications,
       record: moveRecord,
@@ -1041,7 +1280,9 @@ async function ejectInstaller(): Promise<void> {
       log(`move: ejected ${volume}`);
     }
   } catch (error) {
-    log(`move: could not eject the installer: ${error instanceof Error ? error.message : String(error)}`);
+    log(
+      `move: could not eject the installer: ${error instanceof Error ? error.message : String(error)}`,
+    );
   }
   writeMoveRecord(moveFile, rest);
 }
@@ -1051,7 +1292,9 @@ if (!app.requestSingleInstanceLock()) {
 } else {
   // Asked first: a move quits this copy, so its runtime never starts.
   const moving = offerMove ? app.whenReady().then(askToMove) : Promise.resolve(false);
-  const runtimeStarted = offerMove ? moving.then((yes) => (yes ? new Promise<never>(() => undefined) : startRuntime())) : startRuntime();
+  const runtimeStarted = offerMove
+    ? moving.then((yes) => (yes ? new Promise<never>(() => undefined) : startRuntime()))
+    : startRuntime();
   cloudInUse = async () => {
     const { supervisor, hasEntry } = await runtimeStarted;
     if (!hasEntry) throw new Error("no runtime");
@@ -1075,7 +1318,10 @@ if (!app.requestSingleInstanceLock()) {
     else {
       if (booted) showWindow();
       // Windows has no Dock to click: opening the app again brings back a startup recovery window someone closed.
-      void runtimeStarted.then(({ recovery }) => recovery.reveal(), () => undefined);
+      void runtimeStarted.then(
+        ({ recovery }) => recovery.reveal(),
+        () => undefined,
+      );
     }
   });
   // Windows (and Linux) start the app with the link as an argument; macOS sends open-url instead.
@@ -1090,22 +1336,30 @@ if (!app.requestSingleInstanceLock()) {
     // Not from a headless smoke run (scripts/smoke-test.mjs --packaged): it must never take the person's
     // caveman-code:// links for a build in a scratch directory.
     if (app.isPackaged && !SMOKE) app.setAsDefaultProtocolClient(APP_SCHEME);
-    if (!app.isPackaged && process.platform === "darwin") app.dock?.setIcon(join(__dirname, "../resources/icon.png"));
+    if (!app.isPackaged && process.platform === "darwin")
+      app.dock?.setIcon(join(__dirname, "../resources/icon.png"));
 
     // Only our pages get permissions: clipboard writes, notifications (Settings: a session needs you or finished),
     // full screen (the image viewer's F), and the microphone alone for a call with the Chief: never the camera or
     // the screen. Electron grants everything by default.
     const allowed = new Set(["clipboard-sanitized-write", "notifications", "fullscreen"]);
     session.defaultSession.setPermissionRequestHandler((_wc, permission, callback, details) =>
-      callback(isOwnFrame(details.requestingUrl) && (allowed.has(permission) || (permission === "media" && micOnly(details)))),
+      callback(
+        isOwnFrame(details.requestingUrl) &&
+          (allowed.has(permission) || (permission === "media" && micOnly(details))),
+      ),
     );
     session.defaultSession.setPermissionCheckHandler(
-      (_wc, permission, _origin, details) => isOwnFrame(details.requestingUrl) && (allowed.has(permission) || (permission === "media" && details.mediaType === "audio")),
+      (_wc, permission, _origin, details) =>
+        isOwnFrame(details.requestingUrl) &&
+        (allowed.has(permission) || (permission === "media" && details.mediaType === "audio")),
     );
     // Pages in the side panel's browser get only GUEST_PERMISSIONS (src/browser.ts): copying, full screen within
     // their panel (disableHtmlFullscreenWindowResize keeps the window as it is), pointer lock and loopback.
     const guests = session.fromPartition(BROWSER_PARTITION);
-    guests.setPermissionRequestHandler((_wc, permission, callback) => callback(GUEST_PERMISSIONS.has(permission)));
+    guests.setPermissionRequestHandler((_wc, permission, callback) =>
+      callback(GUEST_PERMISSIONS.has(permission)),
+    );
     guests.setPermissionCheckHandler((_wc, permission) => GUEST_PERMISSIONS.has(permission));
     // Every window and guest gets the right-click menu. A guest stays on the web: a new window opens in the same
     // tab, and nothing leaves http(s).
@@ -1114,7 +1368,8 @@ if (!app.requestSingleInstanceLock()) {
       if (contents.getType() !== "webview") return;
       contents.setWindowOpenHandler((details) => {
         const action = guestWindowOpenAction(details);
-        if (action === "popup") return { action: "allow", overrideBrowserWindowOptions: POPUP_WINDOW_OPTIONS };
+        if (action === "popup")
+          return { action: "allow", overrideBrowserWindowOptions: POPUP_WINDOW_OPTIONS };
         if (action === "navigate") void contents.loadURL(details.url).catch(() => undefined);
         return { action: "deny" };
       });
@@ -1149,7 +1404,15 @@ if (!app.requestSingleInstanceLock()) {
         event.preventDefault();
         if (input.isAutoRepeat) return;
         const { key, code, meta, control, alt, shift } = input;
-        contents.hostWebContents?.send(GUEST_KEY_CHANNEL, { guest: contents.id, key, code, meta, control, alt, shift });
+        contents.hostWebContents?.send(GUEST_KEY_CHANNEL, {
+          guest: contents.id,
+          key,
+          code,
+          meta,
+          control,
+          alt,
+          shift,
+        });
       });
     });
 
@@ -1163,10 +1426,17 @@ if (!app.requestSingleInstanceLock()) {
     // This version starts here (the recovery window's "go back" offer), and its window closes once it does.
     // Only this app's own runtime proves this version starts here: an attached `caveman-code` one answers too.
     if (hasEntry && !SMOKE)
-      supervisor.waitReady(120_000).then(() => {
-        if (supervisor.attachedPid === undefined) recovery.started();
-      }, () => undefined);
-    if (hasEntry && !SMOKE && !telemetry.sent("runtime_ready")) supervisor.waitReady(60_000).then(() => telemetry.step("runtime_ready"), () => undefined);
+      supervisor.waitReady(120_000).then(
+        () => {
+          if (supervisor.attachedPid === undefined) recovery.started();
+        },
+        () => undefined,
+      );
+    if (hasEntry && !SMOKE && !telemetry.sent("runtime_ready"))
+      supervisor.waitReady(60_000).then(
+        () => telemetry.step("runtime_ready"),
+        () => undefined,
+      );
     // Turn stats, once a minute: Telemetry.turns asks the runtime only while it sends (src/telemetry.ts).
     if (hasEntry) {
       const askTurns: AskTurns = async (params) => {
@@ -1183,17 +1453,32 @@ if (!app.requestSingleInstanceLock()) {
     });
     // `caveman-code` (`caveman-code.cmd` on Windows): kept current in the Caveman Code home; on PATH only when the
     // person asks, by a link on macOS and in the user's PATH on Windows.
-    const launcher = app.isPackaged && !SMOKE ? writeLauncher(join(homedir(), ".caveman-code"), join(process.resourcesPath, "runtime"), log) : undefined;
+    const launcher =
+      app.isPackaged && !SMOKE
+        ? writeLauncher(
+            join(homedir(), ".caveman-code"),
+            join(process.resourcesPath, "runtime"),
+            log,
+          )
+        : undefined;
     const userPath = WINDOWS ? registryUserPath() : undefined;
     updates.start(SMOKE, TEST_BUILD ? process.env.CAVEMAN_UPDATE_FEED_URL : undefined);
 
     ipcMain.on(THEME_CHANNEL, (event, theme: unknown) => {
-      if (isOwnFrame(event.senderFrame?.url) && (theme === "system" || theme === "light" || theme === "dark")) nativeTheme.themeSource = theme;
+      if (
+        isOwnFrame(event.senderFrame?.url) &&
+        (theme === "system" || theme === "light" || theme === "dark")
+      )
+        nativeTheme.themeSource = theme;
     });
     // The page's 40px title band scales with its zoom; the lights (12pt, 16pt in) stay centred on it (preload.ts).
     ipcMain.on(ZOOM_CHANNEL, (event, zoom: unknown) => {
-      if (!MAC || !isOwnFrame(event.senderFrame?.url) || typeof zoom !== "number" || !(zoom > 0)) return;
-      BrowserWindow.fromWebContents(event.sender)?.setWindowButtonPosition({ x: 16, y: Math.max(0, Math.round(20 * zoom) - 7) });
+      if (!MAC || !isOwnFrame(event.senderFrame?.url) || typeof zoom !== "number" || !(zoom > 0))
+        return;
+      BrowserWindow.fromWebContents(event.sender)?.setWindowButtonPosition({
+        x: 16,
+        y: Math.max(0, Math.round(20 * zoom) - 7),
+      });
     });
     ipcMain.on(CLOSE_WINDOW_CHANNEL, (event) => {
       if (!isOwnFrame(event.senderFrame?.url)) return;
@@ -1206,7 +1491,8 @@ if (!app.requestSingleInstanceLock()) {
       const { response } = await dialog.showMessageBox(win, {
         type: "warning",
         message: "Clear the browser's cookies and site data?",
-        detail: "Every site in the side panel's browser signs you out and forgets what it stored. Your chats are not touched.",
+        detail:
+          "Every site in the side panel's browser signs you out and forgets what it stored. Your chats are not touched.",
         buttons: ["Clear", "Cancel"],
         defaultId: 1,
         cancelId: 1,
@@ -1219,14 +1505,18 @@ if (!app.requestSingleInstanceLock()) {
       return true;
     });
     ipcMain.on(GUEST_SHORTCUTS_CHANNEL, (event, chords: unknown) => {
-      if (isOwnFrame(event.senderFrame?.url) && Array.isArray(chords)) guestChords = forwardedChords(chords);
+      if (isOwnFrame(event.senderFrame?.url) && Array.isArray(chords))
+        guestChords = forwardedChords(chords);
     });
     // The Dock badge counts sessions that need a look while the app is away; using the app clears it. The Chief's
     // capture panel is not the app: it opens over whatever app is in front (src/capture.ts), and the page, which
     // counts, never hears of its focus.
-    const usingTheApp = (win: BrowserWindow | null) => win !== null && win !== capture?.window && win !== notch?.window;
+    const usingTheApp = (win: BrowserWindow | null) =>
+      win !== null && win !== capture?.window && win !== notch?.window;
     ipcMain.on(BADGE_CHANNEL, (event, count: unknown) => {
-      const next = isOwnFrame(event.senderFrame?.url) ? badgeCount(count, usingTheApp(BrowserWindow.getFocusedWindow())) : null;
+      const next = isOwnFrame(event.senderFrame?.url)
+        ? badgeCount(count, usingTheApp(BrowserWindow.getFocusedWindow()))
+        : null;
       if (next !== null) app.setBadgeCount(next);
     });
     app.on("browser-window-focus", (_event, win) => {
@@ -1240,7 +1530,11 @@ if (!app.requestSingleInstanceLock()) {
     ipcMain.handle(PICK_FOLDER_CHANNEL, async (event) => {
       const win = BrowserWindow.fromWebContents(event.sender);
       if (!isOwnFrame(event.senderFrame?.url) || !win) return null;
-      const picked = await dialog.showOpenDialog(win, { title: "Add a project", buttonLabel: "Add Project", properties: ["openDirectory"] });
+      const picked = await dialog.showOpenDialog(win, {
+        title: "Add a project",
+        buttonLabel: "Add Project",
+        properties: ["openDirectory"],
+      });
       return picked.canceled ? null : (picked.filePaths[0] ?? null);
     });
     // Reveal only selects in Finder; it never opens or runs what it shows (src/folders.ts).
@@ -1253,25 +1547,43 @@ if (!app.requestSingleInstanceLock()) {
       const terminal = dir ? terminalCommand(dir) : null;
       if (!terminal) return;
       // Detached: on Windows the Command Prompt that runs `start` gets no console window of its own to flash.
-      const child = spawn(terminal.command, [...terminal.args], { cwd: terminal.cwd, stdio: "ignore", detached: true, windowsVerbatimArguments: terminal.verbatim });
-      child.on("error", (error) => log(`terminal: could not open: ${error.message.split("\n")[0]}`));
-      child.on("exit", (code) => code && log(`terminal: could not open: ${terminal.command} exited ${code}`));
+      const child = spawn(terminal.command, [...terminal.args], {
+        cwd: terminal.cwd,
+        stdio: "ignore",
+        detached: true,
+        windowsVerbatimArguments: terminal.verbatim,
+      });
+      child.on("error", (error) =>
+        log(`terminal: could not open: ${error.message.split("\n")[0]}`),
+      );
+      child.on(
+        "exit",
+        (code) => code && log(`terminal: could not open: ${terminal.command} exited ${code}`),
+      );
       child.unref();
     });
     ipcMain.on(RUNTIME_CHANNEL, (event) => {
       // Only our own pages get the endpoint, never a frame from elsewhere.
       event.returnValue = isOwnFrame(event.senderFrame?.url) ? supervisor.endpoint : null;
     });
-    const own = (event: { senderFrame?: { url: string } | null }) => isOwnFrame(event.senderFrame?.url);
+    const own = (event: { senderFrame?: { url: string } | null }) =>
+      isOwnFrame(event.senderFrame?.url);
     // Problem reports (src/bugReport.ts): the window as it looks, and the runtime-down path into its outbox.
-    const desktopReports = new DesktopBugReports({ logDir, runtimeStateDir: runtimeStateDir(runtimeHome), env: desktopEnvironment(app.getVersion(), BUILD_CHANNEL) });
+    const desktopReports = new DesktopBugReports({
+      logDir,
+      runtimeStateDir: runtimeStateDir(runtimeHome),
+      env: desktopEnvironment(app.getVersion(), BUILD_CHANNEL),
+    });
     ipcMain.handle(BUG_REPORT_SCREENSHOT_CHANNEL, async (event) => {
       if (!own(event)) return null;
       const image = await event.sender.capturePage();
       let png = image.toPNG();
       // Over the contract's 5 MB (a large Retina window): half the size, which keeps it readable.
-      if (png.byteLength > 5 * 1024 * 1024) png = image.resize({ width: Math.round(image.getSize().width / 2) }).toPNG();
-      return png.byteLength > 5 * 1024 * 1024 ? null : png.buffer.slice(png.byteOffset, png.byteOffset + png.byteLength);
+      if (png.byteLength > 5 * 1024 * 1024)
+        png = image.resize({ width: Math.round(image.getSize().width / 2) }).toPNG();
+      return png.byteLength > 5 * 1024 * 1024
+        ? null
+        : png.buffer.slice(png.byteOffset, png.byteOffset + png.byteLength);
     });
     ipcMain.handle(BUG_REPORT_PREPARE_CHANNEL, (event, input: unknown) => {
       if (!own(event)) throw new Error("Not from Caveman Code");
@@ -1294,7 +1606,10 @@ if (!app.requestSingleInstanceLock()) {
       const id = event.sender.id;
       if (!htmlOwners.has(id)) {
         htmlOwners.add(id);
-        event.sender.once("destroyed", () => { htmlOwners.delete(id); htmlPreviews.clearOwner(id); });
+        event.sender.once("destroyed", () => {
+          htmlOwners.delete(id);
+          htmlPreviews.clearOwner(id);
+        });
       }
       return htmlPreviews.create(id, html);
     });
@@ -1304,13 +1619,20 @@ if (!app.requestSingleInstanceLock()) {
     ipcMain.handle(UPDATES_STATE_CHANNEL, (event) => (own(event) ? updates.current : null));
     ipcMain.handle(UPDATES_CHECK_CHANNEL, (event) => (own(event) ? updates.check() : null));
     ipcMain.handle(UPDATES_SET_CHANNEL_CHANNEL, (event, channel: unknown) =>
-      own(event) && (channel === "stable" || channel === "nightly") ? updates.setChannel(channel) : null,
+      own(event) && (channel === "stable" || channel === "nightly")
+        ? updates.setChannel(channel)
+        : null,
     );
     // Settings > General: the runtime `caveman-code` started in a terminal, which this app uses but never stops.
     ipcMain.handle(UPDATES_RUNTIME_CHANNEL, (event) => {
       if (!own(event) || supervisor.attachedPid === undefined) return null;
       const version = supervisor.attachedVersion ?? null;
-      return { pid: supervisor.attachedPid, version, appVersion: app.getVersion(), skew: versionSkew(app.getVersion(), supervisor.attachedVersion) };
+      return {
+        pid: supervisor.attachedPid,
+        version,
+        appVersion: app.getVersion(),
+        skew: versionSkew(app.getVersion(), supervisor.attachedVersion),
+      };
     });
     // Restart to update stops the runtime like any quit: it asks first while chats work (mayQuit, below). On Windows
     // the installer replaces the runtime's files as the app goes, and a running node.exe holds them: the runtime stops
@@ -1322,7 +1644,8 @@ if (!app.requestSingleInstanceLock()) {
         const options = {
           type: "info" as const,
           message: blocked,
-          detail: "Caveman Code is using the runtime caveman-code started in a terminal, and Windows can't replace its files while it runs. The update stays ready: once caveman-code has stopped, restart to update or quit.",
+          detail:
+            "Caveman Code is using the runtime caveman-code started in a terminal, and Windows can't replace its files while it runs. The update stays ready: once caveman-code has stopped, restart to update or quit.",
         };
         const win = mainWindow && !mainWindow.isDestroyed() ? mainWindow : undefined;
         void (win ? dialog.showMessageBox(win, options) : dialog.showMessageBox(options));
@@ -1336,7 +1659,9 @@ if (!app.requestSingleInstanceLock()) {
           if (stopped) {
             quitting = true;
             const exit = await supervisor.stop();
-            log(`runtime: stopped for the update ${exit ? `code=${exit.code} signal=${exit.signal}` : "(was not running)"}`);
+            log(
+              `runtime: stopped for the update ${exit ? `code=${exit.code} signal=${exit.signal}` : "(was not running)"}`,
+            );
             runtimeStopped = true;
           }
           if ((await updates.install()) || !stopped) return;
@@ -1349,8 +1674,12 @@ if (!app.requestSingleInstanceLock()) {
     ipcMain.on(UPDATES_INSTALL_CHANNEL, (event) => {
       if (own(event)) restartToUpdate();
     });
-    ipcMain.handle(CLI_STATUS_CHANNEL, (event) => (!own(event) ? null : userPath ? userPathStatus(launcher, userPath) : cliStatus(launcher)));
-    ipcMain.handle(CLI_INSTALL_CHANNEL, (event) => (!own(event) ? null : userPath ? addToUserPath(launcher, userPath) : installOnPath(launcher)));
+    ipcMain.handle(CLI_STATUS_CHANNEL, (event) =>
+      !own(event) ? null : userPath ? userPathStatus(launcher, userPath) : cliStatus(launcher),
+    );
+    ipcMain.handle(CLI_INSTALL_CHANNEL, (event) =>
+      !own(event) ? null : userPath ? addToUserPath(launcher, userPath) : installOnPath(launcher),
+    );
     ipcMain.handle(TELEMETRY_CHOICE_CHANNEL, (event) => (own(event) ? telemetry.choice : null));
     ipcMain.handle(TELEMETRY_SET_CHANNEL, (event, enabled: unknown) => {
       if (!own(event)) return null;
@@ -1367,26 +1696,46 @@ if (!app.requestSingleInstanceLock()) {
       if (own(event)) telemetry.disclosed();
     });
     // The page starts its own reporter (over IPC to this one) only once this one has.
-    ipcMain.handle(CRASH_REPORTS_CHANNEL, async (event) => own(event) && (await crashReportsStarting) !== undefined);
-    protocol.handle(APP_SCHEME, (request) => new URL(request.url).host === HTML_PREVIEW_HOST ? htmlPreviews.serve(request) : serveAsset(request, webDir));
+    ipcMain.handle(
+      CRASH_REPORTS_CHANNEL,
+      async (event) => own(event) && (await crashReportsStarting) !== undefined,
+    );
+    protocol.handle(APP_SCHEME, (request) =>
+      new URL(request.url).host === HTML_PREVIEW_HOST
+        ? htmlPreviews.serve(request)
+        : serveAsset(request, webDir),
+    );
     buildMenu();
     booted = true;
 
     // The Chief's capture window: the shortcut from Settings > Chief once the runtime answers, else the default.
-    capture = new CaptureWindow(`${APP_URL}capture.html`, join(__dirname, "capture-preload.cjs"), log);
+    capture = new CaptureWindow(
+      `${APP_URL}capture.html`,
+      join(__dirname, "capture-preload.cjs"),
+      log,
+    );
     const captureNote = async (text: string, mode: "decide" | "queue") => {
-      await runtimeCall("chief.capture", { request_id: randomUUID(), text, source: "capture", mode }, 10_000);
+      await runtimeCall(
+        "chief.capture",
+        { request_id: randomUUID(), text, source: "capture", mode },
+        10_000,
+      );
     };
     const shortcutFromSettings = async (): Promise<string> => {
       if (!hasEntry) return DEFAULT_CAPTURE_SHORTCUT;
       await supervisor.waitReady(60_000);
-      return (await runtimeCall("settings.get", {}, 30_000)).chief_capture_shortcut ?? DEFAULT_CAPTURE_SHORTCUT;
+      return (
+        (await runtimeCall("settings.get", {}, 30_000)).chief_capture_shortcut ??
+        DEFAULT_CAPTURE_SHORTCUT
+      );
     };
     const bindCapture = shortcutFromSettings().then(
       (accelerator) => capture?.shortcut.bind(accelerator),
       () => capture?.shortcut.bind(DEFAULT_CAPTURE_SHORTCUT),
     );
-    ipcMain.handle(CAPTURE_STATUS_CHANNEL, async (event) => (own(event) ? (await bindCapture, capture?.shortcut.state ?? null) : null));
+    ipcMain.handle(CAPTURE_STATUS_CHANNEL, async (event) =>
+      own(event) ? (await bindCapture, capture?.shortcut.state ?? null) : null,
+    );
     ipcMain.handle(CAPTURE_SHORTCUT_CHANNEL, async (event, accelerator: unknown) => {
       if (!own(event) || typeof accelerator !== "string" || !accelerator) return null;
       await bindCapture;
@@ -1411,11 +1760,18 @@ if (!app.requestSingleInstanceLock()) {
     const computerGuide = new ComputerGuide(
       `${APP_URL}computer-guide.html`,
       join(__dirname, "computer-guide-preload.cjs"),
-      app.isPackaged ? join(process.resourcesPath, "icon.icns") : join(__dirname, "../resources/icon.png"),
+      app.isPackaged
+        ? join(process.resourcesPath, "icon.icns")
+        : join(__dirname, "../resources/icon.png"),
       log,
     );
     ipcMain.on(COMPUTER_GUIDE_OPEN_CHANNEL, (event, permission: unknown) => {
-      if (own(event)) computerGuide.open(permission === "accessibility" || permission === "screen_recording" ? permission : undefined);
+      if (own(event))
+        computerGuide.open(
+          permission === "accessibility" || permission === "screen_recording"
+            ? permission
+            : undefined,
+        );
     });
     ipcMain.on(COMPUTER_GUIDE_ACTION_CHANNEL, (event, action: unknown) => {
       if (own(event)) computerGuide.action(action);
@@ -1431,7 +1787,12 @@ if (!app.requestSingleInstanceLock()) {
         if (action.type === "open") showWindow();
         mainWindow?.webContents.send(NOTCH_ACTION_CHANNEL, action);
       };
-      const tab = (notch = new NotchWindow(`${APP_URL}notch.html`, join(__dirname, "notch-preload.cjs"), log, relay));
+      const tab = (notch = new NotchWindow(
+        `${APP_URL}notch.html`,
+        join(__dirname, "notch-preload.cjs"),
+        log,
+        relay,
+      ));
       const fromNotch = (event: { sender: WebContents }) => tab.owns(event.sender);
       ipcMain.on(NOTCH_FEED_CHANNEL, (event, state: unknown) => {
         if (own(event) && event.sender === mainWindow?.webContents) tab.feed(state);
@@ -1450,12 +1811,22 @@ if (!app.requestSingleInstanceLock()) {
         if (action) relay(action);
       });
     }
-    ipcMain.handle(MEDIA_OPEN_CHANNEL, (event, name: unknown, png: unknown) => (own(event) ? openPicture(name, png) : "Not from Caveman Code"));
-    ipcMain.handle(MEDIA_SHARE_CHANNEL, (event, name: unknown, png: unknown) => (own(event) ? sharePicture(event, name, png) : "Not from Caveman Code"));
+    ipcMain.handle(MEDIA_OPEN_CHANNEL, (event, name: unknown, png: unknown) =>
+      own(event) ? openPicture(name, png) : "Not from Caveman Code",
+    );
+    ipcMain.handle(MEDIA_SHARE_CHANNEL, (event, name: unknown, png: unknown) =>
+      own(event) ? sharePicture(event, name, png) : "Not from Caveman Code",
+    );
     // Copy, Share and Save on a web image the page shows but may not fetch(): the app's own pages only, http(s) only.
-    ipcMain.handle(MEDIA_READ_CHANNEL, (event, url: unknown) => (own(event) ? readWebMedia(url, (u, init) => event.sender.session.fetch(u, init)) : null));
+    ipcMain.handle(MEDIA_READ_CHANNEL, (event, url: unknown) =>
+      own(event) ? readWebMedia(url, (u, init) => event.sender.session.fetch(u, init)) : null,
+    );
     // Driving another Mac through Caveman Cloud: this app's own device key, sealed by the keychain (src/deviceKey.ts).
-    const deviceKey = new DesktopDeviceKey(join(app.getPath("userData"), "device-key.bin"), safeStorage, `Caveman Code on ${macName()}`);
+    const deviceKey = new DesktopDeviceKey(
+      join(app.getPath("userData"), "device-key.bin"),
+      safeStorage,
+      `Caveman Code on ${macName()}`,
+    );
     ipcMain.handle(DEVICE_DESCRIBE_CHANNEL, (event) => {
       if (!own(event)) throw new Error("Not from Caveman Code");
       if (!deviceKey.available()) throw new Error("this Mac's keychain cannot keep a device key");
@@ -1472,7 +1843,10 @@ if (!app.requestSingleInstanceLock()) {
     // after the app is gone.
     // Windows: attached to a runtime this app did not start (`caveman-code` in a terminal, maybe on this app's own
     // node.exe), which the installer would have to replace while it runs.
-    updates.installBlocked = () => (WINDOWS && supervisor.attachedPid !== undefined ? "Quit caveman-code in your terminal to update." : undefined);
+    updates.installBlocked = () =>
+      WINDOWS && supervisor.attachedPid !== undefined
+        ? "Quit caveman-code in your terminal to update."
+        : undefined;
     updates.onQuitForUpdate = () => {
       // The updater closes the windows before before-quit: they must not just hide.
       quitting = true;
@@ -1500,10 +1874,15 @@ if (!app.requestSingleInstanceLock()) {
       void closeLid(client, () => `lid:${randomUUID()}`)
         .then(
           (outcome) => {
-            log(`power: the lid closed; ${outcome.moving} chat(s) moving to Cloud, ${outcome.paused} paused`);
+            log(
+              `power: the lid closed; ${outcome.moving} chat(s) moving to Cloud, ${outcome.paused} paused`,
+            );
             report(outcome);
           },
-          (error) => log(`power: the lid closed; moving chats failed (${error instanceof Error ? error.message : String(error)})`),
+          (error) =>
+            log(
+              `power: the lid closed; moving chats failed (${error instanceof Error ? error.message : String(error)})`,
+            ),
         )
         .finally(() => client.close());
     });
@@ -1528,7 +1907,9 @@ if (!app.requestSingleInstanceLock()) {
       quitting = true;
       log(`quit: ${signal}`);
       void supervisor.stop().then((exit) => {
-        log(`runtime: stopped ${exit ? `code=${exit.code} signal=${exit.signal}` : "(was not running)"}`);
+        log(
+          `runtime: stopped ${exit ? `code=${exit.code} signal=${exit.signal}` : "(was not running)"}`,
+        );
         runtimeStopped = true;
         setTimeout(() => {
           log(`quit: still open 10 s after ${signal}; exiting`);
@@ -1538,24 +1919,42 @@ if (!app.requestSingleInstanceLock()) {
       });
     });
     const quitFile = join(app.getPath("userData"), "quit.json");
-    const workingChats = async (): Promise<number> => workingHere((await runtimeCall("workspace.list", {}, 2_000)).workspaces);
+    const workingChats = async (): Promise<number> =>
+      workingHere((await runtimeCall("workspace.list", {}, 2_000)).workspaces);
     // Settings > General: idle sleep waits while chats work, when the person turned that on (src/keepAwake.ts).
     const powerFile = join(app.getPath("userData"), "power.json");
     const keepAwake = new KeepAwake(powerSaveBlocker);
     let keepAwakeOn = readKeepAwake(powerFile);
     // Another device drives this Mac (S13): the runtime says so under its keep_awake_remote setting.
-    const remoteWanted = async (): Promise<boolean> => (await runtimeCall("device.awake", {}, 2_000)).wanted;
+    const remoteWanted = async (): Promise<boolean> =>
+      (await runtimeCall("device.awake", {}, 2_000)).wanted;
     // While idle sleep is held off, main looks again every KEEP_AWAKE_POLL_MS (the remote rule's window ends without an
     // event); at rest it asks nothing on a timer.
     let pollTimer: NodeJS.Timeout | undefined;
     const checkAwake = async () => {
       const was = keepAwake.holding;
-      const [working, remote] = await Promise.all([keepAwakeOn ? workingChats().catch(() => 0) : 0, remoteWanted().catch(() => false)]);
-      keepAwake.set(holdAwake({ quitting, keepAwakeOn, workingChats: working, remoteWanted: remote, onBattery: powerMonitor.isOnBatteryPower() }));
+      const [working, remote] = await Promise.all([
+        keepAwakeOn ? workingChats().catch(() => 0) : 0,
+        remoteWanted().catch(() => false),
+      ]);
+      keepAwake.set(
+        holdAwake({
+          quitting,
+          keepAwakeOn,
+          workingChats: working,
+          remoteWanted: remote,
+          onBattery: powerMonitor.isOnBatteryPower(),
+        }),
+      );
       if (keepAwake.holding !== was)
-        log(`power: ${keepAwake.holding ? (remote && !(keepAwakeOn && working > 0) ? "keeping this Mac awake while another device drives it" : "keeping this Mac awake while chats work") : "idle sleep allowed again"}`);
+        log(
+          `power: ${keepAwake.holding ? (remote && !(keepAwakeOn && working > 0) ? "keeping this Mac awake while another device drives it" : "keeping this Mac awake while chats work") : "idle sleep allowed again"}`,
+        );
       clearTimeout(pollTimer);
-      pollTimer = keepAwake.holding && !SMOKE ? setTimeout(() => void checkAwake(), KEEP_AWAKE_POLL_MS).unref() : undefined;
+      pollTimer =
+        keepAwake.holding && !SMOKE
+          ? setTimeout(() => void checkAwake(), KEEP_AWAKE_POLL_MS).unref()
+          : undefined;
     };
     // Unplugged or plugged in: the remote rule holds on power only, so look again at once.
     powerMonitor.on("on-battery", () => void checkAwake());
@@ -1575,10 +1974,25 @@ if (!app.requestSingleInstanceLock()) {
     }
     ipcMain.handle(POWER_GET_CHANNEL, (event) => (own(event) ? powerState() : null));
     // A call's microphone: macOS asks once (the usage string is in Info.plist); denied, the person turns it on in System Settings.
-    ipcMain.handle(MIC_STATUS_CHANNEL, (event) => (own(event) ? (process.platform === "darwin" ? systemPreferences.getMediaAccessStatus("microphone") : "granted") : "denied"));
-    ipcMain.handle(MIC_ASK_CHANNEL, async (event) => (own(event) ? (process.platform === "darwin" ? systemPreferences.askForMediaAccess("microphone") : true) : false));
+    ipcMain.handle(MIC_STATUS_CHANNEL, (event) =>
+      own(event)
+        ? process.platform === "darwin"
+          ? systemPreferences.getMediaAccessStatus("microphone")
+          : "granted"
+        : "denied",
+    );
+    ipcMain.handle(MIC_ASK_CHANNEL, async (event) =>
+      own(event)
+        ? process.platform === "darwin"
+          ? systemPreferences.askForMediaAccess("microphone")
+          : true
+        : false,
+    );
     ipcMain.on(MIC_SETTINGS_CHANNEL, (event) => {
-      if (own(event) && process.platform === "darwin") void shell.openExternal("x-apple.systempreferences:com.apple.preference.security?Privacy_Microphone");
+      if (own(event) && process.platform === "darwin")
+        void shell.openExternal(
+          "x-apple.systempreferences:com.apple.preference.security?Privacy_Microphone",
+        );
     });
     ipcMain.handle(POWER_SET_CHANNEL, async (event, on: unknown) => {
       if (!own(event)) return null;
@@ -1590,12 +2004,23 @@ if (!app.requestSingleInstanceLock()) {
     /** Quitting stops the chats working on this Mac (src/quitGuard.ts): ask first, unless nothing would stop. */
     const mayQuit = async (): Promise<boolean> => {
       // No child of this app (attached to another runtime, or none): quitting stops nothing.
-      if (SMOKE || shuttingDown || supervisor.pid === undefined || !askBeforeQuit(quitFile)) return true;
+      if (SMOKE || shuttingDown || supervisor.pid === undefined || !askBeforeQuit(quitFile))
+        return true;
       const working = await workingChats().catch(() => 0);
       if (working === 0) return true;
-      const options = { type: "warning" as const, buttons: ["Quit", "Cancel"], defaultId: 0, cancelId: 1, checkboxLabel: "Don't ask again", ...quitQuestion(working) };
-      const win = mainWindow && !mainWindow.isDestroyed() && mainWindow.isVisible() ? mainWindow : undefined;
-      const answer = await (win ? dialog.showMessageBox(win, options) : dialog.showMessageBox(options));
+      const options = {
+        type: "warning" as const,
+        buttons: ["Quit", "Cancel"],
+        defaultId: 0,
+        cancelId: 1,
+        checkboxLabel: "Don't ask again",
+        ...quitQuestion(working),
+      };
+      const win =
+        mainWindow && !mainWindow.isDestroyed() && mainWindow.isVisible() ? mainWindow : undefined;
+      const answer = await (win
+        ? dialog.showMessageBox(win, options)
+        : dialog.showMessageBox(options));
       if (answer.response !== 0) return false;
       if (answer.checkboxChecked) stopAsking(quitFile);
       return true;
@@ -1621,7 +2046,9 @@ if (!app.requestSingleInstanceLock()) {
           }
           quitting = true;
           const exit = await supervisor.stop();
-          log(`runtime: stopped ${exit ? `code=${exit.code} signal=${exit.signal}` : "(was not running)"}`);
+          log(
+            `runtime: stopped ${exit ? `code=${exit.code} signal=${exit.signal}` : "(was not running)"}`,
+          );
           runtimeStopped = true;
           app.quit();
         });

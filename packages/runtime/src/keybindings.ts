@@ -1,4 +1,4 @@
-// ), apps/server/src/keybindings.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/keybindings.ts @ ab3a3cd1.
 /**
  * Keybindings - Keybinding configuration service definitions.
  *

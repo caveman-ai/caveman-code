@@ -1,4 +1,4 @@
-// ask.user / ask.respond onto upstream runtime requests: the engine asks to run a
+// ask.user / ask.respond onto T3's runtime requests: the engine asks to run a
 // command (access "ask"), the workspace needs input, the answer reaches the
 // engine, and a second answer is refused. Real Claude adapter and SDK on
 // scripts/smoke-claude.mjs.

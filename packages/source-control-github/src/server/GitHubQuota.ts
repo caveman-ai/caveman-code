@@ -1,4 +1,4 @@
-// ), packages/source-control-github/src/server/GitHubQuota.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/source-control-github/src/server/GitHubQuota.ts @ ab3a3cd1.
 import { SourceControlProviderKind } from "@caveman-app/protocol";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";

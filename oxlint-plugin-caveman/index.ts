@@ -1,5 +1,5 @@
 // This repo's own oxlint rules, which .oxlintrc.json loads as a JS plugin. Each is a upstream rule
-// (oxlint-plugin-t3code) that catches something real in this code; the rest of upstream are product-specific.
+// (oxlint-plugin-t3code) that catches something real in this code; the rest of T3's are product-specific.
 import { definePlugin } from "@oxlint/plugins";
 
 import noHooklessUseFunction from "./rules/no-hookless-use-function.ts";

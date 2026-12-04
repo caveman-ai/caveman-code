@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/Drivers/codexUsage.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/provider/Drivers/codexUsage.ts @ ab3a3cd1.
 /**
  * Usage history for Codex: the rollout format of `<home>/sessions/**.jsonl`
  * and where each instance's shared home keeps them.

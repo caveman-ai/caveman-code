@@ -1,4 +1,4 @@
-// ), packages/effect-codex-app-server/test/fixtures/codex-app-server-mock-peer.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/effect-codex-app-server/test/fixtures/codex-app-server-mock-peer.ts @ ab3a3cd1.
 import * as NodeOS from "node:os";
 
 let nextServerRequestId = 10_000;

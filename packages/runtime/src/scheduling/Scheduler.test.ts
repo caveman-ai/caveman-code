@@ -1,4 +1,4 @@
-// ), apps/server/src/scheduling/Scheduler.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/scheduling/Scheduler.test.ts @ ab3a3cd1.
 import { assert, it } from "@effect/vitest";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";

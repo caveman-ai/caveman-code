@@ -1,4 +1,4 @@
-// ), apps/desktop/src/app/DesktopStartupRecovery.ts @ 67eebaca23.
+// Ported from T3 Code (MIT), apps/desktop/src/app/DesktopStartupRecovery.ts @ 67eebaca23.
 // When the runtime cannot start, a small window of its own says why and what to do, instead of a page that says
 // "Reconnecting" forever: a newer build when the updater has one, the build that last started here, or the newest
 // download; Try again, Report a problem, Copy details, Show logs, Quit. Two failures open it:
@@ -62,7 +62,7 @@ export const failureReport = (failure: StartupFailure): FailureReport =>
       };
 
 /**
- * upstream resolveStartupRecoveryOffer: a newer build first, then (only when the runtime kept stopping) the last build
+ * T3's resolveStartupRecoveryOffer: a newer build first, then (only when the runtime kept stopping) the last build
  * that started here when it is newer than this one, then the newest download. Never an older build: a runtime that
  * keeps stopping has usually migrated the data already, which an older one can't open. A version whose install
  * already failed to take is not offered again: it would loop through install and relaunch.

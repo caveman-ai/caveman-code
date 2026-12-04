@@ -1,4 +1,4 @@
-// ), apps/server/src/usage/usageScanCache.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/usage/usageScanCache.ts @ ab3a3cd1.
 /**
  * Durable per-file scan cache.
  *

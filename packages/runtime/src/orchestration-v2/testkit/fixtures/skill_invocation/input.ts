@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/testkit/fixtures/skill_invocation/input.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/testkit/fixtures/skill_invocation/input.ts @ ab3a3cd1.
 import { SKILL_INVOCATION_PROMPT, type OrchestratorFixtureInput } from "../shared.ts";
 
 export const SKILL_INVOCATION_FINAL = "review skill fixture complete";

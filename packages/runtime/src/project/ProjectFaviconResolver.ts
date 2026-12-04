@@ -1,4 +1,4 @@
-// ), apps/server/src/project/ProjectFaviconResolver.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/project/ProjectFaviconResolver.ts @ ab3a3cd1.
 /**
  * ProjectFaviconResolver - Effect service contract for project icon discovery.
  *

@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.ts @ ab3a3cd1; perf from 07d38b8d17.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.ts @ ab3a3cd1; perf from 07d38b8d17.
 import * as DocumentText from "../../provider/DocumentText.ts";
 import { persistCodexDynamicImages } from "./CodexDynamicImages.ts";
 import { revertCodexThread, revertCodexThreadFrom } from "../../provider/CodexThreadRevert.ts";
@@ -936,7 +936,7 @@ export function buildCodexTurnStartParams(input: {
       cwd: input.runtimePolicy.cwd,
       model: input.modelSelection.model,
       // Model catalogues can default summaries to "none". Request them on every
- // turn, including resumed threads, for upstream reasoning timeline.
+      // turn, including resumed threads, for T3's reasoning timeline.
       summary: "detailed",
       // Always explicit: omitting this on resume leaves Codex's previous
       // reviewer sticky after switching away from Auto mode.

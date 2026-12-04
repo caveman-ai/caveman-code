@@ -1,4 +1,4 @@
-// ), packages/source-control-forgejo/src/server/ForgejoPullRequestProvider.test.ts @ cf4514d19f.
+// Ported from T3 Code (MIT), packages/source-control-forgejo/src/server/ForgejoPullRequestProvider.test.ts @ cf4514d19f.
 import { assert, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

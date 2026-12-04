@@ -1,4 +1,4 @@
-// ), apps/server/src/preview/PortScanner.test.ts @ ab3a3cd1; perf from 3755b4970f.
+// Ported from T3 Code (MIT), apps/server/src/preview/PortScanner.test.ts @ ab3a3cd1; perf from 3755b4970f.
 // @effect-diagnostics nodeBuiltinImport:off -- the stop test drives real server processes.
 import * as NodeChildProcess from "node:child_process";
 import * as NodeNet from "node:net";

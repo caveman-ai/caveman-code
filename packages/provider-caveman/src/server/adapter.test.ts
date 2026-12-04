@@ -1,4 +1,4 @@
-// ), packages/provider-pi/src/server/adapter.test.ts @ ab3a3cd1 (adapted for the in-process Caveman engine).
+// Ported from T3 Code (MIT), packages/provider-pi/src/server/adapter.test.ts @ ab3a3cd1 (adapted for the in-process Caveman engine).
 /**
  * The Caveman adapter driven end to end without a network: the real harness (`@caveman-ai/harness`, vendored: its
  * surfaces, policy and tools on a temp workspace), a real journal on disk and the real MCP client, with only the model

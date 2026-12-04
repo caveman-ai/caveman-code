@@ -1,4 +1,4 @@
-// ), packages/provider-core/src/server/textGenerationUtils.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/provider-core/src/server/textGenerationUtils.ts @ ab3a3cd1.
 import { TextGenerationError } from "@caveman-app/protocol";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

@@ -5,7 +5,7 @@ import { PATCH_RENDER_PREFIX_ARGS } from "../vcs/GitVcsDriverCore.ts";
  * paths from the repository root (diff.relative), blank context lines kept as " " (diff.suppressBlankEmpty), no
  * colour (color.ui=always), no external diff tool (diff.external), a moved submodule as its "Subproject commit" line
  * change rather than a log (diff.submodule), and a/ b/ prefixes (diff.noprefix, diff.mnemonicPrefix). Follows the
- * guards upstream puts on its checkpoint diffs.
+ * guards T3 Code puts on its checkpoint diffs.
  */
 export const PARSEABLE_DIFF: ReadonlyArray<string> = [
   "-c",

@@ -1,4 +1,4 @@
-// ), packages/source-control-core/src/server/SourceControlProvider.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/source-control-core/src/server/SourceControlProvider.ts @ ab3a3cd1.
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import type * as Option from "effect/Option";

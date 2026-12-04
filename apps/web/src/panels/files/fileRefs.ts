@@ -36,7 +36,7 @@ export function codeRef(text: string, root: string | null | undefined): FileRef 
   const written = text.trim();
   const windows = isWindowsAbsolutePath(written);
   if (!windows && written.includes("\\") && NOT_A_WINDOWS_PATH.test(written)) return null;
- // Windows separates folders with `\` (upstream inlineCodeFilePathCandidate): a drive or share path is read as written, any other with `/`.
+  // Windows separates folders with `\` (T3's inlineCodeFilePathCandidate): a drive or share path is read as written, any other with `/`.
   const t = windows ? written : written.replaceAll("\\", "/");
   if (/[\\/]$/.test(t)) {
     const folder = folderCandidate(t, root);

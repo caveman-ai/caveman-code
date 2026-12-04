@@ -1,4 +1,4 @@
-// ), packages/source-control-github/src/server/GitHubPullRequestProvider.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/source-control-github/src/server/GitHubPullRequestProvider.test.ts @ ab3a3cd1.
 import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

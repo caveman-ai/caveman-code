@@ -608,11 +608,11 @@ function Items({
   // The caller's cards (the Chief's) stay in view, or those it keeps; the Chief's information lines fold with its steps.
   const claims = useMemo(() => keepCards ?? (toolCards ? (tools: ReadonlyArray<ToolItem>) => toolCards(tools) != null : undefined), [keepCards, toolCards]);
   // What the person opened or closed by hand, by row id (a run of steps, a turn's "Worked" fold): it holds through the
- // turn ending, which folds its rows together. upstream MessagesTimeline keeps its disclosures by id the same way.
+  // turn ending, which folds its rows together. T3's MessagesTimeline keeps its disclosures by id the same way.
   const [byHand, setByHand] = useState<ReadonlyMap<string, boolean>>(() => new Map());
   const { atEnd, letGo, hold } = useConversation();
   // Opened by hand while nothing streams, the row stays where it was clicked and what it opens grows below it: a chat
- // following its end pulled the clicked line up out of view (upstream #29166). While the turn runs the end keeps leading.
+  // following its end pulled the clicked line up out of view (T3's #29166). While the turn runs the end keeps leading.
   const disclose = useStableCallback((id: string, open: boolean) => {
     if (open && !running) letGo();
     setByHand((m) => (m.get(id) === open ? m : new Map(m).set(id, open)));
@@ -641,7 +641,7 @@ function Items({
   // so opening a 1000-turn session never commits thousands of rows at once. A rail jump far above them mounts the
   // rows at its target on their own (the head); the rows between the head and the tail (the gap) mount a chunk at a
   // time as the reader scrolls to them, and the head joins the tail when the gap is gone.
- // ponytail: rows stay mounted once loaded; full virtualization (upstream @legendapp/list) if readers page through thousands.
+  // ponytail: rows stay mounted once loaded; full virtualization (T3's @legendapp/list) if readers page through thousands.
   // A chat opened again where its reader left it (place.ts) mounts the rows from there on, or that row's own chunk.
   const [opening] = useState(() => {
     const at = !nested && place ? placeOf(place) : undefined;
@@ -869,7 +869,7 @@ function Items({
   // Opened again where the reader left it: the view goes back to that row before the first paint, let go of the end
   // (the conversation keeps a view its rows placed). One they were following opens at its end, as any chat does. Rows
   // lay out over the next frames (content-visibility sizes them as they come into view, older rows mount above), so the
- // row is held at its place every frame for RESTORE_MS, as upstream restore reconciles its row, unless the reader moves.
+  // row is held at its place every frame for RESTORE_MS, as T3's restore reconciles its row, unless the reader moves.
   // Meanwhile every row lays out at its real size (no content-visibility guess): rows sized as they neared the view
   // moved the row a little each frame. Each one's size is remembered meanwhile (`contain-intrinsic-size: auto`), so once
   // settled, a row the browser skips keeps the size it was seen at and nothing moves.
@@ -1815,7 +1815,7 @@ function usePromptRise(landing: boolean) {
 function UserMessage({ item, images, editAt }: { item: Extract<TranscriptItem, { kind: "user" }>; images: ReadonlyArray<Artifact>; editAt?: number | undefined }) {
   const [landing] = useState(() => isFresh(item.at));
   const rise = usePromptRise(landing);
- // Another thread's agent wrote this (upstream #23135), or a scheduled task sent it (#22638): one line, its first, until
+  // Another thread's agent wrote this (T3's #23135), or a scheduled task sent it (#22638): one line, its first, until
   // opened; a find match inside opens it.
   const sender = item.from ? `the message from ${item.from.title}` : item.scheduled ? `the scheduled prompt${item.scheduled.title ? ` ${item.scheduled.title}` : ""}` : null;
   const [open, setOpen] = useState(false);
@@ -2077,7 +2077,7 @@ function NoticeReport({ text }: { text: string }) {
 }
 
 /**
- * After each turn: the latest settled turn's Changes card when it changed files (TurnChanges, using compact styling), then
+ * After each turn: the latest settled turn's Changes card when it changed files (TurnChanges, after MonoCode), then
  * for a finished one its footer (copy, its changes, fork and restore when the engine can; a fork's copied turns offer
  * neither), else the line that says it stopped or failed. Edits no checkpoint saw get the same card from the turn's
  * own steps, without Undo and Keep: a row opens that edit in the side panel.
@@ -2976,7 +2976,7 @@ export function AskCard({
     ask.askKind === "approval"
       ? { kind: "approval", option_id: a.optionId ?? "", ...(a.text ? { feedback: a.text } : {}) }
       : { kind: "question", answers: [{ question_id: ask.questions[0]?.id ?? ask.id, option_ids: a.optionId ? [a.optionId] : [], ...(a.text ? { text: a.text } : {}) }] };
- // Its deny can carry a note to the agent that asked (upstream #23657): the card offers a box for it.
+  // Its deny can carry a note to the agent that asked (T3's #23657): the card offers a box for it.
   const deny = ask.askKind === "approval" && ask.acceptsFeedback ? ask.options.find((o) => o.decision === "deny") : undefined;
  // A question whose options show what they look like (Claude's previews, upstream #21932).
   const preview = ask.askKind === "question" ? (ask.options.find((o) => o.id === previewed && o.preview) ?? ask.options.find((o) => o.preview)) : undefined;

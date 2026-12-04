@@ -1,4 +1,4 @@
-// ), packages/provider-cursor/src/server/transportFailure.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-cursor/src/server/transportFailure.ts @ 13aa882c22.
 const maxLineLength = 4096;
 // Cursor also uses RetriableError for agent-loop failures; preserve those diagnostics.
 const transportError =

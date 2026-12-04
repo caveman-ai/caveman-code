@@ -1,4 +1,4 @@
-// ), packages/provider-opencode/src/server/textGeneration.test.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-opencode/src/server/textGeneration.test.ts @ 13aa882c22.
 import { ProviderInstanceId, TextGenerationError } from "@caveman-app/protocol";
 import { OpenCodeSettings } from "../settings.ts";
 import * as NodeServices from "@effect/platform-node/NodeServices";

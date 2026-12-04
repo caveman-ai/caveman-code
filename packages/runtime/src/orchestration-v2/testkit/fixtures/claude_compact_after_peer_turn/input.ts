@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/testkit/fixtures/claude_compact_after_peer_turn/input.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/testkit/fixtures/claude_compact_after_peer_turn/input.ts @ ab3a3cd1.
 import type { OrchestratorFixtureInput } from "../shared.ts";
 
 export const CLAUDE_COMPACT_FIRST_PROMPT = "Reply with exactly: compact probe first turn";

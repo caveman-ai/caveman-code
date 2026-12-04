@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/ThreadStop.test.ts @ ab3a3cd1; perf from b2fa5d3e5c.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/ThreadStop.test.ts @ ab3a3cd1; perf from b2fa5d3e5c.
 import { assert, it } from "@effect/vitest";
 import {
   CommandId,

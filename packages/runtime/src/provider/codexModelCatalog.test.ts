@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/codexModelCatalog.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/provider/codexModelCatalog.test.ts @ ab3a3cd1.
 import { assert, describe, it } from "@effect/vitest";
 import type { ServerProviderModel } from "@caveman-app/protocol";
 import type * as ModelCatalog from "@caveman-app/engine-core/server/ModelCatalog";

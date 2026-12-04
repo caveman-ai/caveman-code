@@ -1,4 +1,4 @@
-// ), packages/source-control-core/src/server/mergeMessage.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/source-control-core/src/server/mergeMessage.test.ts @ ab3a3cd1.
 import { describe, expect, it } from "vitest";
 import { removeAgentCredits } from "./mergeMessage.ts";
 

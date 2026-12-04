@@ -1,4 +1,4 @@
-// ), apps/server/src/project/AgentSessionJson.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/project/AgentSessionJson.ts @ ab3a3cd1.
 import * as SchemaAST from "effect/SchemaAST";
 import { none, type Many } from "stream-chain/defs.js";
 import { Assembler } from "stream-json/core/assembler.js";

@@ -1,4 +1,4 @@
-// ), apps/server/src/terminal/NodePtyAdapter.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/terminal/NodePtyAdapter.ts @ ab3a3cd1.
 import { Worker } from "node:worker_threads";
 import * as NodeModule from "node:module";
 import * as NodeNet from "node:net";

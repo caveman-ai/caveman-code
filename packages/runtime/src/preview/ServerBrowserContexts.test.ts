@@ -1,4 +1,4 @@
-// ), apps/server/src/preview/ServerBrowserContexts.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/preview/ServerBrowserContexts.test.ts @ ab3a3cd1.
 import * as NodeEvents from "node:events";
 import * as NodeOS from "node:os";
 import * as NodePath from "node:path";

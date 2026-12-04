@@ -1,4 +1,4 @@
-// ), packages/source-control-github/src/server/gitHubConditionalChecks.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/source-control-github/src/server/gitHubConditionalChecks.ts @ ab3a3cd1.
 import * as Clock from "effect/Clock";
 import * as Cache from "effect/Cache";
 import * as Context from "effect/Context";

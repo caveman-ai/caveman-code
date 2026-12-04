@@ -1,4 +1,4 @@
-// ), packages/provider-core/src/server/instanceEnvironment.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/provider-core/src/server/instanceEnvironment.ts @ ab3a3cd1.
 import type { ProviderInstanceEnvironment } from "@caveman-app/protocol";
 import * as HostProcess from "@caveman-app/shared/HostProcess";
 import * as Effect from "effect/Effect";
@@ -17,7 +17,7 @@ export const mergeProviderInstanceEnvironment = Effect.fn(function* (
   const next: NodeJS.ProcessEnv = { ...baseEnv };
   for (const variable of environment) {
     // An unresolved secret reference carries no value; the registry resolves it for the provider
- // (upstream 97e35bcf23, #27115).
+    // (T3 Code 97e35bcf23, #27115).
     if (typeof variable.value !== "string") continue;
     // Child processes do not apply shell expansion to environment values.
     next[variable.name] =

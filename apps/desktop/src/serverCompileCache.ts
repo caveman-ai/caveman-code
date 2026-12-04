@@ -1,4 +1,4 @@
-// ), scripts/lib/server-compile-cache.ts and scripts/prepare-server-compile-cache.cjs @
+// Ported from T3 Code (MIT), scripts/lib/server-compile-cache.ts and scripts/prepare-server-compile-cache.cjs @
 // 67eebaca23 (58a407c093, with 80120b1aa3, bdf5806dfc and 9f6326812c): V8 bytecode for the runtime's start, made
 // when the app is packaged, so the first start after an install or update compiles nothing it already knows.
 //

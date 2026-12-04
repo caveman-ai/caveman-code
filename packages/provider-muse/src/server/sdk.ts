@@ -1,4 +1,4 @@
-// ), packages/provider-muse/src/server/sdk.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-muse/src/server/sdk.ts @ 13aa882c22.
 // @effect-diagnostics globalTimers:off
 // The SDK owns process shutdown; native deadlines cover initialize before an Effect resource exists.
 // @effect-diagnostics-next-line nodeBuiltinImport:off -- FileSystem.realPath is Node's JS realpath; museCanonicalPath needs the native one.

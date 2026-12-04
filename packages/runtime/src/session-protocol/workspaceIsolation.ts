@@ -862,7 +862,7 @@ const ENGINE_RESERVED_ENV =
 /** How long an engine's start waits for the projector to adopt its thread as a workspace. */
 const ADOPTION_WAIT_MS = 5_000;
 
-/** upstream own row of a thread: who delegated it and where it works. Undefined when T3 has none. */
+/** T3's own row of a thread: who delegated it and where it works. Undefined when T3 has none. */
 const threadRow = (store: Store, threadId: string) =>
   store.sql<{
     parent: string | null;
@@ -883,7 +883,7 @@ const threadRow = (store: Store, threadId: string) =>
  * The record of a thread the projector adopts a moment after T3 makes it (daemon.ts): an automation step's, which
  * its run registered before starting it, or a delegated child's of a chat here. Its engine can start before the
  * projector got to it, so it waits for the record, a few seconds at most: its first session never starts without
- * its variables. Any other thread (upstream own, a native subagent's) is no workspace: undefined at once.
+ * its variables. Any other thread (T3's own, a native subagent's) is no workspace: undefined at once.
  */
 const adopted = (store: Store, threadId: string) =>
   Effect.gen(function* () {
@@ -916,7 +916,7 @@ export const threadWorkspaceEnv = (store: Store, threadId: string) =>
     const record = (yield* store.getByThread(threadId)) ?? (yield* adopted(store, threadId));
     // No checkout (the Chief): no code runs for it, so nothing is made for it.
     if (record === undefined || !record.internal.worktreePath) return {} as Record<string, string>;
- // A delegated child's own worktree is upstream to prepare, and the record follows it: upstream row says where it works now.
+    // A delegated child's own worktree is T3's to prepare, and the record follows it: T3's row says where it works now.
     const worktree = record.internal.delegated
       ? (yield* threadRow(store, threadId))?.worktree
       : undefined;

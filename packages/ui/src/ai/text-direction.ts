@@ -1,4 +1,4 @@
-// ), apps/web/src/textDirection.ts and
+// Ported from T3 Code (MIT), apps/web/src/textDirection.ts and
 // apps/web/src/components/chat/markdownTextDirection.ts @ 3690c86253 (#22777),
 // and packages/shared/src/textDirection.ts @ 510aa5af40 (#26095).
 // Arabic and Hebrew replies read and navigate right to left; each block of

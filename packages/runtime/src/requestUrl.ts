@@ -1,4 +1,4 @@
-// ), apps/server/src/requestUrl.ts @ 57cd05904d.
+// Ported from T3 Code (MIT), apps/server/src/requestUrl.ts @ 57cd05904d.
 import * as Option from "effect/Option";
 import { HttpServerRequest } from "effect/http";
 

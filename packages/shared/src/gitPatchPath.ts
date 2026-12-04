@@ -1,4 +1,4 @@
-// ), packages/shared/src/gitPatchPath.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/gitPatchPath.ts @ ab3a3cd1.
 /**
  * How a file's name travels in a unified patch, which is not as itself. A reader finds the name in
  * a header by where it stops: `diff --git a/<old> b/<new>` splits on a space, `--- a/<name>` stops

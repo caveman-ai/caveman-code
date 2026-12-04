@@ -1,4 +1,4 @@
-// ), apps/server/src/claudeModelOptions.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/claudeModelOptions.test.ts @ ab3a3cd1.
 import { describe, expect, it } from "@effect/vitest";
 
 import { ProviderInstanceId, type ModelSelection } from "@caveman-app/protocol";

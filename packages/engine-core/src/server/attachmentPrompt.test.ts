@@ -1,4 +1,4 @@
-// ), packages/provider-core/src/server/attachmentPrompt.test.ts @ ab3a3cd1; extracted text from 888a3d47d3.
+// Ported from T3 Code (MIT), packages/provider-core/src/server/attachmentPrompt.test.ts @ ab3a3cd1; extracted text from 888a3d47d3.
 import {
   ChatAttachmentId,
   ChatFileAttachment,

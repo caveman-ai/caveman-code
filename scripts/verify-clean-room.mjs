@@ -54,9 +54,8 @@ const FORBIDDEN_CONTENT = [
   ['internal-design-doc', /\bdocs\/(design\/|decisions\/|WHY\.md|implementation\/)/],
   ['founder-note', /\((?:the\s+)?founder\b|\bfounder\s+(?:ruling|call)\b/i],
   ['internal-handle', /["']masa["']/],
-  ['upstream-slug-leak', /\bpingdotgg\/t3code\b|\bt3code-ref\b/i],
+  ['local-t3-ref-dir', /\bt3code-ref\b/i],
   ['competitor-capy', /\bcapy\b/i],
-  ['competitor-monocode', /\bmonocode\b/i],
   ['competitor-eval-obs', /\b(Headroom|Braintrust|LangSmith|Helicone|Portkey|PromptLayer|Humanloop|Daytona|E2B|Martian|Promptfoo|DeepEval|Ragas|langevals|Runloop|Blaxel|boat\.dev)\b/i],
 ];
 

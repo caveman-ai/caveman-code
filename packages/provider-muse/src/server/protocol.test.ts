@@ -1,4 +1,4 @@
-// ), packages/provider-muse/src/server/protocol.test.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-muse/src/server/protocol.test.ts @ 13aa882c22.
 import { describe, expect, it } from "vitest";
 
 import { museApprovalChoices } from "./protocol.ts";

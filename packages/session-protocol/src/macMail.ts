@@ -29,7 +29,7 @@ export interface AgentMailFields {
   readonly expects_reply: boolean;
   /** The message id this one answers, or "". An answer never asks back. */
   readonly in_reply_to: string;
- /** The sending chat's modes (upstream runtime and interaction modes): the most the mail may run with. */
+  /** The sending chat's modes (T3's runtime and interaction modes): the most the mail may run with. */
   readonly runtime_mode: string;
   readonly interaction_mode: string;
 }

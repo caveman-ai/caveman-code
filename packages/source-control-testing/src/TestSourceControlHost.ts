@@ -1,4 +1,4 @@
-// ), packages/source-control-testing/src/TestSourceControlHost.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/source-control-testing/src/TestSourceControlHost.ts @ ab3a3cd1.
 /**
  * A `SourceControlHost.SourceControlHost` for provider tests. Settings start from the defaults
  * or what the test supplies, and `TestSourceControlHostSettings` patches them mid-test the way a

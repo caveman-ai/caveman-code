@@ -1,4 +1,4 @@
-// ), packages/provider-pi/src/server/mcpBridge.testkit.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-pi/src/server/mcpBridge.testkit.ts @ 13aa882c22.
 // @effect-diagnostics nodeBuiltinImport:off -- Executes the shipped Pi extension at its native JavaScript boundary.
 import * as NodeModule from "node:module";
 import * as NodePath from "node:path";

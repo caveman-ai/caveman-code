@@ -1,4 +1,4 @@
-// ), apps/server/src/persistence/reconcileV2PreviewMigration.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/persistence/reconcileV2PreviewMigration.ts @ ab3a3cd1.
 import * as Effect from "effect/Effect";
 import * as Migrator from "effect/sql/Migrator";
 import * as SqlClient from "effect/sql/SqlClient";

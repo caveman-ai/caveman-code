@@ -1,4 +1,4 @@
-// ), apps/desktop/src/updates/updateChannels.ts and the channel helpers of
+// Ported from T3 Code (MIT), apps/desktop/src/updates/updateChannels.ts and the channel helpers of
 // packages/shared/src/cliRelease.ts @ 67eebaca23, cut to two channels on public feeds.
 //
 // Stable reads https://download.caveman.so/code/{mac,win}, the feed scripts/package.mjs writes into

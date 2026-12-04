@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/ProjectionStore.ts @ ab3a3cd1; perf from c7f8404d2e, eb1d80c667, d8125a5d88, ddafde5e9a.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/ProjectionStore.ts @ ab3a3cd1; perf from c7f8404d2e, eb1d80c667, d8125a5d88, ddafde5e9a.
 import { applyThreadPullRequestLinkUpdate } from "@caveman-app/shared/threadPullRequests";
 import { projectTurnItemForWire } from "./WireProjection.ts";
 import * as Stream from "effect/Stream";

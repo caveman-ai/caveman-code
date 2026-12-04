@@ -1,4 +1,4 @@
-// ), apps/server/src/persistence/Migrations/026_CanonicalizeModelSelectionOptions.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/persistence/Migrations/026_CanonicalizeModelSelectionOptions.test.ts @ ab3a3cd1.
 import { assert, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

@@ -1,4 +1,4 @@
-// ), apps/server/src/persistence/Migrations/025_CleanupInvalidProjectionPendingApprovals.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/persistence/Migrations/025_CleanupInvalidProjectionPendingApprovals.ts @ ab3a3cd1.
 import * as SqlClient from "effect/sql/SqlClient";
 import * as Effect from "effect/Effect";
 

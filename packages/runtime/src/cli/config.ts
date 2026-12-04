@@ -1,4 +1,4 @@
-// ), apps/server/src/cli/config.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/cli/config.ts @ ab3a3cd1.
 import * as NetService from "@caveman-app/shared/Net";
 import {
   OtlpHeadersFromString,

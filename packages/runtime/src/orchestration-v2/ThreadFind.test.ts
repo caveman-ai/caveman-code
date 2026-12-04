@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/ThreadFind.test.ts @ ab3a3cd1; perf from f3bb914efb.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/ThreadFind.test.ts @ ab3a3cd1; perf from f3bb914efb.
 import { assert, it, describe } from "@effect/vitest";
 import {
   EventId,

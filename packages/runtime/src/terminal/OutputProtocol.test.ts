@@ -1,4 +1,4 @@
-// ), apps/server/src/terminal/OutputProtocol.test.ts @ ab3a3cd1; the terminal output stream
+// Ported from T3 Code (MIT), apps/server/src/terminal/OutputProtocol.test.ts @ ab3a3cd1; the terminal output stream
 // tests from 3284143b45 (#18429).
 import { assert, describe, it } from "@effect/vitest";
 import {

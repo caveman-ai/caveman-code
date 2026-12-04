@@ -1,4 +1,4 @@
-// ), apps/server/src/pullRequest/linkedThreads.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/pullRequest/linkedThreads.test.ts @ ab3a3cd1.
 import { assert, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";

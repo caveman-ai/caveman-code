@@ -1,4 +1,4 @@
-// AI Elements Queue (shadcn ai-elements, MIT), laid out like upstream QueuedRunsControl (MIT): the inputs waiting
+// AI Elements Queue (shadcn ai-elements, MIT), laid out like T3 Code's QueuedRunsControl (MIT): the inputs waiting
 // behind the running turn, as rows of the tray on the composer's top edge (the same tray as "Waiting on"; the
 // composer draws its border). A header row ("Queued", the count, a chevron) folds the whole list away; it stays
 // open until the person folds it. Each row is a grip, its words, then edit and remove. Drag the grip to move a
@@ -19,7 +19,7 @@ export interface QueueEntry {
   readonly status?: string;
 }
 
-/** upstream banner grid: a 24px icon column, the words, then the actions. */
+/** T3's banner grid: a 24px icon column, the words, then the actions. */
 const ROW = "grid w-full min-w-0 grid-cols-[24px_minmax(0,1fr)_auto] items-center gap-x-1 text-left";
 
 export function Queue({

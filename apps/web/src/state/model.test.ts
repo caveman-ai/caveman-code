@@ -381,7 +381,7 @@ test("the sidebar filter keeps a lead when it or an agent under it passes, and s
   // A project scope keeps its folder even when empty; a filter on top drops what is left empty.
   expect(rows(filterFolders(folders, "all", ["p-empty"], statuses))).toEqual([["p-empty", []]]);
   expect(rows(filterFolders(folders, "needs", ["p-site"], statuses))).toEqual([]);
- // Several projects at once (upstream #25284), in the sidebar's own order.
+  // Several projects at once (T3 Code's #25284), in the sidebar's own order.
   expect(rows(filterFolders(folders, "all", ["p-site", "p-app"], statuses)).map(([id]) => id)).toEqual(
     folders.filter((f) => f.project.id === "p-site" || f.project.id === "p-app").map((f) => f.project.id),
   );

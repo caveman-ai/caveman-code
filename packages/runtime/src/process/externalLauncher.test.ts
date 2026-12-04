@@ -1,4 +1,4 @@
-// ), apps/server/src/process/externalLauncher.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/process/externalLauncher.test.ts @ ab3a3cd1.
 // @effect-diagnostics nodeBuiltinImport:off - the Windows launch smoke tests use filesystem notifications to observe real PowerShell launches.
 import * as NodeFS from "node:fs";
 import * as NodeOS from "node:os";

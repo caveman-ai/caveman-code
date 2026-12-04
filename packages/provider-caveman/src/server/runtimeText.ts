@@ -1,5 +1,5 @@
 /**
- * The runtime's text in the Caveman engine's prompt: upstream orchestration, pull request and browser instructions, only
+ * The runtime's text in the Caveman engine's prompt: T3's orchestration, pull request and browser instructions, only
  * for the tools this session actually has, chosen once per session.
  *
  * Why once: the prompt is the cache prefix. A credential that later gains or loses browser access must not add or
@@ -7,7 +7,7 @@
  * invalidates every later thinking block. A tool that went away answers its call with an error; one that arrived
  * later is still found in the code tool (searchTools).
  *
- * Why trimmed: upstream text serves every harness. One paragraph is about a transport this engine never has (an MCP
+ * Why trimmed: T3's text serves every harness. One paragraph is about a transport this engine never has (an MCP
  * server attached lazily, after the first tool-catalog scan): the Caveman engine attaches the runtime's server
  * before the first request and lists it in its own prompt. (The ACP terminal fallback goes to ACP agents only.)
  *
@@ -41,11 +41,11 @@ export function runtimeTextChoice(runtimeMcp: Pick<McpProviderSessionConfig, "br
   };
 }
 
-/** Paragraphs of upstream orchestration text that describe other harnesses' transports, matched by their opening words. */
+/** Paragraphs of T3's orchestration text that describe other harnesses' transports, matched by their opening words. */
 const OTHER_HARNESS_PARAGRAPHS = ["Caveman Code tools may load late"] as const;
 
 /**
- * upstream orchestration text without the paragraphs about other harnesses. Throws when upstream text no longer has them,
+ * T3's orchestration text without the paragraphs about other harnesses. Throws when T3's text no longer has them,
  * so a re-port that rewords them fails a test instead of silently shipping them again.
  */
 export function cavemanOrchestrationInstructions(text: string = CAVEMAN_CODE_ORCHESTRATION_INSTRUCTIONS): string {

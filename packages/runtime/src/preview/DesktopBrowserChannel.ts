@@ -1,4 +1,4 @@
-// ), apps/server/src/preview/DesktopBrowserChannel.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/preview/DesktopBrowserChannel.ts @ ab3a3cd1.
 // @effect-diagnostics nodeBuiltinImport:off - Bridges Playwright's WebSocket transport to the desktop's fds.
 /**
  * The server end of the desktop browser channel (see `DesktopBrowserEvent`).

@@ -1,4 +1,4 @@
-// ), apps/server/src/cli/browser.test.ts @ c38777968b.
+// Ported from T3 Code (MIT), apps/server/src/cli/browser.test.ts @ c38777968b.
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { expect, it } from "@effect/vitest";
 import * as HostProcess from "@caveman-app/shared/HostProcess";

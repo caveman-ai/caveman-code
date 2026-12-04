@@ -1,4 +1,4 @@
-// ), apps/server/src/persistence/Migrations/078_DropOrchestrationEventCorrelationIndex.ts @ 93a3e8fbd3 (ours is 073).
+// Ported from T3 Code (MIT), apps/server/src/persistence/Migrations/078_DropOrchestrationEventCorrelationIndex.ts @ 93a3e8fbd3 (ours is 073).
 import * as Effect from "effect/Effect";
 import * as SqlClient from "effect/sql/SqlClient";
 

@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts @ ab3a3cd1.
 import * as DocumentText from "../../provider/DocumentText.ts";
 import { makeProviderTextDeltaCoalescer, STREAMED_TEXT_FLUSH_MS } from "./ProviderTextDeltaCoalescer.ts";
 import { claudeTaskOutputRoot, tailClaudeTaskOutput } from "./ClaudeTaskOutputTail.ts";
@@ -1924,7 +1924,7 @@ export const CLAUDE_READ_ONLY_CAVEMAN_CODE_MCP_ALLOWED_TOOLS: ReadonlyArray<stri
 ];
 
 // Claude Code aborts an HTTP MCP call after 60 s ("The operation timed out.")
-// unless the server config sets `timeout`. upstream wait tools (thread_wait,
+// unless the server config sets `timeout`. T3's wait tools (thread_wait,
 // delegate_task mode=wait) legitimately block for up to an hour
 // (MAX_WAIT_TIMEOUT_MS in OrchestratorMcpService), so the budget sits just
 // above that and the server's own wait timeout is what ends a long call.

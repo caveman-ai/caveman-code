@@ -1,7 +1,7 @@
-// ), apps/desktop/src/backend/DesktopBackendManager.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/desktop/src/backend/DesktopBackendManager.ts @ ab3a3cd1.
 // Also from backend/DesktopBackendConfiguration.ts, cut down to one local runtime.
 // The desktop owns the endpoint: it picks a free 127.0.0.1 port and a random
-// token, hands both to the runtime child as upstream bootstrap envelope on fd 3
+// token, hands both to the runtime child as T3's bootstrap envelope on fd 3
 // (never argv or env, which other processes can read), and restarts the child
 // on the same port and token if it dies, so the client just reconnects (on a
 // new port when another process took the old one while it was down). A
@@ -15,7 +15,7 @@
 // Stopping it (README, Runtime contract: Lifecycle): SIGTERM to
 // its process group, SIGKILL after the grace period; on Windows, which has
 // neither, its stdin ends (the runtime's graceful shutdown) and after the grace
-// period `taskkill /T /F` ends the tree, as upstream Effect spawner does there.
+// period `taskkill /T /F` ends the tree, as T3's Effect spawner does there.
 // Dropped from T3: WSL and SSH backends, the backend pool, telemetry and
 // browser fds, Tailscale exposure, rotating bootstrap secrets.
 import { execFileSync, spawn, type ChildProcess } from "node:child_process";
@@ -141,7 +141,7 @@ export const freePort = (host: string): Promise<number> =>
     });
   });
 
-/** upstream DesktopBackendBootstrap (@caveman-app/protocol), the fields a local runtime needs. */
+/** T3's DesktopBackendBootstrap (@caveman-app/protocol), the fields a local runtime needs. */
 export const bootstrapEnvelope = (port: number, token: string, stateDir?: string, agentsKey?: string) => ({
   mode: "desktop" as const,
   noBrowser: true,

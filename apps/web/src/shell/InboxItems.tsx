@@ -1,4 +1,4 @@
-// A chat's inbox actions in its row menu: pin, done, snooze and read (upstream thread action menu,
+// A chat's inbox actions in its row menu: pin, done, snooze and read (T3 Code's thread action menu,
 // threadActionMenu.logic.ts @ 13aa882c22). The runtime keeps the state on the chat's thread; the row
 // moves at once (RuntimeContextValue.inbox) and a refusal is said aloud.
 
@@ -71,7 +71,7 @@ export function InboxItems({ workspace, onCustomSnooze }: { workspace: Workspace
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-/** Snooze until a date and time the person picks, in their own time zone (upstream CustomSnoozeDialog). */
+/** Snooze until a date and time the person picks, in their own time zone (T3's CustomSnoozeDialog). */
 export function CustomSnoozeDialog({ workspace, open, onOpenChange }: { workspace: WorkspaceView; open: boolean; onOpenChange: (open: boolean) => void }) {
   const inbox = useInbox();
   const [date, setDate] = useState(() => tomorrowDate());

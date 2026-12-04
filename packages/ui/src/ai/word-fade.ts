@@ -1,5 +1,5 @@
 // Streamed words, let out at the stream's pace and faded in one by one.
-// using compact styling.
+// Ported from MonoCode (hardbeat920/monocode, MIT, src/features/sessions/ui/wordFade.tsx @ 26465c6).
 // A provider sends text in uneven bursts: thirty characters, a pause, two hundred, a pause. Shown as it
 // arrives, the reply lurches. Here the reveal runs a little behind the wire and closes on what has arrived
 // with an exponential catch-up, never slower than a floor speed, stopping only at whole words; each word

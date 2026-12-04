@@ -1,4 +1,4 @@
-// ), packages/source-control-github/src/server/GitHubPullRequestProvider.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/source-control-github/src/server/GitHubPullRequestProvider.ts @ ab3a3cd1.
 import { SourceControlProviderKind } from "@caveman-app/protocol";
 import { removeAgentCredits } from "@caveman-app/source-control-core/server/mergeMessage";
 import * as Effect from "effect/Effect";

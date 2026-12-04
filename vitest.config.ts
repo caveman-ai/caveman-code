@@ -1,4 +1,4 @@
-// ), vite.config.ts (test block) @ ab3a3cd1.
+// Ported from T3 Code (MIT), vite.config.ts (test block) @ ab3a3cd1.
 import { defineConfig } from "vitest/config";
 import * as NodeFS from "node:fs";
 import * as NodeOS from "node:os";

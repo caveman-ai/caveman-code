@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/QueuedRunOrder.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/QueuedRunOrder.ts @ ab3a3cd1.
 import type { OrchestrationV2Run, OrchestrationV2ThreadProjection } from "@caveman-app/protocol";
 
 export function isAutomaticCompletionRun(

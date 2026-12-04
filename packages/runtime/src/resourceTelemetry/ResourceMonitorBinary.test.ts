@@ -1,4 +1,4 @@
-// ), apps/server/src/resourceTelemetry/ResourceMonitorBinary.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/resourceTelemetry/ResourceMonitorBinary.test.ts @ ab3a3cd1.
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as HostProcess from "@caveman-app/shared/HostProcess";
 import { afterEach, assert, describe, expect, it, vi } from "@effect/vitest";

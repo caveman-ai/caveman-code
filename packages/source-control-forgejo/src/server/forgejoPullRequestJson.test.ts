@@ -1,4 +1,4 @@
-// ), packages/source-control-forgejo/src/server/forgejoPullRequestJson.test.ts @ c3cfb5e1e3 (forgejoReview only).
+// Ported from T3 Code (MIT), packages/source-control-forgejo/src/server/forgejoPullRequestJson.test.ts @ c3cfb5e1e3 (forgejoReview only).
 import { assert, describe, it } from "@effect/vitest";
 import * as Schema from "effect/Schema";
 

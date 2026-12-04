@@ -1,4 +1,4 @@
-// ), packages/shared/src/changeRequestUrl.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/changeRequestUrl.ts @ ab3a3cd1.
 import type { RepositoryIdentity, ThreadLinkedPullRequest } from "@caveman-app/protocol";
 import { canonicalRepositoryKey } from "./sourceControl.ts";
 

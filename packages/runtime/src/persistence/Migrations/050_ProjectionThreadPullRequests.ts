@@ -1,4 +1,4 @@
-// ), apps/server/src/persistence/Migrations/050_ProjectionThreadPullRequests.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/persistence/Migrations/050_ProjectionThreadPullRequests.ts @ ab3a3cd1.
 import { legacyThreadPullRequestKey } from "@caveman-app/shared/threadPullRequests";
 import * as Effect from "effect/Effect";
 import * as SqlClient from "effect/sql/SqlClient";

@@ -1,4 +1,4 @@
-// ), packages/provider-pi/src/server/mcpExtensionSource.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-pi/src/server/mcpExtensionSource.ts @ 13aa882c22.
 /**
  * Do not import t3code modules from the string body. The Pi process resolves
  * `@earendil-works/pi-coding-agent` and `typebox` from the user's pi install.

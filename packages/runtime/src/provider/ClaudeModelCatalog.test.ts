@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/ClaudeModelCatalog.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/provider/ClaudeModelCatalog.test.ts @ ab3a3cd1.
 import { afterEach, assert, describe, it } from "@effect/vitest";
 import { ProviderDriverKind, ProviderInstanceId } from "@caveman-app/protocol";
 import { setModelsDevFacts } from "@caveman-app/engine-core/server/modelsDev";

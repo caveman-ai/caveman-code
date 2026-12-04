@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/ProviderOrchestrationAdapterInfrastructure.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/provider/ProviderOrchestrationAdapterInfrastructure.ts @ ab3a3cd1.
 import * as Layer from "effect/Layer";
 
 import * as ClaudeAdapterV2 from "../orchestration-v2/Adapters/ClaudeAdapterV2.ts";

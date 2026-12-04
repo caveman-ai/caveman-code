@@ -1,4 +1,4 @@
-// ), packages/provider-cursor/src/server/CursorKeychain.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-cursor/src/server/CursorKeychain.ts @ 13aa882c22.
 /**
  * macOS shows the access prompt on the server's own screen, which a remote client cannot answer, so
  * a read gives up after a timeout. The Keychain read stays in flight: the next read joins it

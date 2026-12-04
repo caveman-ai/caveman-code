@@ -1,4 +1,4 @@
-// ), apps/server/src/vcs/VcsDriver.ts @ ab3a3cd1; perf from 87ae8d5815.
+// Ported from T3 Code (MIT), apps/server/src/vcs/VcsDriver.ts @ ab3a3cd1; perf from 87ae8d5815.
 import * as Context from "effect/Context";
 import type * as Effect from "effect/Effect";
 

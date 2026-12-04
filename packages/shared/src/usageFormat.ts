@@ -1,4 +1,4 @@
-// ), packages/shared/src/usageFormat.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/usageFormat.ts @ ab3a3cd1.
 // @effect-diagnostics globalDate:off -- Usage windows are calendar days in the viewer's zone, derived from wall-clock "now" via Intl.
 /**
  * Display formatting for the usage page.

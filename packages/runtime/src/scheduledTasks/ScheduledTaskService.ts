@@ -1,4 +1,4 @@
-// ), apps/server/src/scheduledTasks/ScheduledTaskService.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/scheduledTasks/ScheduledTaskService.ts @ ab3a3cd1.
 import {
   CommandId,
   MessageId,
@@ -353,7 +353,7 @@ function nextRunAt(task: ScheduleSource, from: DateTime.DateTime): string | null
 /**
  * Next run after an interrupted run. A one-time task counts from the run's start
  * (`lastRunAt`), so a manual run that began before its time does not use it up.
- * Ports upstream 4ac97be2b6 (#28104).
+ * Ports T3 Code 4ac97be2b6 (#28104).
  */
 function nextRunAfterRun(
   task: ScheduleSource & Pick<ScheduledTask, "lastRunAt">,

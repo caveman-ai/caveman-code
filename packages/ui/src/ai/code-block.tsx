@@ -1,6 +1,6 @@
 // Adapted from shadcn/ui Code Block (registry/base-nova/ui/code-block.tsx,
 // MIT, 2026-10 AI Elements): code, logs and diffs. Tailwind 3.4 + deck tokens
-// (STYLE.md section 11), drawn using compact styling: one tinted shell (ink at 3.5%, a 10% hairline, 10px
+// (STYLE.md section 11), drawn like MonoCode's fences: one tinted shell (ink at 3.5%, a 10% hairline, 10px
 // radius), mono 12px on a 20px line, line numbers at 30% ink, +/- lines tinted 7% in the diff inks with a
 // marker so the change never depends on colour. Highlighting: Shiki (highlight.ts), deck-token theme.
 import { cva, type VariantProps } from "class-variance-authority";
@@ -223,7 +223,7 @@ export function CodeBlockLine({ className, variant = "default", children, ...pro
 
 /**
  * A finished line keeps its tokens (useHighlightedCode tokenizes it once), so a block that grows a line at a time
- * re-renders only its last line, not every line above it (upstream HighlightedCodeLines).
+ * re-renders only its last line, not every line above it (T3's HighlightedCodeLines).
  */
 const StableLine = React.memo(CodeBlockLine);
 

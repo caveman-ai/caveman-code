@@ -1,4 +1,4 @@
-// ), packages/provider-cursor/src/server/sdk.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-cursor/src/server/sdk.ts @ 13aa882c22.
 // @effect-diagnostics nodeBuiltinImport:off -- The SDK must load from disk beside its Webpack chunks.
 import * as NodeModule from "node:module";
 

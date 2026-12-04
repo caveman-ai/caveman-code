@@ -1,4 +1,4 @@
-// ), apps/server/src/preview/DesktopBrowserChannel.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/preview/DesktopBrowserChannel.test.ts @ ab3a3cd1.
 // @effect-diagnostics nodeBuiltinImport:off - Exercises the real inherited descriptor lifecycle in a subprocess.
 import * as NodeChildProcess from "node:child_process";
 import * as NodeURL from "node:url";

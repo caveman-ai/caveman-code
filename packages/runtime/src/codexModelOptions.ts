@@ -1,4 +1,4 @@
-// ), apps/server/src/codexModelOptions.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/codexModelOptions.ts @ ab3a3cd1.
 import type { ModelSelection } from "@caveman-app/protocol";
 import {
   getModelSelectionBooleanOptionValue,

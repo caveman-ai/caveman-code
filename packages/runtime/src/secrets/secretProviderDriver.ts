@@ -1,11 +1,11 @@
-// ), packages/secret-provider-core/src/shared/definition.ts and
+// Ported from T3 Code (MIT), packages/secret-provider-core/src/shared/definition.ts and
 // packages/secret-provider-core/src/server/driver.ts @ 97e35bcf23 (#27115). T3 keeps these in a
 // package of their own; here they live with the runtime's other secrets machinery.
 /**
  * One kind of secret provider (1Password): what clients and the runtime both need to know about
  * it, and the driver that reads the secrets its references name.
  *
- * Unlike upstream driver, a read says why a reference could not be read (`SecretReadFailure`), so
+ * Unlike T3's driver, a read says why a reference could not be read (`SecretReadFailure`), so
  * Settings can tell a locked vault from a missing item without ever seeing the value.
  *
  * @module secrets/secretProviderDriver

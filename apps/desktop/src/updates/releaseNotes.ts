@@ -1,4 +1,4 @@
-// ), apps/desktop/src/updates/releaseNotes.ts @ 67eebaca23.
+// Ported from T3 Code (MIT), apps/desktop/src/updates/releaseNotes.ts @ 67eebaca23.
 // The offered build's notes from its feed (`releaseNotes` in latest-mac.yml / latest.yml, which package.mjs writes
 // from CAVEMAN_RELEASE_NOTES_FILE): a short list for Settings > General. Nightly notes are its commit subjects
 // (scripts/release-notes.mjs nightly); a stable release's full notes are in What's new. Dropped from T3: GitHub's

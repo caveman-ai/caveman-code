@@ -1,4 +1,4 @@
-// ), packages/source-control-bitbucket/src/server/BitbucketPullRequestProvider.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/source-control-bitbucket/src/server/BitbucketPullRequestProvider.ts @ 13aa882c22.
 import { SourceControlProviderKind } from "@caveman-app/protocol";
 import * as Effect from "effect/Effect";
 import type { PullRequestCapabilities, PullRequestViewerPermissions } from "@caveman-app/protocol";

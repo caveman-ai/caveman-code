@@ -1,4 +1,4 @@
-// ), apps/server/src/mcpApps/McpAppSnapshot.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/mcpApps/McpAppSnapshot.ts @ ab3a3cd1.
 import type { ThreadId } from "@caveman-app/protocol";
 import {
   injectMcpAppCsp,

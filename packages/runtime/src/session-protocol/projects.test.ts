@@ -1,4 +1,4 @@
-// project.* on upstream project event log: a project per repository top level,
+// project.* on T3's project event log: a project per repository top level,
 // added by project.create or workspace.create, removed only once its
 // workspaces are archived, and brought back by re-adding or restoring. Each
 // workspace's thread lives in the same project as its record.
@@ -67,7 +67,7 @@ const threadProject = (dbPath: string, w: Pick<Workspace, "id">) => {
   }
 };
 
-/** upstream own project service (its HTTP, MCP and CLI path) on a runtime's database while that runtime is stopped. */
+/** T3's own project service (its HTTP, MCP and CLI path) on a runtime's database while that runtime is stopped. */
 const withT3Projects = <A>(dbConfig: ServerConfig.ServerConfig["Service"], use: (projects: ProjectService.ProjectService["Service"]) => Effect.Effect<A, unknown>) =>
   Effect.runPromise(
     Effect.gen(function* () {
@@ -403,7 +403,7 @@ test("an archived workspace comes back only through restore, which brings back i
     reason: "invalid_state",
     message: "the workspace is archived; restore it first",
   });
- // upstream thread commands still run while its project is removed (restore re-points the thread first).
+  // T3's thread commands still run while its project is removed (restore re-points the thread first).
   const restored = await client.call("workspace.restore", { request_id: "e5", workspace_id: w.id });
   expect(restored).toMatchObject({ status: "idle", project_id: w.project_id });
   expect((await listed()).find((p) => p.id === w.project_id)).toMatchObject({ name: "Sea" });

@@ -12,7 +12,7 @@
 //   the client is too far behind to catch up frame by frame: the writer closes the connection, and the
 //   client reconnects, re-attaches each session from the last cursor it has, and re-attaches its
 //   terminals, as after any drop.
-// This is upstream idea for its own transport (3284143b45 bounded terminal output for slow clients,
+// This is T3 Code's idea for its own transport (3284143b45 bounded terminal output for slow clients,
 // 94827737ea coalesced queued shell updates), applied to ours.
 import * as Effect from "effect/Effect";
 

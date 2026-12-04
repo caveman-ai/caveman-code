@@ -1,4 +1,4 @@
-// ), packages/provider-cursor/src/server/CursorAccountReader.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-cursor/src/server/CursorAccountReader.ts @ 13aa882c22.
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
 import * as Effect from "effect/Effect";

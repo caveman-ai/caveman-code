@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/IdleCompactionService.ts @ d13fc84670.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/IdleCompactionService.ts @ d13fc84670.
 import {
   CommandId,
   MessageId,

@@ -6,7 +6,7 @@
 // Mail for a chat here is untrusted input: it runs only when it verifies against this Mac's own enrollment (its
 // organization and person), its agents key is one a Mac this Mac trusts vouched for (after a fresh read of the log), it
 // is in date and new (by signer and message id), and the receiving chat's modes are no broader than the sender's (an
-// answer to an ask this chat sent, once, excepted: upstream rule); then it queues as the chat's next turn, wrapped as
+// answer to an ask this chat sent, once, excepted: T3's rule); then it queues as the chat's next turn, wrapped as
 // another agent's message (never an answer to a pending ask, never a steer), and taints the chat's memory. Anything else
 // starts nothing and leaves a note without the body (one an hour per chat; the rest are logged). Mail whose sending Mac
 // stops counting here after it queued (removed on this Mac or another of the person's) never starts: it leaves the
@@ -56,7 +56,7 @@ export class MacMailError extends Schema.TaggedError<MacMailError>()("MacMailErr
   code: Schema.optional(Schema.String),
 }) {}
 
-/** The modes a chat runs with (upstream runtime and interaction modes): a mail's limits, a receiving chat's own. */
+/** The modes a chat runs with (T3's runtime and interaction modes): a mail's limits, a receiving chat's own. */
 export interface MailModes {
   readonly runtimeMode: string;
   readonly interactionMode: string;
@@ -620,7 +620,7 @@ export const makeMacMailRoute = (deps: MacMailRouteDeps) =>
             : (yield* sql<{ message_id: string }>`SELECT message_id FROM caveman_sp_mac_mail_sent WHERE message_id = ${mail.in_reply_to} AND session_id = ${record.session.id}
                 AND to_workspace_id = ${mail.from_workspace_id} AND answered = 0 AND at > ${Date.now() - SENT_FOR_MS}`.pipe(Effect.orDie))[0];
         const modes = yield* deps.modesOf(record);
- // upstream thread_send rule: nothing another chat wrote reaches broader modes than that chat's. Mail into a broader
+        // T3's thread_send rule: nothing another chat wrote reaches broader modes than that chat's. Mail into a broader
         // chat is refused; the answer to an ask it sent is not lost: the asker learns it is there, without its words.
         const broader = modes === undefined || broaderThan(modes, limits);
         if (modes === undefined || (broader && asked === undefined)) {

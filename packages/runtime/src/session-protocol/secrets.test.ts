@@ -279,7 +279,7 @@ test("an agent's request_secret is an ask.user of kind secret, resolved without 
 
 // ------------------------------------------------------------- the runtime
 
-/** upstream terminal manager stand-in: records each open's env and plays output the test writes. */
+/** T3's terminal manager stand-in: records each open's env and plays output the test writes. */
 const terminal = {
   opened: [] as Array<{ terminalId: string; threadId: string; env: Record<string, string> | undefined }>,
   listeners: new Set<(event: never) => Effect.Effect<void>>(),

@@ -1,4 +1,4 @@
-// ), apps/server/src/process/externalLauncher.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/process/externalLauncher.ts @ ab3a3cd1.
 /**
  * ExternalLauncher - external application launch service interface.
  *

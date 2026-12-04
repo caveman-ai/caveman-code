@@ -1,4 +1,4 @@
-// ), apps/server/src/serverRuntimeStartup.ts @ ab3a3cd1; perf from 8678a80c2f.
+// Ported from T3 Code (MIT), apps/server/src/serverRuntimeStartup.ts @ ab3a3cd1; perf from 8678a80c2f.
 import {
   CommandId,
   DEFAULT_MODEL,

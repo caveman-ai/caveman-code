@@ -1,4 +1,4 @@
-// Line comments on the Changes tab (Claude Desktop's review comments, upstream): click a line, say what to change,
+// Line comments on the Changes tab (Claude Desktop's review comments, T3 Code's): click a line, say what to change,
 // and the comments go to the chat's box as one message the person sends. Nothing new in the protocol: the agent reads
 // them as an ordinary message.
 

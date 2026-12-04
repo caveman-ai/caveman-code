@@ -1,4 +1,4 @@
-// ), packages/provider-opencode/src/server/v2/OpenCode2Server.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-opencode/src/server/v2/OpenCode2Server.ts @ 13aa882c22.
 /**
  * A 2.x server serves every location from one process, so an instance shares
  * one server across all of its threads and directories.

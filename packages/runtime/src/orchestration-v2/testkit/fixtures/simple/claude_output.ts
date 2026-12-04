@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/testkit/fixtures/simple/claude_output.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/testkit/fixtures/simple/claude_output.ts @ ab3a3cd1.
 import type { ProviderReplayTranscript } from "@caveman-app/protocol";
 
 import type { OrchestratorV2ScenarioResult } from "../../OrchestratorScenario.ts";

@@ -1,4 +1,4 @@
-// ), packages/effect-codex-app-server/test/examples/codex-app-server-probe.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/effect-codex-app-server/test/examples/codex-app-server-probe.ts @ ab3a3cd1.
 import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";

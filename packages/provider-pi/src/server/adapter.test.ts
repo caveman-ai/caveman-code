@@ -1,4 +1,4 @@
-// ), packages/provider-pi/src/server/adapter.test.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-pi/src/server/adapter.test.ts @ 13aa882c22.
 import { assert, describe, it } from "@effect/vitest";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import {
@@ -3389,7 +3389,7 @@ describe("PiAdapterV2", () => {
         leafId: "a3",
       };
 
- // The adopted wake precedes upstream first turn; its steer must be discarded with it.
+      // The adopted wake precedes T3's first turn; its steer must be discarded with it.
       fake.queueEntries(entries);
       yield* rollBackToStart(150);
       assert.deepEqual(forkedEntries(), ["u2"]);

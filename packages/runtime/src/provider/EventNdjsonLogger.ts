@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/EventNdjsonLogger.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/provider/EventNdjsonLogger.ts @ ab3a3cd1.
 // @effect-diagnostics nodeBuiltinImport:off
 /**
  * Best-effort provider event logging with one shared writer per thread.

@@ -1,4 +1,4 @@
-// ), apps/web/src/hooks/useStableCallback.ts @ 7e850a03c2
+// Ported from T3 Code (MIT), apps/web/src/hooks/useStableCallback.ts @ 7e850a03c2
 import { useInsertionEffect, useRef, useState } from "react";
 
 /**

@@ -1,4 +1,4 @@
-// ), packages/provider-cursor/src/server/auth.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-cursor/src/server/auth.ts @ 13aa882c22.
 import type { SdkCredentialStore, SdkLoginOptions, SdkLoginResult } from "@cursor/sdk";
 import {
   ProviderSetupError,

@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/workflowAgentTranscript.ts @ 91f8c35dee.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/workflowAgentTranscript.ts @ 91f8c35dee.
 // @effect-diagnostics nodeBuiltinImport:off
 /**
  * A workflow member never becomes a provider task and the CLI forwards none of

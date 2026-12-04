@@ -1,4 +1,4 @@
-// ), packages/shared/src/themePalettes.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/themePalettes.ts @ ab3a3cd1.
 export const BUILT_IN_THEME_IDS = ["t3-chat", "grove", "ocean", "ember", "iris"] as const;
 
 /** The standard Caveman Code palette, kept separate from the optional built-in theme library. */

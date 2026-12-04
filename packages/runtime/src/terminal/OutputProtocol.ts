@@ -1,4 +1,4 @@
-// ), apps/server/src/terminal/OutputProtocol.ts @ ab3a3cd1; terminalOutputStream from
+// Ported from T3 Code (MIT), apps/server/src/terminal/OutputProtocol.ts @ ab3a3cd1; terminalOutputStream from
 // 3284143b45 (#18429).
 import {
   type TerminalAttachStreamEvent,

@@ -1,4 +1,4 @@
-// ), packages/provider-core/src/server/instanceEnvironment.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/provider-core/src/server/instanceEnvironment.test.ts @ ab3a3cd1.
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";

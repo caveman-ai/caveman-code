@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/ProviderCredentialStore.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/provider/ProviderCredentialStore.test.ts @ ab3a3cd1.
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import { assert, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";

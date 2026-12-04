@@ -1,4 +1,4 @@
-// ), apps/server/src/htmlRender/headlessChrome.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/htmlRender/headlessChrome.ts @ ab3a3cd1.
 import type { ThemeAppearance } from "@caveman-app/shared/themePalettes";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -338,7 +338,7 @@ const launchBrowser = Effect.fnUntraced(function* (input: {
         return fulfillPage(sessionId, paused.requestId, body);
       }
       // A frame inside the page may show another site; Local Network Access
- // still covers it. The main frame and upstream own origin serve nothing else.
+      // still covers it. The main frame and T3's own origin serve nothing else.
       const otherSiteFrame =
         paused.resourceType === "Document" &&
         paused.frameId !== page.mainFrameId &&
@@ -504,7 +504,7 @@ const launchBrowser = Effect.fnUntraced(function* (input: {
       Ignored,
       sessionId,
     );
- // Pauses upstream own origin, to serve the page, and every document, to keep
+    // Pauses T3's own origin, to serve the page, and every document, to keep
     // the main frame on it.
     yield* send(
       "Fetch.enable",

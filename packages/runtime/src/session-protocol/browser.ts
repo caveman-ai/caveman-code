@@ -1,4 +1,4 @@
-// Session Protocol browser.* on upstream server browser (preview/ServerBrowser):
+// Session Protocol browser.* on T3's server browser (preview/ServerBrowser):
 // one headless tab per workspace (a T3 preview session on the workspace's
 // thread: the one the agent last asked to show, else the newest), one viewer
 // per connection and workspace. Frames, control and the agent's cursor come
@@ -7,7 +7,7 @@
 // (browser.state with reveal) and viewers follow it to that tab; while the
 // agent keeps using its browser, every connection hears that too (browser.state
 // with active, at most every few seconds per workspace). Navigating
-// or taking control acts as the user, which upstream SessionControl puts ahead of
+// or taking control acts as the user, which T3's SessionControl puts ahead of
 // the agent until control is handed back or the connection drops. A page's
 // dialog rides on browser.state, and the person holding control answers it
 // with browser.input. When the watched tab closes (the agent's preview_close, the
@@ -32,7 +32,7 @@ import type { WorkspaceRecord } from "./store.ts";
 type Controller = "agent" | "user" | "none";
 type Dialog = NonNullable<NotificationParams<"browser.state">["dialog"]>;
 const DIALOG_TYPES = ["alert", "confirm", "prompt", "beforeunload"] as const;
-/** upstream page dialog as browser.state carries it; Chromium has no other kinds. */
+/** T3's page dialog as browser.state carries it; Chromium has no other kinds. */
 const toDialog = (dialog: { readonly type: string; readonly message: string; readonly defaultValue: string }): Dialog => ({
   type: DIALOG_TYPES.find((type) => type === dialog.type) ?? "alert",
   message: dialog.message,
@@ -599,7 +599,7 @@ const normalized = (url: string) =>
     catch: () => new ProtocolError({ reason: "invalid_params", message: `not a web address: ${url}` }),
   });
 
-/** Caveman Code's words for a launch failure (upstream own text names T3); upstream detail goes to the log. */
+/** Caveman Code's words for a launch failure (T3's own text names T3); T3's detail goes to the log. */
 const launchFailure = (error: ServerBrowser.ServerBrowserLaunchError, doing: string) => {
   const tag = (error.cause as { readonly _tag?: unknown } | undefined)?._tag;
   const installing = tag === "PreviewBrowserInstallingError";
@@ -613,7 +613,7 @@ const launchFailure = (error: ServerBrowser.ServerBrowserLaunchError, doing: str
   );
 };
 
-/** A Session Protocol input event as upstream viewer message; frames are reported in CSS pixels, so coordinates pass through. */
+/** A Session Protocol input event as T3's viewer message; frames are reported in CSS pixels, so coordinates pass through. */
 const toViewerInput = (event: Params<"browser.input">["events"][number]): Record<string, unknown> => {
   switch (event.type) {
     case "pointer": {

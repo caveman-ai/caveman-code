@@ -694,7 +694,7 @@ export function RuntimeProvider({ children }: { children: ReactNode }) {
       localStorage.setItem(SEEN_KEY, JSON.stringify(next));
       return next;
     });
- // The runtime's mark is the one every client reads (upstream thread.visit); the local one carries a runtime without it.
+    // The runtime's mark is the one every client reads (T3's thread.visit); the local one carries a runtime without it.
     const visited = w.inbox?.visited_at;
     if (!inboxSupported.current || seenSent.current.get(id) === w.updated_at || (visited && Date.parse(visited) >= Date.parse(w.updated_at))) return;
     seenSent.current.set(id, w.updated_at);

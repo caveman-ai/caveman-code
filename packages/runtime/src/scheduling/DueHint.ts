@@ -1,4 +1,4 @@
-// ), apps/server/src/scheduling/DueHint.ts @ 9b1d351ba0.
+// Ported from T3 Code (MIT), apps/server/src/scheduling/DueHint.ts @ 9b1d351ba0.
 import * as Effect from "effect/Effect";
 
 // Backstop for a write path that forgets to invalidate; the tick still runs every few seconds.

@@ -264,7 +264,7 @@ const STATES: ReadonlyArray<{ label: string; running: boolean; items: () => Read
       },
     ],
   },
- // A question whose options show what each looks like (Claude's previews, upstream #21932): the pointed-at one's below.
+  // A question whose options show what each looks like (Claude's previews, T3's #21932): the pointed-at one's below.
   {
     label: "Question with previews",
     running: true,

@@ -1,4 +1,4 @@
-// ), packages/provider-opencode/src/server/providerErrorMessage.ts @ 9f018954d0.
+// Ported from T3 Code (MIT), packages/provider-opencode/src/server/providerErrorMessage.ts @ 9f018954d0.
 /** OpenCode stores `<none>` when it cannot read the provider body. */
 export function readableProviderErrorMessage(
   message?: string,

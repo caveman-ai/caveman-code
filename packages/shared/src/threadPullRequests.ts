@@ -1,4 +1,4 @@
-// ), packages/shared/src/threadPullRequests.ts @ ab3a3cd1; perf from 9c161462c9.
+// Ported from T3 Code (MIT), packages/shared/src/threadPullRequests.ts @ ab3a3cd1; perf from 9c161462c9.
 import type {
   OrchestrationV2AppThread,
   RepositoryIdentity,

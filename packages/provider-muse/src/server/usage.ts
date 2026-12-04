@@ -1,4 +1,4 @@
-// ), packages/provider-muse/src/server/usage.ts @ c893353618.
+// Ported from T3 Code (MIT), packages/provider-muse/src/server/usage.ts @ c893353618.
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Path from "effect/Path";

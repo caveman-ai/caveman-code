@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/ThreadLaunchService.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/ThreadLaunchService.test.ts @ ab3a3cd1.
 import * as DocumentText from "../provider/DocumentText.ts";
 import * as Scheduler from "../scheduling/Scheduler.ts";
 import * as WorktreeSetupTracker from "../project/WorktreeSetupTracker.ts";

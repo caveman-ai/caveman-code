@@ -1,4 +1,4 @@
-// ), packages/provider-core/src/server/threadTitleContext.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/provider-core/src/server/threadTitleContext.ts @ ab3a3cd1.
 import type { ChatAttachment } from "@caveman-app/protocol";
 import { assistantCitationsToPlainText } from "@caveman-app/shared/assistantCitations";
 

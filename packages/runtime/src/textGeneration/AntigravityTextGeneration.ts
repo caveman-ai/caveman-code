@@ -1,4 +1,4 @@
-// ), apps/server/src/textGeneration/AntigravityTextGeneration.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), apps/server/src/textGeneration/AntigravityTextGeneration.ts @ 13aa882c22.
 import { ProviderSetupError, TextGenerationError } from "@caveman-app/protocol";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";

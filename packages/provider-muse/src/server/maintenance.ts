@@ -1,4 +1,4 @@
-// ), packages/provider-muse/src/server/maintenance.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-muse/src/server/maintenance.ts @ 13aa882c22.
 import { ProviderDriverKind, type ServerProvider } from "@caveman-app/protocol";
 import { compareSemverVersions } from "@caveman-app/shared/semver";
 import * as Effect from "effect/Effect";

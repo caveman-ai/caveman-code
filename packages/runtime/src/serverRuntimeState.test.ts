@@ -1,4 +1,4 @@
-// ), apps/server/src/serverRuntimeState.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/serverRuntimeState.test.ts @ ab3a3cd1.
 // @effect-diagnostics nodeBuiltinImport:off - Injects a real file replacement during the native SQLite transaction.
 import * as NodeFS from "node:fs";
 import * as NodeSqlite from "node:sqlite";

@@ -1,4 +1,4 @@
-// ), packages/provider-opencode/src/server/probeResponses.fixture.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-opencode/src/server/probeResponses.fixture.ts @ 13aa882c22.
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";

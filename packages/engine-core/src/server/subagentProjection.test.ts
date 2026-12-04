@@ -1,4 +1,4 @@
-// ), packages/provider-core/src/server/subagentProjection.test.ts @ 86b7dc6bfa.
+// Ported from T3 Code (MIT), packages/provider-core/src/server/subagentProjection.test.ts @ 86b7dc6bfa.
 import { describe, expect, it } from "vitest";
 
 import { subagentThreadTitle } from "./subagentProjection.ts";

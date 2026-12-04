@@ -1,4 +1,4 @@
-// ), apps/server/src/preview/SessionControl.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/preview/SessionControl.test.ts @ ab3a3cd1.
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { BrowserControlInterrupted, SessionControl } from "./SessionControl.ts";

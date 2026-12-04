@@ -1,4 +1,4 @@
-// ), packages/source-control-core/src/server/driver.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/source-control-core/src/server/driver.ts @ ab3a3cd1.
 /**
  * SourceControlDriver — what a source control provider package hands the server.
  *

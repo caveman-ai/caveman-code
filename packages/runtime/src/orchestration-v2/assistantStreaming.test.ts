@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/assistantStreaming.test.ts @ ab3a3cd1; live mode is ours.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/assistantStreaming.test.ts @ ab3a3cd1; live mode is ours.
 import { describe, expect, it } from "vitest";
 import { MessageId, NodeId, ProviderDriverKind, ThreadId, TurnItemId } from "@caveman-app/protocol";
 import * as DateTime from "effect/DateTime";

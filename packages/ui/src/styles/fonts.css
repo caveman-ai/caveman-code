@@ -1,6 +1,5 @@
-/* The app reads in the system's own faces, using compact styling
-   "just look terrible" next to it): SF Pro and SF Mono on a Mac, Segoe UI and Cascadia on Windows, nothing to
-   download. JetBrains Mono stays bundled for Settings > Appearance > Code font. */
+/* The app reads in the system's own faces, as MonoCode does: SF Pro and SF Mono on a Mac, Segoe UI and
+   Cascadia on Windows, nothing to download. JetBrains Mono stays bundled for Settings > Appearance > Code font. */
 @import "@fontsource-variable/jetbrains-mono";
 
 :root {

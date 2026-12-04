@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/Orchestrator.migration.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/Orchestrator.migration.test.ts @ ab3a3cd1.
 import { assert, it } from "@effect/vitest";
 import * as Schema from "effect/Schema";
 import { ContextHandoffId, OrchestrationV2Command, ThreadId } from "@caveman-app/protocol";

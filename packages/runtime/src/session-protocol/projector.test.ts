@@ -997,7 +997,7 @@ test("a Codex patch over several files names every file, a move's old path too; 
   const ctx = { at: "2026-10-28T00:00:00.000Z", displayText: () => undefined };
   const project = (payload: object) => projectEvent(state, { type: "turn-item.updated", payload } as unknown as OrchestrationV2DomainEvent, ctx).events;
   projectEvent(state, { type: "run.updated", payload: { id: "r1", status: "running", modelSelection: { model: "m" }, providerInstanceId: "codex", rootNodeId: null } } as unknown as OrchestrationV2DomainEvent, ctx);
- // CodexAdapterV2's turn item for one patch (upstream #22541): the title is the first change's path.
+  // CodexAdapterV2's turn item for one patch (T3's #22541): the title is the first change's path.
   const changes = [
     { operation: "update", path: "/w/d.ts", oldPath: "/w/c.ts" },
     { operation: "delete", path: "/w/e.ts" },
@@ -1040,7 +1040,7 @@ test("an approval whose engine takes a note says so; a question's options carry 
   event("run.updated", { id: "r1", status: "running", modelSelection: { model: "m" }, providerInstanceId: "claudeAgent", rootNodeId: null });
   const request = (id: string, capability: object, status = "pending") => ({ id, nodeId: `node:${id}`, kind: "command", status, responseCapability: capability, createdAt: ctx.at, resolvedAt: null });
   const approval = (requestId: string) => ({ type: "approval_request", id: `approval:${requestId}`, runId: "r1", parentItemId: null, status: "waiting", requestId, requestKind: "command", prompt: "Run rm -rf build" });
- // Claude's live request supports feedback (upstream #23657); it comes just before its turn item, as ClaudeAdapterV2 emits them.
+  // Claude's live request supports feedback (T3's #23657); it comes just before its turn item, as ClaudeAdapterV2 emits them.
   expect(event("runtime-request.updated", request("req-1", { type: "live", providerSessionId: "ps1", supportsFeedback: true }))).toEqual([]);
   expect(event("turn-item.updated", approval("req-1"))).toMatchObject([{ type: "ask.user", payload: { kind: "approval", accepts_feedback: true } }]);
   // Codex's (no flag) and a request that can't be answered live take no note.
@@ -1054,7 +1054,7 @@ test("an approval whose engine takes a note says so; a question's options carry 
   ]);
   expect(state.feedback).toEqual({});
 
- // Claude's AskUserQuestion options keep their previews (upstream #21932); a blank one is not sent.
+  // Claude's AskUserQuestion options keep their previews (T3's #21932); a blank one is not sent.
   const [asked] = event("turn-item.updated", {
     type: "user_input_request",
     id: "question:q1",

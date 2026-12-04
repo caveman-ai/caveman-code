@@ -1,4 +1,4 @@
-// ), packages/source-control-github/src/server/gitHubConditionalChecks.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/source-control-github/src/server/gitHubConditionalChecks.test.ts @ ab3a3cd1.
 import { expect, it } from "@effect/vitest";
 import * as TestClock from "effect/testing/TestClock";
 import * as Effect from "effect/Effect";

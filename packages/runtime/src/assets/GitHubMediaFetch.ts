@@ -1,4 +1,4 @@
-// ), apps/server/src/assets/GitHubMediaFetch.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/assets/GitHubMediaFetch.ts @ ab3a3cd1.
 import * as Mime from "effect/http/Mime";
 import { githubMediaFileName } from "@caveman-app/shared/githubMedia";
 import * as Clock from "effect/Clock";

@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/ThreadFork.execution.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/ThreadFork.execution.test.ts @ ab3a3cd1.
 import { assert, it } from "@effect/vitest";
 import {
   CheckpointId,
@@ -209,7 +209,7 @@ it.effect("a persisted fork leaves PR watching with its parent until explicitly 
   }).pipe(Effect.provide(forkCases[0]!.layer)),
 );
 
-// upstream #28265: a fork reads the source's checkpoints only for a checkpoint source point, and never its transfers.
+// T3's #28265: a fork reads the source's checkpoints only for a checkpoint source point, and never its transfers.
 it.effect("forks from a checkpoint or a run without reading unused parent data", () =>
   Effect.gen(function* () {
     const orchestrator = yield* Orchestrator.OrchestratorV2;

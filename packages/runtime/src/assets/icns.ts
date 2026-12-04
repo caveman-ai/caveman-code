@@ -1,4 +1,4 @@
-// ), apps/server/src/assets/icns.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/assets/icns.ts @ ab3a3cd1.
 import { readImageDimensions } from "@caveman-app/shared/imageDimensions";
 
 const ICNS_HEADER_BYTES = 8;

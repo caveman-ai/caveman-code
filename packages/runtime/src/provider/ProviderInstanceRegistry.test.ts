@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/ProviderInstanceRegistry.test.ts @ ab3a3cd1; perf from 76ff0eb2a1, 6e45544850.
+// Ported from T3 Code (MIT), apps/server/src/provider/ProviderInstanceRegistry.test.ts @ ab3a3cd1; perf from 76ff0eb2a1, 6e45544850.
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
 import * as ServerEnvironment from "../environment/ServerEnvironment.ts";
 /**

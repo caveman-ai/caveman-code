@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/builtInProviderCatalog.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/provider/builtInProviderCatalog.ts @ ab3a3cd1.
 import type { ProviderDriverKind, ProviderInstanceId, ServerProvider } from "@caveman-app/protocol";
 import type * as Stream from "effect/Stream";
 import type { ManagedServerProvider } from "@caveman-app/engine-core/server/snapshot";

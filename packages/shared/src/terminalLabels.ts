@@ -1,4 +1,4 @@
-// ), packages/shared/src/terminalLabels.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/terminalLabels.ts @ ab3a3cd1.
 import type { TerminalSummary } from "@caveman-app/protocol";
 
 function terminalNumber(terminalId: string): string | undefined {

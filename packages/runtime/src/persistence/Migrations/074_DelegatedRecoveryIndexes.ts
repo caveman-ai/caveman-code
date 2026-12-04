@@ -1,4 +1,4 @@
-// ), apps/server/src/persistence/Migrations/079_DelegatedRecoveryIndexes.ts @ 96e887b6a8 (ours is 074).
+// Ported from T3 Code (MIT), apps/server/src/persistence/Migrations/079_DelegatedRecoveryIndexes.ts @ 96e887b6a8 (ours is 074).
 import * as Effect from "effect/Effect";
 import * as SqlClient from "effect/sql/SqlClient";
 

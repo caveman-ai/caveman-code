@@ -1,7 +1,7 @@
 // The board follows the pull requests of the chats the Chiefs started, so an item with a pull request never looks
 // stuck: merged moves it to done; closed without merging, failing checks or changes requested flag it as needing the
 // person (Board.pullRequest). It adds no host reads of its own: the runtime already keeps each chat's pull request
-// current (session-protocol/pullRequests.ts: upstream batched sync of linked pull requests, with its backoff, and the
+// current (session-protocol/pullRequests.ts: T3's batched sync of linked pull requests, with its backoff, and the
 // branch lookup), and publishes the workspace only when the pull request changed, so this hears only real changes.
 // A change that moves the item to done or needs_you, or makes a review item's pull request ready (Board.pullRequestNews),
 // is handed to the watcher (watch.ts), which wakes the Chief once for it with the rest of that quiet spell's changes,

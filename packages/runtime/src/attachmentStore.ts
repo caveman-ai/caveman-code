@@ -1,4 +1,4 @@
-// ), apps/server/src/attachmentStore.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/attachmentStore.ts @ ab3a3cd1.
 // @effect-diagnostics nodeBuiltinImport:off
 import * as NodeCrypto from "node:crypto";
 import * as NodeFS from "node:fs";

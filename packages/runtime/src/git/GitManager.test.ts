@@ -1,4 +1,4 @@
-// ), apps/server/src/git/GitManager.test.ts @ ab3a3cd1; perf from e2cc34f1e4.
+// Ported from T3 Code (MIT), apps/server/src/git/GitManager.test.ts @ ab3a3cd1; perf from e2cc34f1e4.
 import { SourceControlProviderKind } from "@caveman-app/protocol";
 // @effect-diagnostics nodeBuiltinImport:off
 import * as NodeFS from "node:fs";
@@ -1441,7 +1441,7 @@ it.layer(layerGitManagerTest)("GitManager", (it) => {
         );
         expect(reread?.number).toBe(236);
 
- // upstream own git actions end in invalidateStatus.
+        // T3's own git actions end in invalidateStatus.
         yield* runGit(repoDir, ["branch", "--set-upstream-to=origin/feature/moving-upstream"]);
         yield* manager.invalidateStatus(repoDir);
         expect((yield* lookup)?.number).toBe(235);

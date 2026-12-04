@@ -1,4 +1,4 @@
-// ), packages/source-control-gitlab/src/server/GitLabPullRequestProvider.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/source-control-gitlab/src/server/GitLabPullRequestProvider.ts @ 13aa882c22.
 import { SourceControlProviderKind } from "@caveman-app/protocol";
 import * as Cache from "effect/Cache";
 import * as Duration from "effect/Duration";

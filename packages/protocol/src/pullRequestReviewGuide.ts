@@ -1,4 +1,4 @@
-// ), packages/contracts/src/pullRequestReviewGuide.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/contracts/src/pullRequestReviewGuide.ts @ ab3a3cd1.
 import * as Schema from "effect/Schema";
 
 import { IsoDateTime, PositiveInt, ThreadId, TrimmedNonEmptyString } from "./baseSchemas.ts";

@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/SteeringCompletion.integration.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/SteeringCompletion.integration.test.ts @ ab3a3cd1.
 import { assert, it } from "@effect/vitest";
 import {
   CommandId,
@@ -78,7 +78,7 @@ it.effect.each(
         label: "steering without queued turns",
       })),
     )
- // A delegated task's question notice (upstream #29909): it steers like a delivery and keeps
+    // A delegated task's question notice (T3's #29909): it steers like a delivery and keeps
     // the person's next-turn selection.
     .concat([
       {

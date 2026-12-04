@@ -1,4 +1,4 @@
-// ), packages/provider-grok/src/server/usage.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-grok/src/server/usage.ts @ 13aa882c22.
 import type { UsageTokenTotals } from "@caveman-app/protocol";
 import * as Effect from "effect/Effect";
 import * as Path from "effect/Path";

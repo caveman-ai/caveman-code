@@ -1,4 +1,4 @@
-// ), packages/source-control-gitlab/src/server/gitLabAuthStatus.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/source-control-gitlab/src/server/gitLabAuthStatus.ts @ 13aa882c22.
 const HOST_LINE_PATTERN = /^(?:[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?|\[[a-f0-9:.]+\])(?::\d+)?$/iu;
 const LOGGED_IN_PATTERN = /Logged in to .+? as\s+([^\s(]+)/iu;
 

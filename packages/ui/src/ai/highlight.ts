@@ -122,7 +122,7 @@ const aliases: Record<string, Lang> = {
   pl: "perl", gql: "graphql", tf: "terraform", tfvars: "terraform", sol: "solidity", tex: "latex",
   vim: "viml", ps1: "powershell", cmd: "bat", svg: "xml", plist: "xml", properties: "ini", cfg: "ini",
   env: "dotenv", dockerfile: "docker", makefile: "make", justfile: "just",
- // Dialects with no grammar of their own read as their base language (upstream #25865); assembly by its usual names (#27899).
+  // Dialects with no grammar of their own read as their base language (T3's #25865); assembly by its usual names (#27899).
   luau: "lua", xsd: "xml", xsl: "xml", xslt: "xml", s: "asm", nasm: "asm", assembly: "asm",
 };
 

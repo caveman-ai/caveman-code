@@ -1,4 +1,4 @@
-// ), apps/server/src/auth/mcpOAuthHttp.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/auth/mcpOAuthHttp.ts @ ab3a3cd1.
 import {
   AuthMcpApprovalError,
   AuthMcpAuthorizationRequest,

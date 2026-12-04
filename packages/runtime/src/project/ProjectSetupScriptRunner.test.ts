@@ -1,4 +1,4 @@
-// ), apps/server/src/project/ProjectSetupScriptRunner.test.ts @ 5d5b6e025c.
+// Ported from T3 Code (MIT), apps/server/src/project/ProjectSetupScriptRunner.test.ts @ 5d5b6e025c.
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import { assert, describe, expect, it, vi } from "@effect/vitest";
 import {

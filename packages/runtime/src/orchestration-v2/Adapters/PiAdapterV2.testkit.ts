@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/Adapters/PiAdapterV2.testkit.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/Adapters/PiAdapterV2.testkit.ts @ 13aa882c22.
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import {
   ProviderReplayEntry,

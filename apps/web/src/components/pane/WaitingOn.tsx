@@ -46,7 +46,7 @@ export function WaitingOn({ agents, onOpen, noun = ["agent", "agents"] }: { agen
 }
 
 /**
- * What the strip says after its count (upstream #25299): one agent, its name and what it is doing; several, the one
+ * What the strip says after its count (T3 Code's #25299): one agent, its name and what it is doing; several, the one
  * whose step is newest and that step; none saying what it does, every name.
  */
 export function waitingLine(agents: ReadonlyArray<AtWork>): { readonly who: string; readonly activity: string | null } {

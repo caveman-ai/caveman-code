@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/testkit/ReplayRuntimeInstructions.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/testkit/ReplayRuntimeInstructions.ts @ ab3a3cd1.
 import type { ProviderDriverKind, ProviderReplayTranscript } from "@caveman-app/protocol";
 
 import { buildRuntimeInstructions } from "@caveman-app/engine-core/server/runtimeInstructions";

@@ -1,4 +1,4 @@
-// ), apps/server/src/persistence/OrchestrationEventStore.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/persistence/OrchestrationEventStore.test.ts @ ab3a3cd1.
 import * as NodeV8 from "node:v8";
 
 import {

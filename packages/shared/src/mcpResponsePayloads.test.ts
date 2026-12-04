@@ -1,4 +1,4 @@
-// ), packages/shared/src/mcpResponsePayloads.test.ts @ 76f29667c6.
+// Ported from T3 Code (MIT), packages/shared/src/mcpResponsePayloads.test.ts @ 76f29667c6.
 import { expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Stream from "effect/Stream";

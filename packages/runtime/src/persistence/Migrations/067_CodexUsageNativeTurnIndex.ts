@@ -1,4 +1,4 @@
-// ), apps/server/src/persistence/Migrations/065_CodexUsageNativeTurnIndex.ts @ f4e3f250c6.
+// Ported from T3 Code (MIT), apps/server/src/persistence/Migrations/065_CodexUsageNativeTurnIndex.ts @ f4e3f250c6.
 import * as Effect from "effect/Effect";
 import * as SqlClient from "effect/sql/SqlClient";
 

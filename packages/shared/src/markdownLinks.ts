@@ -1,4 +1,4 @@
-// ), packages/shared/src/markdownLinks.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/markdownLinks.ts @ ab3a3cd1.
 import { isWindowsAbsolutePath, stripSlashPrefixedWindowsDrive } from "./path.ts";
 import {
   type FilePathPosition,

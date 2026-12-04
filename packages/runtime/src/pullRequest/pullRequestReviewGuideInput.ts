@@ -1,4 +1,4 @@
-// ), apps/server/src/pullRequest/pullRequestReviewGuideInput.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/pullRequest/pullRequestReviewGuideInput.ts @ ab3a3cd1.
 import type { PullRequestActivity, PullRequestDetail } from "@caveman-app/protocol";
 import type { ReviewGuideGenerationInput } from "@caveman-app/engine-core/server/textGeneration";
 

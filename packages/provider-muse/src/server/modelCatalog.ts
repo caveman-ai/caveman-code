@@ -1,4 +1,4 @@
-// ), packages/provider-muse/src/server/modelCatalog.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-muse/src/server/modelCatalog.ts @ 13aa882c22.
 import type { SendUserTurnOptions } from "@muse-code/sdk";
 import { ModelCapabilities, ServerProviderModel } from "@caveman-app/protocol";
 import { MuseSettings } from "../settings.ts";

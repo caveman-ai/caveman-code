@@ -74,7 +74,7 @@
 /* A message just sent rises out of the composer (apps/web Transcript
  * usePromptRise); what follows it in the turn (its "working for" line, the first
  * steps, the answer) waits unseen, then fades up 10px into place: compact
- * prompt-turn-reveal (upstream, MIT, src/styles/index.css @
+ * prompt-turn-reveal (hardbeat920/monocode, MIT, src/styles/index.css @
  * 26465c6). "the Caveman needs to pop in smoothly as well".
  * Rows move; a sprite keeps its own held frames inside its row. */
 @keyframes prompt-turn-reveal {

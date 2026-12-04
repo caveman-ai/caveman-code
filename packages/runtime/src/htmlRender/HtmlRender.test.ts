@@ -1,4 +1,4 @@
-// ), apps/server/src/htmlRender/HtmlRender.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/htmlRender/HtmlRender.test.ts @ ab3a3cd1.
 // @effect-diagnostics nodeBuiltinImport:off - plain local servers stand in for LAN services.
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, expect, it } from "@effect/vitest";

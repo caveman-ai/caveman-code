@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/testkit/fixtures/claude_nested_subagent_model/input.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/testkit/fixtures/claude_nested_subagent_model/input.ts @ ab3a3cd1.
 import type { OrchestratorFixtureInput } from "../shared.ts";
 
 // The outer Agent call names a model; the inner one names none, so the nested

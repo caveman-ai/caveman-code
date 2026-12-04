@@ -1,4 +1,4 @@
-// ), apps/server/src/serverLifecycleEvents.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/serverLifecycleEvents.test.ts @ ab3a3cd1.
 import { EnvironmentId } from "@caveman-app/protocol";
 import { assert, it } from "@effect/vitest";
 import { assertTrue } from "@effect/vitest/utils";

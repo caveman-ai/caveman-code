@@ -1,4 +1,4 @@
-// ), apps/server/src/project/AgentSessionScanner.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/project/AgentSessionScanner.test.ts @ ab3a3cd1.
 // @effect-diagnostics nodeBuiltinImport:off - FIFO gates must be released with a synchronous
 // open on the main thread, because the Effect FileSystem queues behind the pinned libuv pool.
 import * as NodeServices from "@effect/platform-node/NodeServices";

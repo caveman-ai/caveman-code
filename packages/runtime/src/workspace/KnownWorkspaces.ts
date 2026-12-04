@@ -1,4 +1,4 @@
-// ), apps/server/src/workspace/KnownWorkspaces.ts @ 8e0d5e5e4d.
+// Ported from T3 Code (MIT), apps/server/src/workspace/KnownWorkspaces.ts @ 8e0d5e5e4d.
 /**
  * KnownWorkspaces - the folders a client-named cwd may act in: a runtime-managed
  * worktree folder, a registered project, or a thread's worktree. Clients send

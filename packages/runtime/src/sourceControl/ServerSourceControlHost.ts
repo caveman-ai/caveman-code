@@ -1,5 +1,5 @@
-// ), apps/server/src/sourceControl/ServerSourceControlHost.ts @ ab3a3cd1.
-// Ports upstream 81899ce04c (#27746): `getWithSecrets` reads a host's credential references.
+// Ported from T3 Code (MIT), apps/server/src/sourceControl/ServerSourceControlHost.ts @ ab3a3cd1.
+// Ports T3 Code 81899ce04c (#27746): `getWithSecrets` reads a host's credential references.
 /**
  * The server's implementation of `SourceControlHost.SourceControlHost`, the only server surface
  * source control provider packages may use.

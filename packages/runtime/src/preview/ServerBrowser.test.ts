@@ -1,4 +1,4 @@
-// ), apps/server/src/preview/ServerBrowser.test.ts @ ab3a3cd1; perf from a946febd67, 4a6cd8defa.
+// Ported from T3 Code (MIT), apps/server/src/preview/ServerBrowser.test.ts @ ab3a3cd1; perf from a946febd67, 4a6cd8defa.
 import * as NodeEvents from "node:events";
 import * as NodeFS from "node:fs";
 import * as NodeOS from "node:os";

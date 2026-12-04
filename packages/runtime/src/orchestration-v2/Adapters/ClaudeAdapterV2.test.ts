@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.test.ts @ ab3a3cd1.
 // @effect-diagnostics nodeBuiltinImport:off -- workflow fixtures use files and the fake Claude CLI uses Node streams
 import { execFileSync } from "node:child_process";
 import * as NodeEvents from "node:events";
@@ -4639,7 +4639,7 @@ describe("ClaudeAdapterV2 background wake turns", () => {
         getOpenedOptions: () => openedOptions,
         terminalEvents,
         hasPendingBackgroundWork,
- // upstream harness waits on a change signal; ours polls (same contract).
+        // T3's harness waits on a change signal; ours polls (same contract).
         until: (predicate: () => boolean) => awaitUntil(predicate, "the wake condition"),
         awaitTerminal: (count: number) =>
           awaitUntil(() => terminalEvents().length >= count, `${count} terminal events`),

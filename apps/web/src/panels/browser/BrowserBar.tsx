@@ -1,4 +1,4 @@
-// ), apps/web/src/components/preview/PreviewChromeRow.tsx @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/web/src/components/preview/PreviewChromeRow.tsx @ ab3a3cd1.
 // The browser's chrome: back, forward and reload in one pill, the address
 // field (the page's host and path at rest, the whole URL selected on focus,
 // Esc reverts), the surface's own buttons, the More menu, and a 2px progress

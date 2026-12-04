@@ -1,4 +1,4 @@
-// ), packages/provider-grok/src/server/usageLimits.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-grok/src/server/usageLimits.ts @ 13aa882c22.
 import type { ServerProviderUsageWindow } from "@caveman-app/protocol";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -96,7 +96,7 @@ export function grokUsageResponseToLimits(
 const readGrokCredential = Effect.fn("readGrokCredential")(function* (
   environment: NodeJS.ProcessEnv,
 ) {
- // upstream ACP adapter explicitly selects API-key auth when this variable is set.
+  // T3's ACP adapter explicitly selects API-key auth when this variable is set.
   if (environment.XAI_API_KEY?.trim()) return undefined;
   // Alternate auth deployments can select another scope or account from the same file.
   if (

@@ -1,4 +1,4 @@
-// ), apps/server/src/mcp/toolkits/worktree/registration.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/mcp/toolkits/worktree/registration.test.ts @ ab3a3cd1.
 import * as Orchestrator from "../../../orchestration-v2/Orchestrator.ts";
 import * as ProjectionStore from "../../../orchestration-v2/ProjectionStore.ts";
 import * as ServerConfig from "../../../config.ts";

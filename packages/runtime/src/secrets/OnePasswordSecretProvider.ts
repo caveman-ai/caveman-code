@@ -1,8 +1,8 @@
-// ), packages/secret-provider-onepassword/src/shared/definition.ts and
+// Ported from T3 Code (MIT), packages/secret-provider-onepassword/src/shared/definition.ts and
 // packages/secret-provider-onepassword/src/server/driver.ts @ 97e35bcf23 (#27115).
 /**
  * 1Password, through its `op` CLI: signed in either by the 1Password app on this computer
- * (`--account`, upstream way; an unlock may prompt with Touch ID) or, Caveman's addition, as a
+ * (`--account`, T3's way; an unlock may prompt with Touch ID) or, Caveman's addition, as a
  * service account whose token the runtime keeps sealed and hands `op` in its environment only
  * (OP_SERVICE_ACCOUNT_TOKEN), never on its command line.
  *

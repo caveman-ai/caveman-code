@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/antigravityRelease.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), apps/server/src/provider/antigravityRelease.ts @ 13aa882c22.
 // 1.4.2 through 1.4.4 write skills/system/run-workflow/SKILL.md into every session workspace.
 const ANTIGRAVITY_RELEASE_VERSION = "1.4.1";
 

@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/Drivers/ClaudeDriver.ts @ ab3a3cd1; perf from 76ff0eb2a1, 6e45544850.
+// Ported from T3 Code (MIT), apps/server/src/provider/Drivers/ClaudeDriver.ts @ ab3a3cd1; perf from 76ff0eb2a1, 6e45544850.
 /**
  * ClaudeDriver — `ProviderDriver` for the Claude Agent SDK runtime.
  *

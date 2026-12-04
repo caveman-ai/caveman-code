@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/threadHistoryPaging.ts @ ab3a3cd1; perf from b437ec1ab2.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/threadHistoryPaging.ts @ ab3a3cd1; perf from b437ec1ab2.
 import type {
   OrchestrationV2ProjectedTurnItem,
   OrchestrationV2ThreadProjection,

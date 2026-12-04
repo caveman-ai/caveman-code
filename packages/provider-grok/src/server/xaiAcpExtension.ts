@@ -1,4 +1,4 @@
-// ), packages/provider-grok/src/server/xaiAcpExtension.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-grok/src/server/xaiAcpExtension.ts @ 13aa882c22.
 import type { ProviderUserInputAnswers, UserInputQuestion } from "@caveman-app/protocol";
 import * as Cause from "effect/Cause";
 import * as Deferred from "effect/Deferred";
@@ -990,7 +990,7 @@ export interface XAiExitPlanModeResponse {
 }
 
 /**
- * Client captured the plan for upstream proposed-plan card. Abandon the native
+ * Client captured the plan for T3's proposed-plan card. Abandon the native
  * Grok plan-approval gate so the turn unblocks; the user implements via T3 UI.
  */
 export function makeXAiExitPlanModeCapturedResponse(feedback?: string): XAiExitPlanModeResponse {

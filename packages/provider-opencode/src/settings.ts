@@ -1,4 +1,4 @@
-// ), packages/provider-opencode/src/settings.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-opencode/src/settings.ts @ 13aa882c22.
 /**
  * Shared by the server driver and the client settings form, so it holds only
  * browser-safe schema code.

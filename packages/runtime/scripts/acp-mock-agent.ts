@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// ), apps/server/scripts/acp-mock-agent.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/scripts/acp-mock-agent.ts @ ab3a3cd1.
 // @effect-diagnostics nodeBuiltinImport:off
 import * as NodeChildProcess from "node:child_process";
 import * as NodeFS from "node:fs";

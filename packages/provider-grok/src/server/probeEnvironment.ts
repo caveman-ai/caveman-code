@@ -1,4 +1,4 @@
-// ), packages/provider-grok/src/server/probeEnvironment.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-grok/src/server/probeEnvironment.ts @ 13aa882c22.
 /**
  * Grok checks for a newer CLI when it launches. upstream health probes
  * (`grok --version`, `grok models`, `grok inspect --json`, ACP `initialize`)

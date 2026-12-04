@@ -1,4 +1,4 @@
-# Every push to main and every pull request, laid out .yml: each check on a runner of its own, side by
+# Every push to main and every pull request, laid out as T3 Code's ci.yml: each check on a runner of its own, side by
 # side, each held to 10 minutes, and `Check` at the end passing only when every other job did. Linux and Windows run on
 # Blacksmith (installed for the organization; Caveman Cloud's CI runs there too), the macOS smoke on GitHub's macos-15.
 # A pull request runs the runtime's 24 shards only when it can affect them (`changes`), and never the macOS smoke, which
@@ -120,7 +120,7 @@ jobs:
 
   # Every package's suite but the runtime's and the web app's, which have jobs of their own below. --no-sort drops the
   # dependency order pnpm -r keeps by default: the test scripts resolve workspace packages from source, so the order
- # only left the runner idle between layers (upstream ci.yml `test`). --no-bail: one package's failure must not hide
+  # only left the runner idle between layers (T3's ci.yml `test`). --no-bail: one package's failure must not hide
   # another's.
   test:
     name: Test packages
@@ -146,7 +146,7 @@ jobs:
       - run: pnpm --filter @caveman-app/web test
 
   # The runtime sets `fileParallelism: false`, so its test files run strictly one at a time. Sharding spreads them over
- # runners instead of workers, so no two runtime test files ever share a machine (upstream `test_server`). The shards split
+  # runners instead of workers, so no two runtime test files ever share a machine (T3's `test_server`). The shards split
   # by measured time (packages/runtime/vitest.weights.json, vitest.config.ts's WeightedSequencer); add shards, never
   # time, when the longest one nears the limit. Memory, disk and node processes go into the log every 30 s: a runner
   # that dies of exhaustion (the runner "received a shutdown signal") leaves its last state here, where no failure
@@ -217,7 +217,7 @@ jobs:
       - uses: ./.github/actions/setup
       - run: node apps/desktop/scripts/ademark/tokens-check.ts
 
- # apps/web in a real browser (upstream browser project): its *.browser.test.tsx in Playwright's headless Chromium
+  # apps/web in a real browser (T3 Code's browser project): its *.browser.test.tsx in Playwright's headless Chromium
   # through Vitest's browser mode, the whole app against a scripted Session Protocol runtime (apps/web/test). The
   # browser is cached per Playwright version; apt runs only when the runner lacks a library it needs.
   # The files run one at a time (fileParallelism: false, they share an origin's storage), so one job ran them all in

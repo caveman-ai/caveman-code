@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/testkit/fixtures/command_output_streaming/output.ts @ a5d97921f6.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/testkit/fixtures/command_output_streaming/output.ts @ a5d97921f6.
 import { assert } from "@effect/vitest";
 import type { ProviderReplayTranscript } from "@caveman-app/protocol";
 import { normalizeTerminalOutput, terminalOutputPlainText } from "@caveman-app/shared/terminalOutput";

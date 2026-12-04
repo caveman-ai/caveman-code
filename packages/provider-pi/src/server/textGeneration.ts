@@ -1,4 +1,4 @@
-// ), packages/provider-pi/src/server/textGeneration.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-pi/src/server/textGeneration.ts @ 13aa882c22.
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Queue from "effect/Queue";

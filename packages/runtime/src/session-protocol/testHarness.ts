@@ -110,7 +110,7 @@ export const FAKE_CLAUDE = fileURLToPath(new URL("../../scripts/smoke-claude.mjs
  * adapter and SDK spawning scripts/smoke-claude.mjs, which answers any prompt.
  */
 /**
- * Where tests keep upstream headless shell (about 100 MB, downloaded once on the
+ * Where tests keep T3's headless shell (about 100 MB, downloaded once on the
  * first browser test, as the runtime itself does on first use).
  */
 export const TEST_BROWSER_HOME = process.env.CAVEMAN_TEST_BROWSER_HOME ?? path.join(os.tmpdir(), "caveman-runtime-test-browser");
@@ -246,7 +246,7 @@ export async function startRuntime(
     getEnvironmentId: Effect.succeed(EnvironmentId.make("session-protocol-test")),
     getDescriptor: Effect.die("unused descriptor"),
   });
- // upstream server browser as server.ts wires it, without a desktop.
+  // T3's server browser as server.ts wires it, without a desktop.
   const browser = ServerBrowser.layer.pipe(
     Layer.provideMerge(
       Layer.mergeAll(
@@ -299,7 +299,7 @@ export async function startRuntime(
     // Custom tool calls, as the client MCP endpoint posts them (session-protocol/clientTools.ts).
     Layer.provideMerge(SessionProtocol.layerClientTools),
     Layer.provideMerge(secrets),
- // In the returned context too: tests drive upstream orchestrator as an agent would (delegate_task).
+    // In the returned context too: tests drive T3's orchestrator as an agent would (delegate_task).
     Layer.provideMerge(orchestration),
     Layer.provide(registry),
     // The Chief's host, shared by the route and the registry's Caveman adapter (one instance), and in the returned context.
@@ -379,7 +379,7 @@ export async function createReady(client: ReturnType<typeof connect>, params: Pa
   return client.call("workspace.get", { workspace_id: workspace.id });
 }
 
-/** upstream orchestrator from a runtime's context: tests act as an agent would. */
+/** T3's orchestrator from a runtime's context: tests act as an agent would. */
 export const orchestratorOf = (runtime: { readonly context: unknown }) =>
   Context.get(runtime.context as Context.Context<Orchestrator.OrchestratorV2>, Orchestrator.OrchestratorV2);
 

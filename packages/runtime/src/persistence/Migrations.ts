@@ -1,4 +1,4 @@
-// ), apps/server/src/persistence/Migrations.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/persistence/Migrations.ts @ ab3a3cd1.
 /**
  * Migration runner with an inline loader.
  *
@@ -194,7 +194,7 @@ export const migrationManifest = migrationEntries.map(([id, name]) => [id, name]
  * recorded, so a migration given one would never run there and the V2 ledger
  * guard would refuse to start. 66: builds from main ran 67-69 above it, and the
  * 2026-10-28 lane builds recorded their own migrations at 66. 71: the
- * 2026-11-05 upstream sync numbered its migrations from 72, leaving 70 and 71 to
+ * 2026-11-05 T3 Code sync numbered its migrations from 72, leaving 70 and 71 to
  * another change; main's 70 took one, and databases record 72-74 above 71. A new
  * migration, including one a branch numbered earlier, takes the id after the
  * highest.

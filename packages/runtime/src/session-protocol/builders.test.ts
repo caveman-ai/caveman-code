@@ -83,7 +83,7 @@ describe("delegating from an automation's run", () => {
     recordOf("automation-step", { delegated: true, step: true }),
     recordOf("scheduled-run", { delegated: true }),
     recordOf("builder", { parent: "ws-lead" }),
- // upstream waiting child of the step, which daemon.ts adopts with the step as its parent.
+    // T3's waiting child of the step, which daemon.ts adopts with the step as its parent.
     recordOf("step-child", { parent: "ws-automation-step", delegated: true }),
   ];
   const created: Array<string> = [];
@@ -108,7 +108,7 @@ describe("delegating from an automation's run", () => {
         ...NO_INTEGRATION,
       });
     });
- /** What Builders.start answers delegate_task from the thread: undefined for upstream child, else its refusal. */
+  /** What Builders.start answers delegate_task from the thread: undefined for T3's child, else its refusal. */
   const startFrom = (threadId: string, onComputer: boolean, where?: "cloud") =>
     Effect.gen(function* () {
       const route = yield* routeOn(onComputer);
@@ -272,10 +272,10 @@ test("a named computer is refused with where, an ACP engine is refused before Cl
   const acp = await start(route, { engine: "acp:gemini", computerId: "cc-2" });
   expect(acp).toMatchObject({ refused: { reason: "invalid_request" } });
   expect((acp as { refused: BuilderError }).refused.message).toContain("caveman, claude-agent, codex");
- // This Mac's own Cloud computer: upstream child here, as with no computer named.
+  // This Mac's own Cloud computer: T3's child here, as with no computer named.
   expect(await start(route, { computerId: "mac-1" })).toEqual({ started: undefined });
   expect(cloud.sent).toHaveLength(0);
- // A thread that is no Caveman Code chat is upstream too: delegate_task refuses what it cannot honour.
+  // A thread that is no Caveman Code chat is T3's too: delegate_task refuses what it cannot honour.
   expect(await start(route, { parentThreadId: "thread-t3", computerId: "cc-2" })).toEqual({ started: undefined });
   // A builder starts none.
   expect(await start(await run(routeOf({ lead: { parent: "lead-0" } })), { computerId: "cc-2" })).toMatchObject({ refused: { reason: "invalid_request" } });

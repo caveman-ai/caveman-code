@@ -1,4 +1,4 @@
-// ), apps/server/src/preview/ServerBrowserPage.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/preview/ServerBrowserPage.ts @ ab3a3cd1.
 // @effect-diagnostics nodeBuiltinImport:off globalDate:off globalTimers:off - Playwright callbacks run outside the Effect runtime.
 
 import {

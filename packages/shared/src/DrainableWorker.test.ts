@@ -1,4 +1,4 @@
-// ), packages/shared/src/DrainableWorker.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/DrainableWorker.test.ts @ ab3a3cd1.
 import { it } from "@effect/vitest";
 import { describe, expect } from "vitest";
 import * as Cause from "effect/Cause";

@@ -1,4 +1,4 @@
-// ), packages/provider-cursor/src/server/credentialStore.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-cursor/src/server/credentialStore.ts @ 13aa882c22.
 import type { SdkCredentialStore } from "@cursor/sdk";
 import { ProviderSetupError, type ProviderInstanceId } from "@caveman-app/protocol";
 import * as Clock from "effect/Clock";

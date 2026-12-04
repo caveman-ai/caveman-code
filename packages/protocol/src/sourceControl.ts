@@ -1,4 +1,4 @@
-// ), packages/contracts/src/sourceControl.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/contracts/src/sourceControl.ts @ ab3a3cd1.
 import * as Schema from "effect/Schema";
 import { PositiveInt, TrimmedNonEmptyString } from "./baseSchemas.ts";
 import { VcsDriverKind } from "./vcs.ts";

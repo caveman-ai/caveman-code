@@ -1,4 +1,4 @@
-// ), packages/provider-cursor/src/testing.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-cursor/src/testing.ts @ 13aa882c22.
 export {
   CURSOR_DEFAULT_INSTANCE_ID,
   CURSOR_DRIVER_KIND,

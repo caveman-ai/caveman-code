@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/RunExecutionService.ts @ ab3a3cd1; perf from 07d38b8d17.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/RunExecutionService.ts @ ab3a3cd1; perf from 07d38b8d17.
 import { makeAssistantStreamingFilter } from "./assistantStreaming.ts";
 import { resolveProjectSettings } from "@caveman-app/shared/projectSettings";
 import {

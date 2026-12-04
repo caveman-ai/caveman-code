@@ -1,4 +1,4 @@
-// ), apps/server/src/assets/AssetAccess.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/assets/AssetAccess.test.ts @ ab3a3cd1.
 // @effect-diagnostics nodeBuiltinImport:off - tests inject swaps at the native open boundary.
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";

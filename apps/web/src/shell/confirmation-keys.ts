@@ -1,6 +1,6 @@
-// The app's shortcuts wait while a confirmation is open (upstream #27157). Focus inside a ConfirmDialog
+// The app's shortcuts wait while a confirmation is open (T3 Code's #27157). Focus inside a ConfirmDialog
 // ("Restore to this turn?", data-confirmation) and ⌘1 or ⌘T used to switch the tab under it, and a panel
-// chord opened a panel behind it. The chord is used up there, as upstream dispatcher does: nothing runs, and the
+// chord opened a panel behind it. The chord is used up there, as T3's dispatcher does: nothing runs, and the
 // browser's own action for it (switching the browser's tab) doesn't either. Copy, paste and the dialog's own
 // keys (Tab, Enter, Escape) are not app shortcuts and pass.
 import { isComposing, matchesChord } from "../panels/chrome.tsx";

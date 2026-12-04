@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/AttachmentClaims.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/AttachmentClaims.test.ts @ ab3a3cd1.
 // @effect-diagnostics nodeBuiltinImport:off
 import * as NodeFS from "node:fs";
 import * as NodePath from "node:path";
@@ -762,7 +762,7 @@ it.effect.each(["sqlite", "memory"] as const)(
 
 it.effect("passes through a malformed id the thread's history names, claiming nothing", () =>
   Effect.gen(function* () {
- // upstream property: a ref that is no parseable pending upload is not claimed; it flows through
+    // T3's property: a ref that is no parseable pending upload is not claimed; it flows through
     // unchanged when it is one the thread already holds.
     const store = yield* ProjectionStore.ProjectionStoreV2;
     const now = yield* DateTime.now;

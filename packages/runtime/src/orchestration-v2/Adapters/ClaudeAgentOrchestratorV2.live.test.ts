@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/AcpRegistryOrchestratorV2.live.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/AcpRegistryOrchestratorV2.live.test.ts @ ab3a3cd1.
 // @effect-diagnostics nodeBuiltinImport:off
 /**
  * Claude Agent against the user's own installed `claude` and its own login,

@@ -1,4 +1,4 @@
-// ), apps/server/src/serverLogger.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/serverLogger.test.ts @ ab3a3cd1.
 import * as NodePath from "@effect/platform-node/NodePath";
 import { assert, describe, it } from "@effect/vitest";
 import * as NodeOS from "node:os";

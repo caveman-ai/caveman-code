@@ -1,4 +1,4 @@
-// ), apps/server/src/mcp/advertisedJsonSchema.test.ts @ ed44f251d8.
+// Ported from T3 Code (MIT), apps/server/src/mcp/advertisedJsonSchema.test.ts @ ed44f251d8.
 import { expect, it } from "@effect/vitest";
 import * as Schema from "effect/Schema";
 import { Tool } from "effect/ai";

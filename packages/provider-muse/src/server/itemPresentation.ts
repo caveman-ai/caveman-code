@@ -1,4 +1,4 @@
-// ), packages/provider-muse/src/server/itemPresentation.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-muse/src/server/itemPresentation.ts @ 13aa882c22.
 import type { OrchestrationV2TurnItem, OrchestrationV2TurnItemStatus } from "@caveman-app/protocol";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

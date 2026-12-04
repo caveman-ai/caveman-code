@@ -26,7 +26,7 @@ const CLOSE_MS = 80;
 const GAP = 6;
 
 /**
- * The card a sidebar row shows on hover or keyboard focus (upstream ThreadHoverCard): a chat's title in full, what
+ * The card a sidebar row shows on hover or keyboard focus (T3 Code's ThreadHoverCard): a chat's title in full, what
  * it waits on or is doing, then where it lives and who runs it; a project's chats, path and repository. One card for
  * the whole sidebar: rows only carry `data-peek="chat:<id>"` or `"project:<id>"`, and this listens on the sidebar,
  * so a row costs nothing until it is rested on. Pressing a row, scrolling, Escape or a drag closes it, and it stays

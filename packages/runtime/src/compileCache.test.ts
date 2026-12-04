@@ -1,4 +1,4 @@
-// ), apps/server/src/compileCache.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/compileCache.test.ts @ ab3a3cd1.
 // @effect-diagnostics nodeBuiltinImport:off - the test kills a real Node process to prove the cache is on disk.
 import * as NodeChildProcess from "node:child_process";
 import * as NodeFSP from "node:fs/promises";

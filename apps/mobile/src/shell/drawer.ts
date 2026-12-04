@@ -4,7 +4,7 @@
 // chat from it goes through nav/ref.ts (showChat, showChief, showNewChat), which also closes it.
 //
 // Two ways to read the chats: by project (folders, for clean mobile navigation) or as the queue (the hourglass), where the
-// chats are sorted by their state in shelves, as upstream own sidebar sorts its threads.
+// chats are sorted by their state in shelves, as T3's own sidebar sorts its threads.
 //
 // The app opens the sidebar the way you left it ("make sure loading the app also saves last sidebar state"): open or
 // shut, projects or queue, and which sections were folded, read from disk before the first frame (expo-sqlite's

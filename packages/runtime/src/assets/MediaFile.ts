@@ -1,4 +1,4 @@
-// ), apps/server/src/assets/MediaFile.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/assets/MediaFile.ts @ ab3a3cd1.
 // @effect-diagnostics nodeBuiltinImport:off - FileSystem does not expose no-follow
 // or non-blocking open flags, and the response must keep the validated descriptor.
 import * as NodeFS from "node:fs";

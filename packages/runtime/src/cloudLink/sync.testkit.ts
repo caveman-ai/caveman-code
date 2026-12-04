@@ -128,7 +128,7 @@ export const shown = (events: ReadonlyArray<{ readonly cursor: number; readonly 
 
 /**
  * A synced chat cut mid-turn by an OS crash that ate the journal's last `cut` commits, which Cloud's copy holds. The Mac
- * comes back before its network does, so upstream recovery ends the cut turn in the journal while the chat waits for its
+ * comes back before its network does, so T3's recovery ends the cut turn in the journal while the chat waits for its
  * copy to be checked (X-4); then Cloud answers.
  */
 export async function crashMidTurn(cut: number) {

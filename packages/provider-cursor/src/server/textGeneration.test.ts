@@ -1,4 +1,4 @@
-// ), packages/provider-cursor/src/server/textGeneration.test.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-cursor/src/server/textGeneration.test.ts @ 13aa882c22.
 import type { RunResult, SdkCredentialStore, StoredSdkCredentials } from "@cursor/sdk";
 import { ProviderInstanceId, TextGenerationError } from "@caveman-app/protocol";
 import { CursorSettings } from "../settings.ts";

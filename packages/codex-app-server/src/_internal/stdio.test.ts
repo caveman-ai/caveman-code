@@ -1,4 +1,4 @@
-// ), packages/effect-codex-app-server/src/_internal/stdio.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/effect-codex-app-server/src/_internal/stdio.test.ts @ ab3a3cd1.
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as PlatformError from "effect/PlatformError";

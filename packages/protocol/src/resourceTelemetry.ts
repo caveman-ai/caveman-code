@@ -1,4 +1,4 @@
-// ), packages/contracts/src/resourceTelemetry.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/contracts/src/resourceTelemetry.ts @ ab3a3cd1.
 import * as Schema from "effect/Schema";
 
 import { NonNegativeInt, PositiveInt, TrimmedNonEmptyString } from "./baseSchemas.ts";
@@ -7,7 +7,7 @@ import { DesktopUpdateStateSchema } from "./ipc.ts";
 
 export const RESOURCE_MONITOR_PROTOCOL_VERSION = 3 as const;
 
-/** Whole-host capacity, independent of upstream process diagnostics. */
+/** Whole-host capacity, independent of T3's process diagnostics. */
 export const HostResourcesSnapshot = Schema.Struct({
   sampledAt: NonNegativeInt,
   cpuUtilization: Schema.NullOr(Schema.Number.check(Schema.isBetween({ minimum: 0, maximum: 1 }))),

@@ -1,4 +1,4 @@
-// ), packages/provider-core/src/server/textGenerationPolicy.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/provider-core/src/server/textGenerationPolicy.ts @ ab3a3cd1.
 import * as Schema from "effect/Schema";
 
 export const TextGenerationPolicyKind = Schema.Literals([

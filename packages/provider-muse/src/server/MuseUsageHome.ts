@@ -1,4 +1,4 @@
-// ), packages/provider-muse/src/server/MuseUsageHome.ts @ c893353618.
+// Ported from T3 Code (MIT), packages/provider-muse/src/server/MuseUsageHome.ts @ c893353618.
 import * as Cache from "effect/Cache";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";

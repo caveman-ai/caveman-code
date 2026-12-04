@@ -1,4 +1,4 @@
-// ), apps/server/src/serverLogger.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/serverLogger.ts @ ab3a3cd1.
 import * as HostProcess from "@caveman-app/shared/HostProcess";
 import * as SharedObservability from "@caveman-app/shared/observability";
 import * as Cause from "effect/Cause";

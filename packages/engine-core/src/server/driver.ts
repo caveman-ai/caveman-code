@@ -1,4 +1,4 @@
-// ), packages/provider-core/src/server/driver.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/provider-core/src/server/driver.ts @ ab3a3cd1.
 /**
  * ProviderDriver / ProviderInstance — driver SPI as plain values.
  *
@@ -156,7 +156,7 @@ export interface ProviderDriverCreateInput<Config> {
   readonly instanceId: ProviderInstanceId;
   readonly displayName: string | undefined;
   readonly accentColor?: string | undefined;
- /** Every secret reference already read into a plain value (upstream 97e35bcf23, #27115). */
+  /** Every secret reference already read into a plain value (T3 Code 97e35bcf23, #27115). */
   readonly environment: ResolvedProviderInstanceEnvironment;
   readonly enabled: boolean;
   readonly config: Config;

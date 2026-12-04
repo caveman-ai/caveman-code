@@ -1,5 +1,5 @@
 // A chat's place in the inbox: done, snoozed, pinned (Workspace.inbox, kept on its T3 thread by the runtime).
-// The rules are upstream client half (packages/client-runtime/src/state/threadSettled.ts @ 13aa882c22): when a
+// The rules are T3 Code's client half (packages/client-runtime/src/state/threadSettled.ts @ 13aa882c22): when a
 // snooze holds, when a chat may be snoozed, the snooze presets, and the change an action makes, applied at once
 // so a row moves before the runtime answers.
 
@@ -10,7 +10,7 @@ const ms = (iso: string | null | undefined) => (iso ? Date.parse(iso) : Number.N
 
 /**
  * It raised its hand while snoozed, so the snooze no longer holds: it asks something, or failed after it was
- * snoozed (upstream threadRaisedHandWhileSnoozed). A finished turn does not: a snoozed chat that keeps waking itself
+ * snoozed (T3's threadRaisedHandWhileSnoozed). A finished turn does not: a snoozed chat that keeps waking itself
  * for background work stays hidden until its time. A chat's status change is what moves its updated_at.
  */
 export function raisedHand(w: WorkspaceView): boolean {
@@ -19,13 +19,13 @@ export function raisedHand(w: WorkspaceView): boolean {
   return w.state === "failed" && (Number.isNaN(snoozedAt) || ms(w.updatedAt) > snoozedAt);
 }
 
-/** Snoozed now: before its wake time and with no hand raised since (upstream effectiveSnoozed). */
+/** Snoozed now: before its wake time and with no hand raised since (T3's effectiveSnoozed). */
 export function isSnoozed(w: WorkspaceView, now = Date.now()): boolean {
   const wake = ms(w.inbox?.snoozedUntil);
   return !Number.isNaN(wake) && wake > now && !raisedHand(w);
 }
 
-/** Where a chat sits: snoozed and done chats leave the list for their shelves, pinned ones lead (upstream resolveSidebarThreadSection). */
+/** Where a chat sits: snoozed and done chats leave the list for their shelves, pinned ones lead (T3's resolveSidebarThreadSection). */
 export type InboxSection = "pinned" | "active" | "snoozed" | "done";
 
 export function inboxSection(w: WorkspaceView, now = Date.now()): InboxSection {
@@ -67,7 +67,7 @@ export interface QueueSections {
 const newest = (at: (w: WorkspaceView) => string) => (a: WorkspaceView, b: WorkspaceView) => at(b).localeCompare(at(a)) || a.id.localeCompare(b.id);
 
 /**
- * The queue view. upstream sidebar partitions threads into pinned, the inbox, a Working shelf (its beta), snoozed and
+ * The queue view. T3's sidebar partitions threads into pinned, the inbox, a Working shelf (its beta), snoozed and
  * settled (partitionSidebarThreads); the inbox here splits once more by stage (model.ts chatStage), so a chat reads
  * as waiting on you, at work or ready for review from the section it sits in, not from a glyph.
  * A chat stays in the open list until someone calls it done: nothing the person has not put away folds out of sight.
@@ -165,7 +165,7 @@ export interface SnoozePreset {
   readonly until: string;
 }
 
-/** The Snooze menu when Settings names none of its own (upstream DEFAULT_SNOOZE_PRESETS). */
+/** The Snooze menu when Settings names none of its own (T3 Code's DEFAULT_SNOOZE_PRESETS). */
 export const DEFAULT_SNOOZE_OPTIONS: ReadonlyArray<SnoozeOption> = [
   { kind: "after", minutes: 60 },
   { kind: "after", minutes: 180 },
@@ -240,7 +240,7 @@ export function snoozePreset(o: SnoozeOption, now: Date, formatTime: (d: Date) =
 }
 
 /**
- * The Snooze menu (upstream resolveSnoozePresets, #26208): the person's options from Settings, else the defaults,
+ * The Snooze menu (T3 Code's resolveSnoozePresets, #26208): the person's options from Settings, else the defaults,
  * soonest first and one row per wake minute (the first in Settings wins a tie).
  */
 export function snoozePresets(now: Date, options: ReadonlyArray<SnoozeOption> = DEFAULT_SNOOZE_OPTIONS, formatTime?: (d: Date) => string): ReadonlyArray<SnoozePreset> {
@@ -304,7 +304,7 @@ export function wakeLabel(until: string, now = Date.now()): string {
 }
 
 /**
- * The inbox after an action, as the runtime will make it (upstream Orchestrator): done unpins and clears snooze, pinning
+ * The inbox after an action, as the runtime will make it (T3's Orchestrator): done unpins and clears snooze, pinning
  * clears done and snooze, unread reads it from just before its last change. Shown until the runtime's answer replaces it.
  */
 export function applyInbox(inbox: WorkspaceInbox | undefined, action: InboxAction, updatedAt: string, now = new Date()): WorkspaceInbox | undefined {

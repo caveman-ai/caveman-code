@@ -1,4 +1,4 @@
-// ), apps/server/src/vcs/VcsProcess.test.ts @ ab3a3cd1; perf from 67e05acf81, 55ba1baa55.
+// Ported from T3 Code (MIT), apps/server/src/vcs/VcsProcess.test.ts @ ab3a3cd1; perf from 67e05acf81, 55ba1baa55.
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, expect, it } from "@effect/vitest";
 import * as HostProcess from "@caveman-app/shared/HostProcess";

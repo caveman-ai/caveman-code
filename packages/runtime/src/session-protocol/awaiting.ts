@@ -69,7 +69,7 @@ const keyedPullRequests = (
   Object.fromEntries(links.map((link) => [threadPullRequestKeyOf(link), pullRequestOf(link)]));
 
 /**
- * Folds one event of the thread into `state.background`, as upstream projection applies it (ProjectionStore
+ * Folds one event of the thread into `state.background`, as T3's projection applies it (ProjectionStore
  * applyToProjection): provider threads carry their roster and become the active one, background turn items come and
  * go with their status, whole-thread events carry its pull requests and a link update replaces the link it names.
  */

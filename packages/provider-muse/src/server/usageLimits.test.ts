@@ -1,4 +1,4 @@
-// ), packages/provider-muse/src/server/usageLimits.test.ts @ 93ea95cf41.
+// Ported from T3 Code (MIT), packages/provider-muse/src/server/usageLimits.test.ts @ 93ea95cf41.
 import { describe, expect, it } from "@effect/vitest";
 
 import type { MuseSubscriptionUsage } from "./protocol.ts";

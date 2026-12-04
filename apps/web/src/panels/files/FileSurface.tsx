@@ -102,7 +102,7 @@ function OpenFile({
   const kind = fileKind(path);
   const content = useFileContent(workspaceId, path, gitRef, version);
   const write = useFileWriter(workspaceId, path, gitRef, content);
- // Rendered or source is remembered (upstream renderMarkdown preference); opening at a line shows the source, where the line is.
+  // Rendered or source is remembered (T3's renderMarkdown preference); opening at a line shows the source, where the line is.
   const [rendered, setRendered] = usePref("caveman.files.rendered", true);
   const [mode, setModeState] = useState<ViewMode>(line && kind === "markdown" ? "source" : rendered ? "preview" : "source");
   const setMode = (next: ViewMode) => {
@@ -319,7 +319,7 @@ function Breadcrumbs({ workspaceId, repo, root, path, gitRef, onReveal }: { work
   );
 }
 
-/** Open in the user's editor (the last one picked), with the others one menu away: upstream "Open in". Reveal in Finder is its own button beside it. */
+/** Open in the user's editor (the last one picked), with the others one menu away: T3's "Open in". Reveal in Finder is its own button beside it. */
 function EditorButtons({ workspaceId, path, line }: { workspaceId: string; path: string; line: number | undefined }) {
   const editors = useEditors();
   const { client } = useRuntimeClient();

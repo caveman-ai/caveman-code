@@ -1,4 +1,4 @@
-// ), packages/shared/src/otelEnvironment.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/otelEnvironment.ts @ ab3a3cd1.
 /**
  * otelEnvironment: the OpenTelemetry kill switch, exporter, and endpoint variables,
  * shared by the server and the desktop main process so both agree on what

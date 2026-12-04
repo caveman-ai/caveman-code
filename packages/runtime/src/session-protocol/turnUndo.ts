@@ -1,4 +1,4 @@
-// The Changes card's Undo (checkpoint.undo), using compact styling, upstream
+// The Changes card's Undo (checkpoint.undo), after Monocode's turn review (MIT, hardbeat920/monocode
 // src-tauri/src/checkpoint/turn.rs `changes` and `restorable`): the files a finished turn changed go back to the
 // checkpoint taken as it began, and only while each is still exactly what the turn left. A file that changed again
 // since (the person, another turn, another program) blocks the whole Undo, so nothing is half put back.

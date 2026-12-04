@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/ClaudeCapabilitiesProbe.test.ts @ ab3a3cd1; perf from 76ff0eb2a1, 6e45544850.
+// Ported from T3 Code (MIT), apps/server/src/provider/ClaudeCapabilitiesProbe.test.ts @ ab3a3cd1; perf from 76ff0eb2a1, 6e45544850.
 // @effect-diagnostics nodeBuiltinImport:off - cleanup uses Node's retrying rm, which the FileSystem service does not expose.
 import * as ClaudeSdk from "@anthropic-ai/claude-agent-sdk";
 import { vi } from "vitest";

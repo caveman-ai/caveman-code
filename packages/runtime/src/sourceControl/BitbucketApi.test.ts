@@ -1,4 +1,4 @@
-// ), apps/server/src/sourceControl/BitbucketApi.test.ts @ c96a4bb481.
+// Ported from T3 Code (MIT), apps/server/src/sourceControl/BitbucketApi.test.ts @ c96a4bb481.
 import { SourceControlProviderKind } from "@caveman-app/protocol";
 import { assert, it, vi } from "@effect/vitest";
 import * as NodeServices from "@effect/platform-node/NodeServices";

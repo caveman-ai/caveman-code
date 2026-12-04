@@ -1,4 +1,4 @@
-// ), packages/provider-testing/src/replayGate.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/provider-testing/src/replayGate.ts @ ab3a3cd1.
 import type * as Duration from "effect/Duration";
 
 export interface ProviderReplayGate {

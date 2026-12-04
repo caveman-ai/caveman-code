@@ -1,4 +1,4 @@
-// ), packages/provider-opencode/src/server/v2/textGeneration.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-opencode/src/server/v2/textGeneration.ts @ 13aa882c22.
 /**
  * Both of its `generate` endpoints answer 403 on OpenCode's free tier ("free tier can only be
  * used from within OpenCode"), so each request runs as a prompt in a temporary session, as 1.x

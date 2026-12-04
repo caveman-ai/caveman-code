@@ -1,4 +1,4 @@
-// ), packages/shared/src/htmlRender.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/htmlRender.test.ts @ ab3a3cd1.
 /// <reference types="node" />
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";

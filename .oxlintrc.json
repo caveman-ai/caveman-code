@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  // upstream lint (its vite.config.ts `lint` block, origin/main 67eebaca23), minus its product-specific rules.
+  // T3 Code's lint (its vite.config.ts `lint` block, origin/main 67eebaca23), minus its product-specific rules.
   // `pnpm lint` fails on errors only. A rule set to "warn" still finds real problems but fires too often here to
   // fix in one change; check:changed prints its warnings for the files a branch touches. The count after each
   // "warn" or "off" is how often the rule fired on 2026-11-09: turn one back to "error" once its count is zero.
@@ -11,7 +11,7 @@
     "suspicious": "error",
     "perf": "error"
   },
-  // upstream also reports unused disable directives. Not yet here: 41 name a rule that is off here (most of them
+  // T3 Code also reports unused disable directives. Not yet here: 41 name a rule that is off here (most of them
   // react-hooks/exhaustive-deps, no-control-regex, or a t3code rule in ported code).
   "rules": {
     // Off in upstream too.

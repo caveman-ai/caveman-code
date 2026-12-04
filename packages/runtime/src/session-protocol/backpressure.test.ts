@@ -18,7 +18,7 @@ import { liveOutboxes } from "./server.ts";
 import * as Store from "./store.ts";
 import { createReady, makeConfig, makeRepo, MODEL, startRuntime, tempRoot, until } from "./testHarness.ts";
 
-/** upstream terminal manager stand-in: plays output the test writes; its history is what term.attach returns. */
+/** T3's terminal manager stand-in: plays output the test writes; its history is what term.attach returns. */
 const terminal = {
   opened: [] as Array<{ terminalId: string; threadId: string }>,
   listeners: new Set<(event: never) => Effect.Effect<void>>(),

@@ -1,4 +1,4 @@
-// ), apps/server/src/observability/OtlpEndpointCheck.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/observability/OtlpEndpointCheck.test.ts @ ab3a3cd1.
 import * as NodeHttpServer from "@effect/platform-node/NodeHttpServer";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";

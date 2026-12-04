@@ -1,7 +1,7 @@
 // What happens on a workspace's disk on This Mac: the worktree on branch
 // caveman/<slug>, its ports, copy-on-write caches and [setup].run, the
 // [archive].run before removal, and the work-in-progress ref a park pushes.
-// Git goes through upstream GitVcsDriver (the ported process runner). On a Cloud
+// Git goes through T3's GitVcsDriver (the ported process runner). On a Cloud
 // computer scripts and temporary indexes live in the tools container too
 // (cloudLink/tools.ts): the checkout is the agent's.
 import { execFile, spawn } from "node:child_process";

@@ -1,4 +1,4 @@
-// ), apps/server/src/mcp/toolkits/environment/handlers.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/mcp/toolkits/environment/handlers.test.ts @ ab3a3cd1.
 import { expect, it } from "@effect/vitest";
 import {
   DEFAULT_SERVER_SETTINGS,

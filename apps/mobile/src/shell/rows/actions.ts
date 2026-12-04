@@ -2,7 +2,7 @@
 // Swiping right ships a Ready chat (Ship it, held behind the row's own Undo as Allow is: answers.ts), settles a chat
 // (Done, the desktop's Mark done) or brings it back; swiping left pins, snoozes or archives it. Each is reversible: a
 // snooze and an archive say so in a notice with Undo (the row is gone, so nothing else could hold it), Done becomes
-// Not done. A chat that asks you something can't be settled or snoozed (the runtime refuses, upstream canSnooze), and one
+// Not done. A chat that asks you something can't be settled or snoozed (the runtime refuses, T3's canSnooze), and one
 // at work can't be archived; those swipes aren't offered. A whole group's Mark all seen and Archive all keep their
 // Undo where their button was, for BULK_UNDO_MS (useBulk), and no toast carries it.
 import { useSyncExternalStore } from "react";

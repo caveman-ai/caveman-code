@@ -1,4 +1,4 @@
-// ), packages/source-control-bitbucket/src/server/BitbucketSourceControlProvider.test.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/source-control-bitbucket/src/server/BitbucketSourceControlProvider.test.ts @ 13aa882c22.
 import { SourceControlProviderKind } from "@caveman-app/protocol";
 import { assert, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";

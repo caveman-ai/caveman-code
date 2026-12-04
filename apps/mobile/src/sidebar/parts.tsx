@@ -200,7 +200,7 @@ function Mark({ row }: { row: SideChat }) {
 
 /**
  * A chat in one line (the compact layout), or two in the queue, where its state word, its project and its age go under the
- * title (upstream row). Its state's mark leads; the title is full ink while there is something new in it and the sidebar's
+ * title (T3's row). Its state's mark leads; the title is full ink while there is something new in it and the sidebar's
  * grey once you have seen it; the pull request's glyph and, for a parent, the chevron that opens its subagents end it,
  * each a target of its own (VoiceOver reaches them apart, and as actions on the row). A subagent's row is the same
  * row stepped in under its parent's title.

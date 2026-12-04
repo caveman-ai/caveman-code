@@ -1,4 +1,4 @@
-// ), packages/provider-core/src/server/managedProvider.ts @ ab3a3cd1; perf from 3496ecb03c.
+// Ported from T3 Code (MIT), packages/provider-core/src/server/managedProvider.ts @ ab3a3cd1; perf from 3496ecb03c.
 import {
   DEFAULT_PROVIDER_HEALTH_REFRESH_INTERVAL,
   type ServerProvider,

@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/Drivers/ClaudeSkills.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/provider/Drivers/ClaudeSkills.ts @ ab3a3cd1.
 /**
  * ClaudeSkills — filesystem discovery of Claude Code skills for the `$` picker.
  *

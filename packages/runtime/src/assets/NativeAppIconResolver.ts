@@ -1,4 +1,4 @@
-// ), apps/server/src/assets/NativeAppIconResolver.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/assets/NativeAppIconResolver.ts @ ab3a3cd1.
 import type { ToolActivityNativeAppReference } from "@caveman-app/protocol";
 import * as Cache from "effect/Cache";
 import * as Cause from "effect/Cause";

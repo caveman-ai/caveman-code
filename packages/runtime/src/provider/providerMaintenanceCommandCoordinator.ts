@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/providerMaintenanceCommandCoordinator.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/provider/providerMaintenanceCommandCoordinator.ts @ ab3a3cd1.
 import * as KeyedLock from "@caveman-app/shared/KeyedLock";
 import * as Effect from "effect/Effect";
 import * as Ref from "effect/Ref";

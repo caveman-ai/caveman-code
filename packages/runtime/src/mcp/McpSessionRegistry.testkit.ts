@@ -1,4 +1,4 @@
-// ), apps/server/src/mcp/McpSessionRegistry.testkit.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/mcp/McpSessionRegistry.testkit.ts @ ab3a3cd1.
 import { EnvironmentId } from "@caveman-app/protocol";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/antigravityAuthSupport.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), apps/server/src/provider/antigravityAuthSupport.ts @ 13aa882c22.
 // @effect-diagnostics-next-line nodeBuiltinImport:off - Effect's symlink has no type argument, and Windows needs a junction to link without elevation.
 import * as NodeFSP from "node:fs/promises";
 

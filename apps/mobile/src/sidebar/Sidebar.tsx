@@ -1,7 +1,7 @@
 // The sidebar behind the main panel (shell/drawer.ts), for clean mobile navigation, 2026-11-07: "a simple
 // depthful sidebar like this that lives behind the main panel"). At the top you, the queue's hourglass and Search;
 // then the Chiefs, the ones you opened last first; then the chats, by project (Pinned, a folder per project, Recent)
-// or, with the hourglass lit, as the queue: upstream standard sidebar, sorted by state into shelves.
+// or, with the hourglass lit, as the queue: T3's standard sidebar, sorted by state into shelves.
 //
 // Signed in to Caveman, it is the person's own: every chat of theirs on every computer in one list, by project, each
 // row saying where it runs as a small mark (the Mac's name, or "Cloud") with that place's one state word when it does

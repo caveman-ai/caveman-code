@@ -1,4 +1,4 @@
-// ), packages/provider-muse/src/server/usage.test.ts @ c893353618.
+// Ported from T3 Code (MIT), packages/provider-muse/src/server/usage.test.ts @ c893353618.
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { ProviderInstanceId } from "@caveman-app/protocol";
 import { totalTokens } from "@caveman-app/engine-core/server/usage";

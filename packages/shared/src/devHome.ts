@@ -1,4 +1,4 @@
-// ), packages/shared/src/devHome.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/devHome.ts @ ab3a3cd1.
 /**
  * Where development state lives, and how to keep it away from the shared
  * `~/.t3` that a user's installed Caveman Code runs against.

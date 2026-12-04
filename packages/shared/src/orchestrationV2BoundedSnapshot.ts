@@ -1,4 +1,4 @@
-// ), packages/shared/src/orchestrationV2BoundedSnapshot.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/orchestrationV2BoundedSnapshot.ts @ ab3a3cd1.
 import type {
   OrchestrationV2ProjectedTurnItem,
   OrchestrationV2ThreadProjection,

@@ -1,4 +1,4 @@
-// ), packages/provider-grok/src/settings.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-grok/src/settings.ts @ 13aa882c22.
 import {
   CustomModelSetting,
   makeBinaryPathSetting,

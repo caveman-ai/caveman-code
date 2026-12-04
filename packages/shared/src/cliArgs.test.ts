@@ -1,4 +1,4 @@
-// ), packages/shared/src/cliArgs.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/cliArgs.test.ts @ ab3a3cd1.
 import { describe, expect, it } from "vitest";
 
 import { parseCliArgs, tokenizeCliArgs } from "./cliArgs.ts";

@@ -1,4 +1,4 @@
-// ), packages/shared/src/markdownGithubAlerts.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/markdownGithubAlerts.ts @ ab3a3cd1.
 /**
  * GitHub's blockquote alerts: a quote whose first line is `[!NOTE]` (or TIP,
  * IMPORTANT, WARNING, CAUTION) renders as a titled callout. remark-gfm leaves

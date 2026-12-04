@@ -1,4 +1,4 @@
-// ), packages/effect-codex-app-server/src/schema.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/effect-codex-app-server/src/schema.test.ts @ ab3a3cd1.
 import { assert, it } from "@effect/vitest";
 import * as Schema from "effect/Schema";
 

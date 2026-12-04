@@ -62,7 +62,7 @@ describe("fileKind", () => {
     expect(fileKind("pkg/x_test.go")).toBe("test");
     expect(fileKind("pnpm-lock.yaml")).toBe("generated");
     expect(fileKind("packages/session-protocol/schema/session-protocol.v1.json")).toBe("generated");
- // upstream #26563: evals are tests, and _generated/ or __generated__/ folders are generated.
+    // T3's #26563: evals are tests, and _generated/ or __generated__/ folders are generated.
     expect(fileKind("src/ranking.eval.ts")).toBe("test");
     expect(fileKind("evals/ranking.ts")).toBe("test");
     expect(fileKind("convex/_generated/api.d.ts")).toBe("generated");

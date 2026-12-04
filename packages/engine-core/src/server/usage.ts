@@ -1,4 +1,4 @@
-// ), packages/provider-core/src/server/usage.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/provider-core/src/server/usage.ts @ ab3a3cd1.
 /**
  * The usage reader contract: how a driver tells the server's usage page where
  * its history lives and how to read it.

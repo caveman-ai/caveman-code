@@ -168,7 +168,7 @@ type StoredDedupe = NonNullable<Extract<ScheduledTask["schedule"], { type: "webh
 const T3_FILTER_OP = { equals: "equals", not_equals: "notEquals", starts_with: "startsWith", in: "in", exists: "exists" } as const;
 const WIRE_FILTER_OP = { equals: "equals", notEquals: "not_equals", startsWith: "starts_with", in: "in", exists: "exists" } as const;
 
-/** A webhook filter as ScheduledTaskService stores it (upstream camelCase ops), from the wire's. */
+/** A webhook filter as ScheduledTaskService stores it (T3's camelCase ops), from the wire's. */
 export function storedFilter(filter: WireFilter): ScheduledTaskWebhookFilter {
   if (filter.op === "exists") return { path: filter.path, op: "exists" };
   if (filter.op === "in") return { path: filter.path, op: "in", value: [...filter.value] };
@@ -364,7 +364,7 @@ const hookOf = (task: ScheduledTask) => {
 export const makeAutomationHandlers = (deps: {
   readonly store: SessionStore["Service"];
   /**
- * upstream model selection and runtime mode for an engine, model and access, as workspace.create picks them; without a
+   * T3's model selection and runtime mode for an engine, model and access, as workspace.create picks them; without a
    * model, the new-chat default in the project.
    */
   readonly launch: (

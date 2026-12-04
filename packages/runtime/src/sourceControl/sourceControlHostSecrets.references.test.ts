@@ -1,4 +1,4 @@
-// Source control credentials that name a secret provider reference (upstream #27746, #27756): GitHub's per-host
+// Source control credentials that name a secret provider reference (T3 Code #27746, #27756): GitHub's per-host
 // token and Bitbucket's two tokens are found by their schemas, kept as written when the literals around them move to
 // the secret store, never redacted for clients (a reference is not a secret) and resolved only for their own host.
 import {

@@ -102,7 +102,7 @@ export interface BuilderComputers {
 
 export interface BuildersShape {
   /**
- * Starts a builder for a Caveman Code lead, or answers undefined when upstream own delegated child applies (a lead on
+   * Starts a builder for a Caveman Code lead, or answers undefined when T3's own delegated child applies (a lead on
    * This Mac that did not ask for Cloud or another computer, a thread that is no Caveman Code chat).
    */
   readonly start: (input: BuilderStart) => Effect.Effect<BuilderStarted | undefined, BuilderError>;
@@ -717,10 +717,10 @@ export const makeBuilderRoute = (deps: BuilderRouteDeps) =>
         const computerId = input.computerId === thisComputer() ? undefined : input.computerId;
         const elsewhere = input.where === "cloud" || computerId !== undefined;
         const lead = yield* store.getByThread(input.parentThreadId);
- // Not a Caveman Code chat, or This Mac's own children: upstream delegated child, as before.
+        // Not a Caveman Code chat, or This Mac's own children: T3's delegated child, as before.
         if (lead === undefined || (!deps.onComputer && !elsewhere && input.schedule === undefined)) return undefined;
         // An automation's run or step (daemon.ts adoptAutomationRun: delegated, no parent) is no lead: its delegates
- // finish inside its turn, so they are upstream waiting children wherever it runs, never a Cloud computer's builders.
+        // finish inside its turn, so they are T3's waiting children wherever it runs, never a Cloud computer's builders.
         if (lead.internal.delegated === true && lead.workspace.parent_workspace_id === undefined) {
           if (input.where === "cloud")
             return yield* new BuilderError({ reason: "invalid_request", message: "An automation's helpers work where it runs; a Cloud computer of their own (where \"cloud\") is for a chat's builders. Delegate without where." });
@@ -935,7 +935,7 @@ export const makeBuilderRoute = (deps: BuilderRouteDeps) =>
         return yield* cloudComputers(link);
       });
 
- // Only a record with a lead here (a builder, upstream child): an automation's run or step is marked delegated too, but
+    // Only a record with a lead here (a builder, T3's child): an automation's run or step is marked delegated too, but
     // has no lead, so the desktop is its own.
     const sharesComputer = (threadId: string) =>
       store.getByThread(threadId).pipe(Effect.map((record) => record?.workspace.parent_workspace_id !== undefined));

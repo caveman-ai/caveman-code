@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/acp/AntigravityClientFiles.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), apps/server/src/provider/acp/AntigravityClientFiles.ts @ 13aa882c22.
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import type * as FileSystem from "effect/FileSystem";

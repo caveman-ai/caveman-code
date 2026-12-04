@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/acp/AntigravitySessionFiles.test.ts @ 87cfd08b64.
+// Ported from T3 Code (MIT), apps/server/src/provider/acp/AntigravitySessionFiles.test.ts @ 87cfd08b64.
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";

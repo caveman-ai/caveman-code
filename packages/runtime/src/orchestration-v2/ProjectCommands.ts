@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/ProjectCommands.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/ProjectCommands.ts @ ab3a3cd1.
 import { createHash } from "node:crypto";
 
 import {
@@ -21,7 +21,7 @@ import type { ProjectRow } from "./ProjectStore.ts";
 
 /**
  * Ours: the projects Caveman Code's Session Protocol owns, one per repository
- * top level (realpath), for life. upstream surfaces and workers leave them and
+ * top level (realpath), for life. T3's surfaces and workers leave them and
  * their threads alone, as they did before these rows existed.
  */
 export const projectIdFor = (repoPath: string) =>
@@ -121,7 +121,7 @@ export interface ProjectCommandState {
   readonly project: ProjectRow | undefined;
   /**
    * The active project that holds the command's requested workspace root, if any. Ours: owners
- * are per namespace (upstream or Caveman Code's), so callers ask among the command's namespace.
+   * are per namespace (T3's or Caveman Code's), so callers ask among the command's namespace.
    */
   readonly workspaceOwner: ProjectRow | undefined;
 }

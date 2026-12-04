@@ -1,4 +1,4 @@
-// ), apps/server/src/textGeneration/ClaudeTextGeneration.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/textGeneration/ClaudeTextGeneration.ts @ ab3a3cd1.
 /**
  * ClaudeTextGeneration – Text generation layer using the Claude CLI.
  *

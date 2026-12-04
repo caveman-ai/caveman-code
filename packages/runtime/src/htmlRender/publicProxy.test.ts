@@ -1,4 +1,4 @@
-// ), apps/server/src/htmlRender/publicProxy.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/htmlRender/publicProxy.test.ts @ ab3a3cd1.
 // @effect-diagnostics nodeBuiltinImport:off - raw sockets speak SOCKS5 to the proxy.
 import { describe, expect, it } from "@effect/vitest";
 import { vi } from "vitest";

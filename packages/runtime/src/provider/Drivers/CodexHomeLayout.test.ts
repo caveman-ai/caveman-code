@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/Drivers/CodexHomeLayout.test.ts @ ab3a3cd1; perf from 70e3174b77.
+// Ported from T3 Code (MIT), apps/server/src/provider/Drivers/CodexHomeLayout.test.ts @ ab3a3cd1; perf from 70e3174b77.
 // @effect-diagnostics-next-line nodeBuiltinImport:off - cmd's dir tells a junction from a symlink.
 import { execFileSync } from "node:child_process";
 

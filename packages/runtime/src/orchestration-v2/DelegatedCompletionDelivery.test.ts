@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/DelegatedCompletionDelivery.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/DelegatedCompletionDelivery.test.ts @ ab3a3cd1.
 import * as SourceControlProviderRegistry from "../sourceControl/SourceControlProviderRegistry.ts";
 import * as McpProviderSessions from "@caveman-app/engine-core/server/McpProviderSessions";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";

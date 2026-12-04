@@ -1,4 +1,4 @@
-// ), packages/source-control-github/src/server/gitHubRepositoryResolution.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/source-control-github/src/server/gitHubRepositoryResolution.ts @ ab3a3cd1.
 import { normalizeGitRemoteUrl } from "@caveman-app/shared/git";
 import {
   detectSourceControlProviderFromRemoteUrl,

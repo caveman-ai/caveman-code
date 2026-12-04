@@ -37,7 +37,7 @@ export async function isDirectory(client: ListingClient, workspaceId: string, pa
 /**
  * In a project that is a folder inside its repository (`/repo/apps/web`), agents name files from the repository's
  * root (`apps/web/src/a.ts`): the path without the folder's own trailing names that it repeats, else null.
- * upstream (MIT, apps/web/src/workspaceBasenameLookup.ts @ 10b6779a2d, #14510).
+ * T3 Code's (MIT, apps/web/src/workspaceBasenameLookup.ts @ 10b6779a2d, #14510).
  */
 export function stripRepeatedWorkspacePrefix(relativePath: string, root: string): string | null {
   if (/^([/\\]|[A-Za-z]:[/\\])/.test(relativePath)) return null;

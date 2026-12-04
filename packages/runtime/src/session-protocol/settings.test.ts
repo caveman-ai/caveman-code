@@ -1,4 +1,4 @@
-// settings.set on the real runtime with upstream file-backed settings, wired as server.ts wires them: the web client sends
+// settings.set on the real runtime with T3's file-backed settings, wired as server.ts wires them: the web client sends
 // each save at once, without waiting for the one before (SettingsSaves), and settings sync applies another computer's
 // change through the same handler, so saves in flight together must each land.
 import * as fs from "node:fs";

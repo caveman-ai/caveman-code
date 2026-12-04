@@ -1,4 +1,4 @@
-// ), apps/server/src/usage/usageTranscriptStreaming.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/usage/usageTranscriptStreaming.test.ts @ ab3a3cd1.
 // @effect-diagnostics nodeBuiltinImport:off - exercise the real byte reader.
 import * as NodeFSP from "node:fs/promises";
 import * as NodeOS from "node:os";

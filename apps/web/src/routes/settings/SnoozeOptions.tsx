@@ -1,5 +1,5 @@
 // Settings > General > Snooze: the choices in a chat's Snooze menu (upstream
-// snooze presets, #26208), kept in upstream settings through settings.set's
+// snooze presets, #26208), kept in T3's settings through settings.set's
 // inbox_snooze_options. A wait from the pick or a local time on a day; up to 8.
 
 import type { SnoozeOption } from "@caveman-app/session-protocol";

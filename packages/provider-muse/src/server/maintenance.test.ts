@@ -1,4 +1,4 @@
-// ), packages/provider-muse/src/server/maintenance.test.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-muse/src/server/maintenance.test.ts @ 13aa882c22.
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { expect, it } from "@effect/vitest";
 import {

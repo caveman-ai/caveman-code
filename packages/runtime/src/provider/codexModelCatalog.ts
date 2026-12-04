@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/codexModelCatalog.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/provider/codexModelCatalog.ts @ ab3a3cd1.
 /**
  * Codex's view of its manifest catalog. Codex discovers models from its app
  * server, so the catalog only reclassifies them, moves the default, and names

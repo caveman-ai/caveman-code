@@ -1,4 +1,4 @@
-// ), packages/provider-grok/src/server/adapter.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-grok/src/server/adapter.ts @ 13aa882c22.
 import { makeProviderFailure } from "@caveman-app/engine-core/server/failure";
 import {
   XAiPromptFailureText,
@@ -168,7 +168,7 @@ const registerGrokAcpExtensions: NonNullable<AcpAdapterV2Flavor["registerExtensi
 
 /**
  * Grok intercepts exit_plan_mode and reverse-requests client approval. Capture
- * the plan into upstream proposed-plan card and abandon the native gate so the turn
+ * the plan into T3's proposed-plan card and abandon the native gate so the turn
  * does not hang (#8358; mirrors the Claude ExitPlanMode pattern).
  */
 const registerGrokExitPlanModeExtensions = ({

@@ -1,4 +1,4 @@
-// ), apps/web/src/textDirection.test.ts @ 3690c86253 (#22777).
+// Ported from T3 Code (MIT), apps/web/src/textDirection.test.ts @ 3690c86253 (#22777).
 import { describe, expect, it } from "vitest";
 import { rehypeTextDirection, textDirection } from "./text-direction.ts";
 

@@ -1,4 +1,4 @@
-// ), apps/server/src/observability/Metrics.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/observability/Metrics.test.ts @ ab3a3cd1.
 import { assert, describe, it } from "@effect/vitest";
 import { ProviderDriverKind } from "@caveman-app/protocol";
 import * as Deferred from "effect/Deferred";

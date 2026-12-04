@@ -1,4 +1,4 @@
-// ), apps/server/src/project/AgentSessionScanner.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/project/AgentSessionScanner.ts @ ab3a3cd1.
 /**
  * AgentSessionScanner - discovery of projects a user already works on.
  *
@@ -1309,7 +1309,7 @@ export const make = Effect.gen(function* () {
       const seenHomes = new Set<string>();
       for (const { instanceId, config: instance } of instances) {
         const homeVariable = source === "claudeAgent" ? "CLAUDE_CONFIG_DIR" : "CODEX_HOME";
- // Ports upstream 97e35bcf23 (#27115): a home named by a secret reference is not a path.
+        // Ports T3 Code 97e35bcf23 (#27115): a home named by a secret reference is not a path.
         const configuredHome = instance.environment?.findLast(
           (variable) => variable.name === homeVariable,
         )?.value;
@@ -1491,7 +1491,7 @@ export const make = Effect.gen(function* () {
       );
     const importedProjectsByRoot = new Map<string, (typeof importedProjects)[number]>();
     for (const project of importedProjects) {
- // Ours: imports land in upstream projects, never Caveman Code's.
+      // Ours: imports land in T3's projects, never Caveman Code's.
       if (isSessionProtocolProject(project.id)) continue;
       const projectRoot = path.resolve(expandHomePath(project.workspaceRoot, homeDir));
       importedProjectsByRoot.set(normalizeProjectPathForComparison(projectRoot), project);

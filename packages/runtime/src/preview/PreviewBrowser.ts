@@ -1,4 +1,4 @@
-// ), apps/server/src/preview/PreviewBrowser.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/preview/PreviewBrowser.ts @ ab3a3cd1.
 // @effect-diagnostics nodeBuiltinImport:off - Effect has no incremental digest.
 import * as EffectNodeStream from "@effect/platform-node/NodeStream";
 import * as HostProcess from "@caveman-app/shared/HostProcess";

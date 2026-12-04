@@ -1,4 +1,4 @@
-// ), apps/server/src/mcp/toolkits/attachment/handlers.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/mcp/toolkits/attachment/handlers.ts @ ab3a3cd1.
 import {
   ATTACHMENT_UPLOAD_URL_TTL_MS,
   type ChatAttachment,

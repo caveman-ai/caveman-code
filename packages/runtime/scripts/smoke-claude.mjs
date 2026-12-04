@@ -382,7 +382,7 @@ const reply = async (prompt) => {
     const decisions = await Promise.all(inputs.map((t) => ask({ subtype: "can_use_tool", tool_name: "Bash", input: t.input, tool_use_id: t.id, permission_suggestions: [] })));
     const words = decisions.map((decision, i) => {
       const allowed = decision?.behavior === "allow";
- // A deny's own message (the person's note, upstream #23657) is what the tool call reads; the default one says nothing more.
+      // A deny's own message (the person's note, T3's #23657) is what the tool call reads; the default one says nothing more.
       const note = !allowed && typeof decision?.message === "string" && !/^User (declined|cancelled) tool execution\.$/.test(decision.message) ? decision.message : undefined;
       write({
         type: "user", session_id: sessionId, uuid: randomUUID(), parent_tool_use_id: null,

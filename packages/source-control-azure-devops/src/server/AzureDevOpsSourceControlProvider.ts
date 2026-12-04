@@ -1,4 +1,4 @@
-// ), packages/source-control-azure-devops/src/server/AzureDevOpsSourceControlProvider.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/source-control-azure-devops/src/server/AzureDevOpsSourceControlProvider.ts @ 13aa882c22.
 import { SourceControlProviderKind } from "@caveman-app/protocol";
 import * as Effect from "effect/Effect";
 import { SourceControlProviderError, type ChangeRequest } from "@caveman-app/protocol";

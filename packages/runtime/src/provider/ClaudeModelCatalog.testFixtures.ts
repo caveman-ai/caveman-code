@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/ClaudeModelCatalog.testFixtures.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/provider/ClaudeModelCatalog.testFixtures.ts @ ab3a3cd1.
 import type { ClaudeModelCatalog } from "./ClaudeModelCatalog.ts";
 
 // Transport tests must stay independent of bundled or remote manifest contents.

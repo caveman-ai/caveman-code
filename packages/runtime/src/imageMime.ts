@@ -1,4 +1,4 @@
-// ), apps/server/src/imageMime.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/imageMime.ts @ ab3a3cd1.
 import * as Option from "effect/Option";
 import * as Mime from "effect/http/Mime";
 

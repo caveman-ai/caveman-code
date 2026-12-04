@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/ProviderTurnStartService.testkit.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/ProviderTurnStartService.testkit.ts @ ab3a3cd1.
 import { SourceControlProviderError, SourceControlProviderKind } from "@caveman-app/protocol";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";

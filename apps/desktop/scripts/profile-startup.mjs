@@ -1,4 +1,4 @@
-// ), scripts/profile-startup.mjs @ 67eebaca23 (0bc95fcdea): where the runtime's start goes,
+// Ported from T3 Code (MIT), scripts/profile-startup.mjs @ 67eebaca23 (0bc95fcdea): where the runtime's start goes,
 // as the desktop starts it. `pnpm profile:startup` starts the runtime the way the app does (its bootstrap envelope on
 // fd 3, in a scratch home, never the person's), with this file preloaded into it and every Node it starts in the
 // first 20 s, and writes per process a sampled CPU profile, a Chrome trace of module resolution, loading, synchronous

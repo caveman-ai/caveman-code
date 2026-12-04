@@ -1,4 +1,4 @@
-// ), apps/server/scripts/record-codex-app-server-replay-fixture.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/scripts/record-codex-app-server-replay-fixture.ts @ ab3a3cd1.
 import * as NodeOS from "node:os";
 
 import { CODEX_THREAD_CONFIG } from "../src/orchestration-v2/Adapters/CodexAdapterV2.ts";

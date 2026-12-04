@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/Adapters/ClaudeAgentSdkQueryRunner.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/Adapters/ClaudeAgentSdkQueryRunner.test.ts @ ab3a3cd1.
 // @effect-diagnostics nodeBuiltinImport:off -- the fake CLI and its leftover child are real processes.
 import * as ClaudeSdk from "@anthropic-ai/claude-agent-sdk";
 import * as NodeChildProcess from "node:child_process";

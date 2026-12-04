@@ -1,4 +1,4 @@
-// ), apps/server/src/environmentTheme.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/environmentTheme.ts @ ab3a3cd1.
 // @effect-diagnostics nodeBuiltinImport:off - the guarded file read needs open
 // flags (O_NOFOLLOW, O_NONBLOCK) the FileSystem service does not expose.
 /**

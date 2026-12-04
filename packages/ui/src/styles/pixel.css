@@ -22,7 +22,7 @@
 }
 
 :root {
- /* upstream mention accent, used for file references in running text. */
+  /* T3 Code's mention accent, used for file references in running text. */
   --file-chip: 189 100% 34%;
   --font-pixel: "Geist Pixel";
 

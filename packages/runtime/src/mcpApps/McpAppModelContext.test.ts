@@ -1,4 +1,4 @@
-// ), apps/server/src/mcpApps/McpAppModelContext.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/mcpApps/McpAppModelContext.test.ts @ ab3a3cd1.
 import { ThreadId, TurnItemId } from "@caveman-app/protocol";
 import { assert, it } from "@effect/vitest";
 import * as NodeSqliteClient from "@caveman-app/shared/nodeSqliteClient";

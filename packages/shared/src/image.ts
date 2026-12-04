@@ -1,4 +1,4 @@
-// ), packages/shared/src/image.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/image.ts @ ab3a3cd1.
 /**
  * Only the types a provider turn accepts. A picture the provider would reject is still a
  * file, so widening this map would promote attachments the send path cannot carry.

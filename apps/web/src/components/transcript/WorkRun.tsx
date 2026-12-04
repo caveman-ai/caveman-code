@@ -395,7 +395,7 @@ function ToolLine({ tool, terminal, image, onOpen }: { tool: ToolItem; terminal:
     ) : null;
   if (!output && command === null && sources.length === 0 && files.length === 0 && notes.length === 0 && !live) {
     if (only?.workspace_id !== undefined) return <ThreadLine workspaceId={only.workspace_id} title={only.title}>{line}</ThreadLine>;
- // An edit opens what that one step recorded in Changes (upstream #26304), not the checkout's diff.
+    // An edit opens what that one step recorded in Changes (T3 Code's #26304), not the checkout's diff.
     if (tool.name === "edit" && workspaceId !== null && tool.status !== "running") {
       return <OpenLine title="Open this edit's diff" onClick={() => openSurface(workspaceId, "diff", { item: tool.id })}>{line}</OpenLine>;
     }
@@ -557,7 +557,7 @@ export function WebSources({ sources, page = false }: { sources: ReadonlyArray<W
 const FILE_STATUS: Record<EditedFile["status"], string | null> = { added: "new", modified: null, deleted: "deleted", renamed: null };
 
 /**
- * What a patch over several files opens to (a Codex patch, upstream #22541): every file it touched, in its order, with
+ * What a patch over several files opens to (a Codex patch, T3's #22541): every file it touched, in its order, with
  * what happened to it. A file it left opens in the side panel as the turn's Changes card opens one (its diff in
  * the chat's folder, or the file itself); a deleted one has nothing to open.
  */

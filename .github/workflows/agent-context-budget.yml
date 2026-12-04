@@ -4,7 +4,7 @@ name: Agent context budget
 # branch's. scripts/agent-context-budget.test.ts keeps that file equal to the measured context (the
 # instructions every engine gets and the /mcp tool list, agent-context-size.ts), so the context can't
 # grow by editing the file. To accept growth on purpose, add the agent-context-increase label.
-# ).
+# Ported from T3 Code 394929af76 (#25785).
 on:
   pull_request:
     types: [opened, synchronize, reopened, labeled, unlabeled]

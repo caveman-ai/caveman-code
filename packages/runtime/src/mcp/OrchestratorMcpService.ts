@@ -1,4 +1,4 @@
-// ), apps/server/src/mcp/OrchestratorMcpService.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/mcp/OrchestratorMcpService.ts @ ab3a3cd1.
 import { createHash, randomUUID } from "node:crypto";
 import * as os from "node:os";
 
@@ -2971,7 +2971,7 @@ const make = Effect.gen(function* () {
               if (picked !== undefined) [engine, model] = [picked, chosen.modelSelection.model];
             }
           }
- // Under the tree's lock with the limits, as upstream child is: a builder and a child racing never both take the
+          // Under the tree's lock with the limits, as T3's child is: a builder and a child racing never both take the
           // last place. The limits run inside start, once it knows the delegation is new (admit).
           const started = yield* delegationLock(parent.thread.lineage.rootThreadId)
             .withPermits(1)(
@@ -2990,7 +2990,7 @@ const make = Effect.gen(function* () {
             .pipe(Effect.mapError((error) => failure(error.reason === "unavailable" ? "orchestration_error" : error.reason, error.message)));
           if (started !== undefined) return builderTask(started, parent.thread.modelSelection, undefined, asked !== undefined && started.engine === engine ? asked : undefined);
         }
- // upstream child runs on this computer: never in place of the one asked for.
+        // T3's child runs on this computer: never in place of the one asked for.
         if (elsewhere) return yield* failure("invalid_request", `${NOT_A_LEAD} This thread's delegated tasks run on this computer: leave out where and computerId.`);
         // An agent type's `engine:`, as automation steps honor it: unless the lead picked a target, its child runs on
         // that engine's instance (its default instance first). An engine that can't run a child here leaves the lead's.
@@ -3105,7 +3105,7 @@ const make = Effect.gen(function* () {
               );
           }
           // A Caveman Code chat's agent gets a branch named the way the app names a chat's (caveman/<slug>-<id>),
- // never upstream temporary t3/<hash>, which nothing renames here and which a pushed branch would carry.
+          // never T3's temporary t3/<hash>, which nothing renames here and which a pushed branch would carry.
           workspaceStrategy = {
             type: "worktree",
             baseRef: base.commitSha,

@@ -1,4 +1,4 @@
-// ), apps/server/src/assets/AssetAccess.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/assets/AssetAccess.ts @ ab3a3cd1.
 import type { AssetResource } from "@caveman-app/protocol";
 import {
   AssetAttachmentNotFoundError,

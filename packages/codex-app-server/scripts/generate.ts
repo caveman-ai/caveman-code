@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// ), packages/effect-codex-app-server/scripts/generate.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/effect-codex-app-server/scripts/generate.ts @ ab3a3cd1.
 // Changed: reads the schema bundle the installed `codex` CLI generates
 // (`codex app-server generate-json-schema` / `generate-ts`, with a throwaway
 // CODEX_HOME) instead of fetching a pinned ref from GitHub; no formatter pass.
@@ -134,7 +134,7 @@ const ManualSchemas: Record<string, Schema.Json> = {
 };
 
 // Codex adds plan slugs between our protocol refreshes (0.159 added `promax`).
-// upstream only uses the plan for labels, so an unknown slug must not fail the
+// T3 Code only uses the plan for labels, so an unknown slug must not fail the
 // whole `account/read` decode and take the provider down with it.
 const DefinitionOverrides: Record<string, Schema.Json> = {
   PlanType: { type: "string" },

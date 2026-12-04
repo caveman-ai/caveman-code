@@ -1,5 +1,5 @@
 // The Chief end to end on a real runtime (session-protocol/testHarness.ts): the Session Protocol
-// route, upstream orchestrator, the real Caveman engine with its model scripted (no network). The
+// route, T3's orchestrator, the real Caveman engine with its model scripted (no network). The
 // Chief's turns are answered from `chiefTurns`; every chat it starts answers from `chatTurn`.
 import { createHash } from "node:crypto";
 import * as fs from "node:fs";

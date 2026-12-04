@@ -1,4 +1,4 @@
-// ), packages/source-control-github/src/server/githubStackActions.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/source-control-github/src/server/githubStackActions.ts @ ab3a3cd1.
 import type {
   PullRequestAction,
   PullRequestMergeMethod,

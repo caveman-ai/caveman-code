@@ -2,7 +2,7 @@
 # npm package, and the desktop app built, installed and smoked. ci.yml tests the
 # other packages on Windows on every push; these run here because several of the
 # runtime's end-to-end tests are timing-sensitive on a loaded Windows runner.
-# .yml (MIT); inputs reach the scripts only
+# Ported from T3 Code's windows-tests.yml (MIT); inputs reach the scripts only
 # through env.
 # GitHub-hosted windows-2025: free for a public repository, and nightly or by hand, so off a pull request's path.
 # Actions pinned by commit.

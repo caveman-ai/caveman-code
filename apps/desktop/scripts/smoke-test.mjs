@@ -1,4 +1,4 @@
-// ), apps/desktop/scripts/smoke-test.mjs @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/desktop/scripts/smoke-test.mjs @ ab3a3cd1.
 // Launches the built app with --smoke-test (window never shown). Main waits
 // for the runtime child to answer Session Protocol engine.list with the token,
 // the page repeats the call through window.cavemanDesktop, then the app quits

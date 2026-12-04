@@ -1,4 +1,4 @@
-// ), packages/shared/src/markdownLinks.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/markdownLinks.test.ts @ ab3a3cd1.
 import { splitFilePathPosition } from "./fileLinks.ts";
 import { parseFileUrlHref } from "./fileLinks.ts";
 import { workspaceRelativeFilePath, fileBasename } from "./path.ts";

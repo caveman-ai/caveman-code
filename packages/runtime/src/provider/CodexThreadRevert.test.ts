@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/CodexThreadRevert.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/provider/CodexThreadRevert.test.ts @ ab3a3cd1.
 import { assert, it } from "@effect/vitest";
 import * as CodexClient from "@caveman-app/codex-app-server/client";
 import * as CodexReplay from "@caveman-app/codex-app-server/replay";

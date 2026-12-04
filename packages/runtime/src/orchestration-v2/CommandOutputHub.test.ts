@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/CommandOutputHub.test.ts @ a5d97921f6.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/CommandOutputHub.test.ts @ a5d97921f6.
 import { assert, it } from "@effect/vitest";
 import {
   type ModelSelection,

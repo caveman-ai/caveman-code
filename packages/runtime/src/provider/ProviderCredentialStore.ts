@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/ProviderCredentialStore.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/provider/ProviderCredentialStore.ts @ ab3a3cd1.
 import * as Digest from "effect/crypto/Digest";
 import * as Effect from "effect/Effect";
 import * as Hex from "effect/encoding/Hex";

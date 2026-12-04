@@ -1,5 +1,5 @@
-// ), packages/source-control-github/src/client/definition.ts @ ab3a3cd1.
-// Ports upstream 84537c4dd9 (#27756): a host's token may name a secret provider reference.
+// Ported from T3 Code (MIT), packages/source-control-github/src/client/definition.ts @ ab3a3cd1.
+// Ports T3 Code 84537c4dd9 (#27756): a host's token may name a secret provider reference.
 /**
  * GitHub's client definition. Browser- and React Native-safe.
  *

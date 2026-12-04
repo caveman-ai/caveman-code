@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/ProviderInstanceRegistryHydration.ts @ ab3a3cd1; perf from e9bd77ea2f.
+// Ported from T3 Code (MIT), apps/server/src/provider/ProviderInstanceRegistryHydration.ts @ ab3a3cd1; perf from e9bd77ea2f.
 /**
  * ProviderInstanceRegistryHydration — derive a `ProviderInstanceConfigMap`
  * from `ServerSettings` and keep `ProviderInstanceRegistry` in sync with it.

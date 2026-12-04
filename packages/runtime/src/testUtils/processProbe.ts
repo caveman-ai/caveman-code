@@ -1,4 +1,4 @@
-// ), apps/server/src/testUtils/processProbe.ts @ e85539ab59.
+// Ported from T3 Code (MIT), apps/server/src/testUtils/processProbe.ts @ e85539ab59.
 // @effect-diagnostics nodeBuiltinImport:off - a socket observes fixture processes after their parent exits.
 import * as NodeNet from "node:net";
 import * as Deferred from "effect/Deferred";

@@ -1,4 +1,4 @@
-// ), apps/server/src/textGeneration/ClaudeTextGeneration.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/textGeneration/ClaudeTextGeneration.test.ts @ ab3a3cd1.
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { it } from "@effect/vitest";
 import { ClaudeSettings, ProviderInstanceId } from "@caveman-app/protocol";

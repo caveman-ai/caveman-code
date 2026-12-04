@@ -1,4 +1,4 @@
-// ), packages/shared/src/devHome.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/devHome.test.ts @ ab3a3cd1.
 // @effect-diagnostics nodeBuiltinImport:off - builds real worktree layouts on disk.
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";

@@ -1,4 +1,4 @@
-// ), packages/source-control-bitbucket/src/server/bitbucketPullRequestJson.test.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/source-control-bitbucket/src/server/bitbucketPullRequestJson.test.ts @ 13aa882c22.
 import * as Result from "effect/Result";
 import { describe, expect, it } from "vitest";
 

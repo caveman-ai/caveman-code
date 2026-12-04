@@ -1,4 +1,4 @@
-// ), packages/provider-core/src/server/ProviderHost.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/provider-core/src/server/ProviderHost.ts @ ab3a3cd1.
 /**
  * ProviderHost — what a provider package may ask of the server it runs in.
  *

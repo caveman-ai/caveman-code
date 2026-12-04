@@ -1,4 +1,4 @@
-// ), packages/provider-opencode/src/server/driver.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-opencode/src/server/driver.ts @ 13aa882c22.
 import { ProviderDriverKind } from "@caveman-app/protocol";
 import { OpenCodeSettings } from "../settings.ts";
 import * as Digest from "effect/crypto/Digest";

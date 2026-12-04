@@ -1,4 +1,4 @@
-// Secret provider settings and references (upstream #25709, #27044, #27115, #27746, #27756): references round-trip
+// Secret provider settings and references (T3 Code #25709, #27044, #27115, #27746, #27756): references round-trip
 // through the stored shape older builds read, writes take only kinds and configs this build checks, and credential
 // fields declare which slots hold one.
 import { describe, expect, it } from "@effect/vitest";

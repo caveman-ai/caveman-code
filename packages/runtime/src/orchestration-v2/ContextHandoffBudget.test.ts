@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/ContextHandoffBudget.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/ContextHandoffBudget.test.ts @ ab3a3cd1.
 import type * as ProviderAdapter from "@caveman-app/engine-core/server/ProviderAdapter";
 import { assert, describe, it } from "@effect/vitest";
 import {

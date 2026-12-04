@@ -1,4 +1,4 @@
-// ), packages/provider-cursor/src/server/accountCache.test.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-cursor/src/server/accountCache.test.ts @ 13aa882c22.
 import { assert, describe, it } from "@effect/vitest";
 
 import { cursorFetchRange, mergeCursorFetch } from "./accountCache.ts";

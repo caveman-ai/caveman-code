@@ -1,4 +1,4 @@
-// ), apps/server/src/http.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/http.ts @ ab3a3cd1.
 import * as Mime from "effect/http/Mime";
 import {
   AuthOrchestrationOperateScope,

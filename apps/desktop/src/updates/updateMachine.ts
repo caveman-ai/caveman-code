@@ -1,7 +1,7 @@
-// ), apps/desktop/src/updates/updateMachine.ts @ 67eebaca23.
+// Ported from T3 Code (MIT), apps/desktop/src/updates/updateMachine.ts @ 67eebaca23.
 // The updater's state as pure transitions, one per thing electron-updater (or the person) does, so every path is
 // tested without Electron. Ours downloads in the background as soon as an update is found, so upstream "available"
-// folds into "downloading", and "ready" is upstream "downloaded": on macOS only once Squirrel.Mac took the download
+// folds into "downloading", and "ready" is T3's "downloaded": on macOS only once Squirrel.Mac took the download
 // (src/updates/DesktopUpdates.ts).
 import { channelOf, offerable, type UpdateChannel } from "./updateChannels.ts";
 

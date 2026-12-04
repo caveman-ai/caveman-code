@@ -1,4 +1,4 @@
-// ), packages/provider-opencode/src/server/OpenCodeRuntime.environment.test.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-opencode/src/server/OpenCodeRuntime.environment.test.ts @ 13aa882c22.
 import type { OpencodeClient } from "@opencode-ai/sdk/v2";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { it as effectIt } from "@effect/vitest";

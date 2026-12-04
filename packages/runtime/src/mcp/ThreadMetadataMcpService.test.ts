@@ -1,4 +1,4 @@
-// ), apps/server/src/mcp/ThreadMetadataMcpService.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/mcp/ThreadMetadataMcpService.test.ts @ ab3a3cd1.
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import { expect, it } from "@effect/vitest";
 import { EnvironmentId, ProviderInstanceId, ThreadId } from "@caveman-app/protocol";

@@ -1,4 +1,4 @@
-// ), packages/contracts/src/providerPolicy.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/contracts/src/providerPolicy.ts @ ab3a3cd1.
 import {
   ChatImageAttachment,
   ChatFileAttachment,
@@ -36,7 +36,7 @@ export const DEFAULT_RUNTIME_MODE: RuntimeMode = "full-access";
 /** grill: the agent interviews the user, one round of questions at a time, before anything is built. */
 export const ProviderInteractionModeLiteral = Schema.Literals(["default", "grill"]);
 // Caveman Code has no plan mode. Event logs and projections written before
-// grill mode still hold upstream "plan"; it reads as "default".
+// grill mode still hold T3's "plan"; it reads as "default".
 export const ProviderInteractionMode = Schema.Literals(["default", "grill", "plan"]).pipe(
   Schema.decodeTo(
     ProviderInteractionModeLiteral,

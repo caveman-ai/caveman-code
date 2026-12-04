@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/Drivers/CodexDriver.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/provider/Drivers/CodexDriver.test.ts @ ab3a3cd1.
 import * as ServerSecretStore from "../../auth/ServerSecretStore.ts";
 import * as ServerEnvironment from "../../environment/ServerEnvironment.ts";
 // @effect-diagnostics nodeBuiltinImport:off

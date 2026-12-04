@@ -1,4 +1,4 @@
-// ), packages/effect-codex-app-server/src/schema.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/effect-codex-app-server/src/schema.ts @ ab3a3cd1.
 export * from "./_generated/schema.gen.ts";
 export * from "./_generated/meta.gen.ts";
 export * from "./_generated/namespaces.gen.ts";

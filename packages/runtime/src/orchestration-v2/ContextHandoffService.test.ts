@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/ContextHandoffService.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/ContextHandoffService.test.ts @ ab3a3cd1.
 import { assert, it } from "@effect/vitest";
 import {
   ContextTransferId,
@@ -187,7 +187,7 @@ it.layer(layerTest)("ContextHandoffService legacy import", (it) => {
   );
 });
 
-// upstream #29572: a long message cut for merge-back context never splits an emoji, which a provider's JSON parser rejects.
+// T3's #29572: a long message cut for merge-back context never splits an emoji, which a provider's JSON parser rejects.
 it.effect("merge-back context never cuts an emoji in half", () =>
   Effect.gen(function* () {
     const service = yield* ContextHandoffService.ContextHandoffServiceV2;
@@ -210,7 +210,7 @@ it.effect("merge-back context never cuts an emoji in half", () =>
   }).pipe(Effect.provide(layerTest)),
 );
 
-// upstream #29905: a multi-file patch names every file it touched, not just the first.
+// T3's #29905: a multi-file patch names every file it touched, not just the first.
 it.effect("merge-back context names every file of a multi-file patch", () =>
   Effect.gen(function* () {
     const service = yield* ContextHandoffService.ContextHandoffServiceV2;

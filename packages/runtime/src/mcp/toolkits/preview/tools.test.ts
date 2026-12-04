@@ -1,4 +1,4 @@
-// ), apps/server/src/mcp/toolkits/preview/tools.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/mcp/toolkits/preview/tools.test.ts @ ab3a3cd1.
 import { expect, it } from "@effect/vitest";
 import { Tool } from "effect/ai";
 

@@ -1,4 +1,4 @@
-// ), apps/server/src/ws.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/ws.ts @ ab3a3cd1.
 import { OrchestrationDispatchCommandError } from "@caveman-app/protocol";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Orchestrator from "./orchestration-v2/Orchestrator.ts";

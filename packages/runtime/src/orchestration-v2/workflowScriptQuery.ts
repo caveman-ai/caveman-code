@@ -1,4 +1,4 @@
-// ), apps/server/src/orchestration-v2/workflowScriptQuery.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/orchestration-v2/workflowScriptQuery.ts @ ab3a3cd1.
 import { OrchestrationGetWorkflowScriptError } from "@caveman-app/protocol";
 import * as Effect from "effect/Effect";
 import { readContainedWorkflowFile } from "./workflowFileRead.ts";

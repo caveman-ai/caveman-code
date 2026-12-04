@@ -1,4 +1,4 @@
-// ), packages/source-control-gitlab/src/server/gitLabChangeRequestTemplate.ts @ 30a7330c6a.
+// Ported from T3 Code (MIT), packages/source-control-gitlab/src/server/gitLabChangeRequestTemplate.ts @ 30a7330c6a.
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 

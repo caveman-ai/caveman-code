@@ -234,7 +234,7 @@ function ModelSettings({ project }: { project: Project }) {
   });
 }
 
-/** The project's permissions for new chats, over Settings > General (upstream project override). */
+/** The project's permissions for new chats, over Settings > General (T3's project override). */
 function AccessSetting({ project }: { project: Project }) {
   const { client } = useRuntimeClient();
   const settings = useRuntimeSelector((v) => v.settings);

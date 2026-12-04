@@ -1,4 +1,4 @@
-// ), packages/shared/src/nodeRuntime.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/nodeRuntime.ts @ ab3a3cd1.
 import * as NodeFS from "node:fs";
 
 import * as Effect from "effect/Effect";

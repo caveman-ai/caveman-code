@@ -1,4 +1,4 @@
-// ), apps/server/src/project/ProjectCloneTracker.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/project/ProjectCloneTracker.test.ts @ ab3a3cd1.
 import { SourceControlProviderKind } from "@caveman-app/protocol";
 import { describe, expect, it } from "@effect/vitest";
 import {

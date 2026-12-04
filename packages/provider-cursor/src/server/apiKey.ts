@@ -1,4 +1,4 @@
-// ), packages/provider-cursor/src/server/apiKey.ts @ af00cf73e1.
+// Ported from T3 Code (MIT), packages/provider-cursor/src/server/apiKey.ts @ af00cf73e1.
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as HttpClient from "effect/http/HttpClient";

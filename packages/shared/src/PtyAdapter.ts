@@ -1,4 +1,4 @@
-// ), packages/shared/src/PtyAdapter.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/PtyAdapter.ts @ ab3a3cd1.
 /**
  * PtyAdapter - Terminal PTY adapter service contract.
  *

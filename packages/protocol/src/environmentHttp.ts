@@ -1,4 +1,4 @@
-// ), packages/contracts/src/environmentHttp.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/contracts/src/environmentHttp.ts @ ab3a3cd1.
 import * as Context from "effect/Context";
 import type * as DateTime from "effect/DateTime";
 import * as Schema from "effect/Schema";

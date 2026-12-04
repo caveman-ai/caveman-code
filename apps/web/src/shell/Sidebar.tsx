@@ -1366,7 +1366,7 @@ type QueueProject = { readonly id: string; readonly name: string; readonly repos
  * it is called done or snoozed. Then the folded shelves, Snoozed and Archived (Restore brings one back). Done,
  * Snoozed and Archived sit at the column's foot, so a short live list never has them right under it. The Done shelf's header carries its rules: when a
  * done chat is archived, when a quiet one is marked done, and Archive all. On hover a row's status gives way to Done,
- * upstream settle; a right-click opens Snooze, Pin and the rest.
+ * T3's settle; a right-click opens Snooze, Pin and the rest.
  */
 function Queue({ workspaces, projects, empty }: { workspaces: ReadonlyArray<WorkspaceView>; projects: ReadonlyArray<QueueProject>; empty: string }) {
   const statuses = useAllStatuses();
@@ -1600,7 +1600,7 @@ function SectionHeader({ label, count, open, onToggle }: { label: string; count?
 }
 
 /**
- * A queue section's header, upstream (CollapsibleSectionHeader): its name, a hairline to the edge, the shelf's own control
+ * A queue section's header, T3's (CollapsibleSectionHeader): its name, a hairline to the edge, the shelf's own control
  * (`end`), and on a shelf that folds the chevron, down while open. The whole header folds it; `end` sits above that.
  */
 function ShelfHeader({ label, open, onToggle, end }: { label: string; open?: boolean; onToggle?: () => void; end?: ReactNode }) {
@@ -1630,7 +1630,7 @@ const SHELF_FIRST = 10;
 const SHELF_PAGE = 25;
 
 /**
- * A queue section that folds, the choice kept on this device (upstream shelves): Working and Ready for review start open,
+ * A queue section that folds, the choice kept on this device (T3's shelves): Working and Ready for review start open,
  * Done, Snoozed and Archived folded (Done, opened, shows its first ten). Folded, a shelf still shows the chat that is
  * open (`openId`), so the chat in front of the person never vanishes behind a fold. A snoozed chat comes back when it
  * wakes; a done one with its next message, or with Undo; an archived one with Restore.
@@ -1697,7 +1697,7 @@ function ArchivedShelf({ projects, now, openId }: { projects: ReadonlyMap<string
   );
 }
 
-/** An archived chat's row: upstream slim row a step quieter, its project's name and when it was archived; Restore on hover. */
+/** An archived chat's row: T3's slim row a step quieter, its project's name and when it was archived; Restore on hover. */
 function ArchivedRow({ workspace, project, now, busy, onRestore }: { workspace: Workspace; project: QueueProject | undefined; now: number; busy: boolean; onRestore: () => void }) {
   const navigate = useNavigate();
   const { workspaceId } = useParams();
@@ -1898,7 +1898,7 @@ function ProjectFolder({
   const [opened, setOpened] = useState<"all" | FolderCutoff | null>(null);
   // Its menu (a right-click, or the menu key and Shift+F10 on the focused row): where in the row it opens.
   const [menu, setMenu] = useState<{ readonly open: boolean; readonly x: number; readonly y: number }>({ open: false, x: 0, y: 0 });
- // Shut, a folder says the most pressing thing among its chats (upstream project status, resolveProjectStatusIndicator).
+  // Shut, a folder says the most pressing thing among its chats (T3's project status, resolveProjectStatusIndicator).
   const statuses = useAllStatuses();
   const folded = useMemo(() => (opened === "all" ? { shown: [...rows], hidden: 0 } : folderRowsShown(rows, FOLDER_ROWS, statuses, opened ?? undefined)), [rows, statuses, opened]);
   const shown = folded.shown;
@@ -3574,14 +3574,14 @@ function useChatRow(workspace: WorkspaceView) {
   return { props, tone, where };
 }
 
-/** upstream slim row (36px): a settled or snoozed chat, one line. */
+/** T3's slim row (36px): a settled or snoozed chat, one line. */
 const SLIM = "flex h-9 w-full items-center gap-2.5 rounded-md px-2.5 text-left text-[14px]";
 /** A row's actions on hover: in its status's place, at the row's right edge. */
 const ROW_ACTIONS = "pointer-events-none absolute right-1.5 flex items-center opacity-0 transition-opacity duration-75 group-hover/row:pointer-events-auto group-hover/row:opacity-100 has-[:focus-visible]:pointer-events-auto has-[:focus-visible]:opacity-100";
 const ROW_ACTION = "inline-flex h-6 cursor-pointer items-center gap-1 rounded-md px-1.5 text-[12px] text-muted-foreground outline-none transition-colors duration-75 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-35";
 
 /**
- * A queue row, upstream two sizes. Pinned, Needs you, Working and Ready for review are cards: the title, its pull
+ * A queue row, T3's two sizes. Pinned, Needs you, Working and Ready for review are cards: the title, its pull
  * request's glyph and its status (or, on Ready for review, how long ago it moved); under them, in up to two lines,
  * what the chat says: the ask while it waits on you, else its latest answer (Workspace.activity.last_reply), else what
  * waits to land; and last, small, its project with a repo mark and, while it works, its spinner and clock. Done and Snoozed are slim (36px): where its work lives,

@@ -1,4 +1,4 @@
-// ), packages/shared/src/oauthScope.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), packages/shared/src/oauthScope.ts @ ab3a3cd1.
 import * as Schema from "effect/Schema";
 
 const OAUTH_SCOPE_TOKEN = /^[\u0021\u0023-\u005b\u005d-\u007e]+$/u;

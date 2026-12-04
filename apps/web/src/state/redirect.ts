@@ -1,7 +1,7 @@
 import type { TranscriptItem } from "./transcript-model.ts";
 
 /**
- * A message sent while approvals wait redirects the agent (upstream #21503): the box stays usable, and Send first
+ * A message sent while approvals wait redirects the agent (T3 Code's #21503): the box stays usable, and Send first
  * declines every approval the chat shows, then the message goes. An approval left waiting would hold the agent, so
  * the message would sit behind it.
  */
@@ -24,7 +24,7 @@ export function waitingApprovals(items: ReadonlyArray<TranscriptItem>, out: Wait
 }
 
 /**
- * The approval a message sent now answers as its deny's note (upstream #23657), rather than declining it and sending the
+ * The approval a message sent now answers as its deny's note (T3's #23657), rather than declining it and sending the
  * message as a new prompt: the one approval waiting, when its deny takes a note and the message is words only (a note
  * carries no attachments). With several waiting, or one that takes no note, the message redirects as before.
  */

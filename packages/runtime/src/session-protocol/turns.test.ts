@@ -1,4 +1,4 @@
-// turn.submit kinds onto upstream steering and queue: queue goes to the back,
+// turn.submit kinds onto T3's steering and queue: queue goes to the back,
 // followup ahead of the queue, steer into the running turn; interrupt keeps
 // what waits behind it. Real Claude adapter and SDK on scripts/smoke-claude.mjs.
 import * as fs from "node:fs";
@@ -90,7 +90,7 @@ test("a new chat opens before its worktree: the person's message, then the workt
   const done = events.findIndex((e) => e.type === "tool.done");
   expect(events[done]).toMatchObject({ item_id: `worktree:${w.id}`, payload: { status: "completed" } });
   expect(done).toBeLessThan(events.findIndex((e) => e.type === "turn.started"));
- // The task once (upstream own record of it is not shown again), then the one sent meanwhile.
+  // The task once (T3's own record of it is not shown again), then the one sent meanwhile.
   expect(userTexts(events)).toEqual(["the task", "after"]);
   expect(events.filter((e) => e.type === "message.done" && e.payload.role === "assistant").map((e) => e.type === "message.done" && e.payload.text)).toEqual([
     "smoke ok: the task",
@@ -379,7 +379,7 @@ test("queue, followup, steer and interrupt", async () => {
   // Clients see it as held (paused after Stop), from queue.list and from the queue.updated Stop sent.
   expect((await client.call("queue.list", { session_id: w.session_id })).turns.map((t) => [t.text, t.held])).toEqual([["seven", true]]);
   expect(events.filter((e) => e.type === "queue.updated").at(-1)?.payload).toMatchObject({ turns: [{ text: "seven", held: true }] });
- // A real turn outlasts the resume that follows its start (upstream Resume does the same pair).
+  // A real turn outlasts the resume that follows its start (T3's Resume does the same pair).
   const next = await submit("t8", "followup", "slow: eight");
   expect(next.disposition).toBe("started");
   await until(() => events.some((e) => e.type === "turn.done" && e.turn_id === behind.turn_id), 30_000);
@@ -397,7 +397,7 @@ test("queue, followup, steer and interrupt", async () => {
 });
 
 test("turn.submit with effort low reaches the engine's model selection", async () => {
- // The model's effort options, as the provider snapshot (upstream ProviderRegistry) lists them.
+  // The model's effort options, as the provider snapshot (T3's ProviderRegistry) lists them.
   const providers = Layer.succeed(ProviderRegistry.ProviderRegistry, {
     getProviders: Effect.succeed([
       {

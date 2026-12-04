@@ -1,4 +1,4 @@
-// ), apps/server/src/auth/EnvironmentAuth.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/auth/EnvironmentAuth.ts @ ab3a3cd1.
 import {
   AuthAccessTokenType,
   AuthAccessWriteScope,

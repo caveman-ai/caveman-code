@@ -1,4 +1,4 @@
-// ), packages/provider-grok/src/server/status.ts @ 13aa882c22; perf from c632d7e96b.
+// Ported from T3 Code (MIT), packages/provider-grok/src/server/status.ts @ 13aa882c22; perf from c632d7e96b.
 import {
   type CustomModelSetting,
   type ModelCapabilities,

@@ -1,4 +1,4 @@
-// ), packages/provider-muse/src/server/driver.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-muse/src/server/driver.ts @ 13aa882c22.
 import { ProviderDriverKind } from "@caveman-app/protocol";
 import { MuseSettings } from "../settings.ts";
 import * as HostProcess from "@caveman-app/shared/HostProcess";

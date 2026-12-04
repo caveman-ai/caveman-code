@@ -1,4 +1,4 @@
-// ), packages/provider-cursor/src/server/driver.ts @ 13aa882c22.
+// Ported from T3 Code (MIT), packages/provider-cursor/src/server/driver.ts @ 13aa882c22.
 import {
   ProviderDriverKind,
   ProviderSetupError,

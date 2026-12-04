@@ -1,4 +1,4 @@
-// ), apps/server/src/checkpointing/CheckpointStore.ts @ ab3a3cd1; perf from 87ae8d5815.
+// Ported from T3 Code (MIT), apps/server/src/checkpointing/CheckpointStore.ts @ ab3a3cd1; perf from 87ae8d5815.
 /**
  * CheckpointStore - Repository interface for filesystem-backed workspace checkpoints.
  *

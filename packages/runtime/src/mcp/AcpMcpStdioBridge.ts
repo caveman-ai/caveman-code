@@ -1,4 +1,4 @@
-// ), apps/server/src/mcp/AcpMcpStdioBridge.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/mcp/AcpMcpStdioBridge.ts @ ab3a3cd1.
 // The bridge relays opaque JSON-RPC lines verbatim; schema-decoding foreign
 // payloads here would reject traffic it must pass through untouched.
 // @effect-diagnostics nodeBuiltinImport:off preferSchemaOverJson:off

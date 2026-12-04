@@ -1,4 +1,4 @@
-// ), apps/server/src/mcp/toolkits/attachment/tools.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/mcp/toolkits/attachment/tools.ts @ ab3a3cd1.
 import { McpAttachmentInput } from "./input.ts";
 import {
   AttachmentCreateUploadUrlInput,

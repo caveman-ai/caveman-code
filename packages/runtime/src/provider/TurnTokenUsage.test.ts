@@ -1,4 +1,4 @@
-// ), apps/server/src/provider/TurnTokenUsage.test.ts @ ab3a3cd1.
+// Ported from T3 Code (MIT), apps/server/src/provider/TurnTokenUsage.test.ts @ ab3a3cd1.
 import * as NodeFS from "node:fs";
 import { describe, expect, it } from "vitest";
 import { claudeTurnWebSearches, normalizeClaudeTurnTokenUsage } from "./ClaudeTurnTokenUsage.ts";

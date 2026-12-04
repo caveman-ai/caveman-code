@@ -4,7 +4,7 @@
 // says `parked`; a message meanwhile waits in Cloud's queue. After the computer went down and woke on the same disk, or
 // the stop was called off, the turn carries on, told what already ran, and the queued message is answered. A tool that
 // outlives the stop's deadline is never cut by the runtime and never acknowledged: Cloud takes the computer down
-// mid-tool, and after the wake the turn carries on as after any crash (upstream restart continuation), told that a command
+// mid-tool, and after the wake the turn carries on as after any crash (T3's restart continuation), told that a command
 // it started may or may not have finished, and nothing carries it on a second time. A person's message to a computer
 // parked for an idle stop calls the stop off at once: the heartbeat that follows says the computer is in use.
 //

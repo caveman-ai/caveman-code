@@ -4,7 +4,7 @@
 // leaving the tab, the workspace or the page only detaches; reopening
 // attaches and replays the scrollback. Only the user closing the tab (the
 // registry's onClose) or Kill ends it. The floating action pill follows
-// upstream ThreadTerminalDrawer (MIT, apps/web/src/components/
+// T3 Code's ThreadTerminalDrawer (MIT, apps/web/src/components/
 // ThreadTerminalDrawer.tsx @ ab3a3cd1).
 //
 // Two effects: the view (one xterm per mount and Restart) and the link (open

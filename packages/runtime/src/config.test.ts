@@ -1,4 +1,4 @@
-// ), apps/server/src/config.test.ts @ 42da166d13.
+// Ported from T3 Code (MIT), apps/server/src/config.test.ts @ 42da166d13.
 import * as OtelEnvironment from "@caveman-app/shared/otelEnvironment";
 import { assert, describe, it } from "@effect/vitest";
 

@@ -1,5 +1,5 @@
-// ), apps/server/src/settingsSecrets.ts @ ab3a3cd1.
-// Ports upstream 97e35bcf23 (#27115) and 81899ce04c (#27746): a secret provider reference is not
+// Ported from T3 Code (MIT), apps/server/src/settingsSecrets.ts @ ab3a3cd1.
+// Ports T3 Code 97e35bcf23 (#27115) and 81899ce04c (#27746): a secret provider reference is not
 // itself a secret, so it is stored and shown as written and never goes to the secret store.
 import {
   AntigravitySettings,
