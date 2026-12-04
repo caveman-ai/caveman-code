@@ -141,7 +141,7 @@ describe("web_search", () => {
     const out = refusal(await web.search({ query: "effect schema" }));
     expect(out.code).toBe("provider_unavailable");
     expect(out.message).toBe(
-      "Web search is not set up. The person turns on Caveman credits in Settings > Account, or adds a Brave Search, Perplexity or Exa API key in Settings > Models & keys > Web search. web_fetch still reads a link the person writes in this chat.",
+      "Web search is not set up. The person turns on Caveman credits in Settings > Account, or adds a Brave Search, Perplexity, Exa or Keenable API key in Settings > Models & keys > Web search. web_fetch still reads a link the person writes in this chat.",
     );
   });
 

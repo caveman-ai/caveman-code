@@ -933,7 +933,7 @@ export type EngineProvider = typeof EngineProvider.Type;
  * A provider the Caveman engine's web tools take a person's own key for: the web_search
  * providers, and Firecrawl, which reads the pages web_fetch can't on its own.
  */
-export const WebSearchProvider = Schema.Literals(["brave", "perplexity", "exa", "firecrawl"]).annotate({ identifier: "WebSearchProvider" });
+export const WebSearchProvider = Schema.Literals(["brave", "perplexity", "exa", "keenable", "firecrawl"]).annotate({ identifier: "WebSearchProvider" });
 export type WebSearchProvider = typeof WebSearchProvider.Type;
 
 /**

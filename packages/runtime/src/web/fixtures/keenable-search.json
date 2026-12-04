@@ -1,0 +1,22 @@
+{
+  "query": "undici connect lookup",
+  "mode": "pro",
+  "results": [
+    {
+      "title": "undici Agent connect options",
+      "url": "https://undici.nodejs.org/#/docs/api/Agent",
+      "description": "",
+      "snippet": "connect: ConnectOptions | Function — options for the connector, such as lookup.\n\nPass a function to build the socket yourself.",
+      "published_at": "2026-07-14T00:00:00Z",
+      "acquired_at": "2026-11-03T08:57:22Z"
+    },
+    {
+      "title": "undici/docs/api/Connector.md",
+      "url": "https://github.com/nodejs/undici/blob/main/docs/api/Connector.md",
+      "description": "",
+      "snippet": "A connector is a function that opens the socket for a request.",
+      "acquired_at": "2026-11-20T10:12:00Z"
+    }
+  ],
+  "usage": { "sku": "search.pro", "quantity": 1, "credits": 1, "billed": false }
+}

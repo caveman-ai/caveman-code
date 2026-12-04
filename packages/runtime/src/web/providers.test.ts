@@ -82,6 +82,40 @@ describe("runProviderSearch", () => {
     expect(out.costUsd).toBe(0.008);
   });
 
+  it("asks Keenable with X-API-Key, a snippet cap, no cards and its site and date filters, and keeps the cost it reports", async () => {
+    const wire = recording(200, fixture("keenable-search.json"));
+    const out = await runProviderSearch("keenable", "keen-key", { query: "undici connect lookup", count: 4, freshness: "year", domains: ["https://undici.nodejs.org"] }, wire.fetchImpl);
+    expect(wire.calls[0]!.url).toBe("https://api.keenable.ai/v1/search");
+    expect(wire.calls[0]!.init.method).toBe("POST");
+    expect(wire.headers().get("x-api-key")).toBe("keen-key");
+    expect(wire.sent()).toEqual({
+      query: "undici connect lookup",
+      max_results: 4,
+      snippet_max_length: 3000,
+      disable_cards: true,
+      site: "undici.nodejs.org",
+      published_after: "365d",
+    });
+    expect(out.results).toEqual([
+      {
+        url: "https://undici.nodejs.org/#/docs/api/Agent",
+        title: "undici Agent connect options",
+        date: "2026-07-14",
+        excerpts: ["connect: ConnectOptions | Function — options for the connector, such as lookup.", "Pass a function to build the socket yourself."],
+      },
+    ]);
+    expect(out.costUsd).toBe(0.004);
+  });
+
+  it("puts several Keenable sites in the query as site: operators and keeps snippets within the API's 180 to 10,000", async () => {
+    const wire = recording(200, { query: "q", mode: "pro", results: [] });
+    await runProviderSearch("keenable", "k", { query: "effect typescript", count: 10, domains: ["effect.website", "github.com"] }, wire.fetchImpl);
+    expect(wire.sent()).toEqual({ query: "effect typescript site:effect.website site:github.com", max_results: 10, snippet_max_length: 1200, disable_cards: true });
+    const one = recording(200, { results: [] });
+    await runProviderSearch("keenable", "k", { query: "q", count: 1 }, one.fetchImpl);
+    expect(one.sent().snippet_max_length).toBe(10_000);
+  });
+
   it.each([
     [401, "auth"],
     [403, "auth"],
@@ -116,6 +150,7 @@ describe("runProviderSearch", () => {
   it("prices an Exa search at its list price, highlights included", () => {
     expect(webProviderInfo("exa").listPriceUsd(10)).toBe(0.007);
     expect(webProviderInfo("brave").listPriceUsd(10)).toBe(0.005);
+    expect(webProviderInfo("keenable").listPriceUsd(10)).toBe(0.004);
   });
 
   it("names a network failure as unavailable", async () => {

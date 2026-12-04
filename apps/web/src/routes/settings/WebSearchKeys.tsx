@@ -19,6 +19,12 @@ export const WEB_PROVIDERS: ReadonlyArray<{ id: Provider; label: string; line: s
   { id: "perplexity", label: "Perplexity", line: "Tried when Brave Search is busy or not set. Doesn't train on your searches.", keyUrl: "https://www.perplexity.ai/account/api/keys" },
   { id: "exa", label: "Exa", line: "Used only once you add its key. Exa may use your searches to improve its service.", keyUrl: "https://dashboard.exa.ai/api-keys" },
   {
+    id: "keenable",
+    label: "Keenable",
+    line: "Used only once you add its key. Keenable logs searches on its default data policy, with or without a key.",
+    keyUrl: "https://app.keenable.ai/console/api-keys",
+  },
+  {
     id: "firecrawl",
     label: "Firecrawl",
     line: "Reads pages the agent can't open itself, like JavaScript apps and sites with bot checks. Only those addresses go to Firecrawl.",

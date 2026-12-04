@@ -1,10 +1,10 @@
-// The web search providers (docs/ "Search providers and keys"): Brave LLM Context, Perplexity Search and
-// Exa, each turned into one result shape, `{ url, title, date?, excerpts[] }`, under one budget of about 3k tokens
+// The web search providers (docs/ "Search providers and keys"): Brave LLM Context, Perplexity Search, Exa
+// and Keenable, each turned into one result shape, `{ url, title, date?, excerpts[] }`, under one budget of about 3k tokens
 // and 10 results. Plain async on purpose: the provider eval (scripts/web-eval) imports `runProviderSearch` as is.
 // The runtime's own search (WebTools.ts) adds keys, failover, caches and caps around it.
 import { cutToFit, jsonBytes, MAX_URL_CHARS } from "./inline.ts";
 
-export type WebProviderId = "brave" | "perplexity" | "exa";
+export type WebProviderId = "brave" | "perplexity" | "exa" | "keenable";
 export type WebFreshness = "day" | "week" | "month" | "year";
 
 export interface WebSearchRequest {
@@ -28,7 +28,7 @@ export interface WebSearchResponse {
   readonly results: ReadonlyArray<WebResult>;
   /** Characters / 4 over titles, URLs and excerpts. */
   readonly tokensApprox: number;
-  /** What the provider says the call cost, when it says (Exa). */
+  /** What the provider says the call cost, when it says (Exa, Keenable). */
   readonly costUsd?: number;
 }
 
@@ -62,7 +62,7 @@ export interface WebProviderInfo {
   readonly cacheable: boolean;
 }
 
-/** In the order searches try them (Exa only once the person adds its key). */
+/** In the order searches try them (Exa and Keenable only once the person adds their key). */
 export const WEB_PROVIDERS: ReadonlyArray<WebProviderInfo> = [
   // $5 per 1,000 calls (brave.com/search/api, read 2026-10-18).
   { id: "brave", label: "Brave Search", keyUrl: "https://api-dashboard.search.brave.com/app/keys", listPriceUsd: () => 0.005, cacheable: true },
@@ -71,6 +71,9 @@ export const WEB_PROVIDERS: ReadonlyArray<WebProviderInfo> = [
   // $7 per 1,000 auto searches, up to 10 results with contents or highlights included; only summaries cost more
   // (exa.ai/pricing, read 2026-10-18). Exa also reports each call's cost, which the spend row prefers.
   { id: "exa", label: "Exa", keyUrl: "https://dashboard.exa.ai/api-keys", listPriceUsd: () => 0.007, cacheable: false },
+  // $4 per 1,000 requests after a free 100,000 a month, the same for 1 result or 50 (docs.keenable.ai/pricing, read
+  // 2026-12-01). Keenable reports each call's cost too. Not cached: its terms say nothing either way about keeping results.
+  { id: "keenable", label: "Keenable", keyUrl: "https://app.keenable.ai/console/api-keys", listPriceUsd: () => 0.004, cacheable: false },
 ];
 
 export const webProviderInfo = (id: WebProviderId): WebProviderInfo => WEB_PROVIDERS.find((p) => p.id === id)!;
@@ -285,8 +288,57 @@ export function exaCall(apiKey: string, request: WebSearchRequest, now: Date = n
   };
 }
 
+/** One credit of Keenable's `usage.credits` (docs.keenable.ai/api-reference/search, "usage"). */
+const KEENABLE_CREDIT_USD = 0.004;
+
+/**
+ * Keenable's search: ranked pages with a query-chosen snippet each (api.keenable.ai/v1/search). One site goes in
+ * `site`; several go in the query as `site:` operators, and the results are filtered by host after. Cards
+ * (cards.keenable.ai, gone after a day) are turned off so every URL stays one web_fetch can read later.
+ */
+export function keenableCall(apiKey: string, request: WebSearchRequest): ProviderCall {
+  const count = clampCount(request.count);
+  const domains = (request.domains ?? []).map(normalizeDomain).filter(Boolean);
+  const sites = domains.length > 1 ? ` ${domains.map((d) => `site:${d}`).join(" ")}` : "";
+  const body = {
+    query: `${request.query}${sites}`,
+    max_results: count,
+    // The API takes 180 to 10,000 characters a snippet; fitResults cuts to the byte budget after.
+    snippet_max_length: Math.min(10_000, Math.max(180, Math.floor(BUDGET_BYTES / count))),
+    disable_cards: true,
+    ...(domains.length === 1 ? { site: domains[0] } : {}),
+    ...(request.freshness === undefined ? {} : { published_after: `${DAYS[request.freshness]}d` }),
+  };
+  return {
+    url: "https://api.keenable.ai/v1/search",
+    init: {
+      method: "POST",
+      headers: { "X-API-Key": apiKey, "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(body),
+    },
+    parse: (raw) => {
+      const credits = record(record(raw).usage).credits;
+      return {
+        results: list(record(raw).results).map((entry) => {
+          const r = record(entry);
+          const date = dateOnly(r.published_at);
+          // One snippet per page, in markdown: each paragraph its own excerpt.
+          return { url: str(r.url), title: str(r.title), ...(date ? { date } : {}), excerpts: str(r.snippet).split(/\n{2,}/) };
+        }),
+        ...(typeof credits === "number" ? { costUsd: credits * KEENABLE_CREDIT_USD } : {}),
+      };
+    },
+  };
+}
+
 export const providerCall = (provider: WebProviderId, apiKey: string, request: WebSearchRequest): ProviderCall =>
-  provider === "brave" ? braveCall(apiKey, request) : provider === "perplexity" ? perplexityCall(apiKey, request) : exaCall(apiKey, request);
+  provider === "brave"
+    ? braveCall(apiKey, request)
+    : provider === "perplexity"
+      ? perplexityCall(apiKey, request)
+      : provider === "keenable"
+        ? keenableCall(apiKey, request)
+        : exaCall(apiKey, request);
 
 export const failureOf = (status: number): WebProviderFailure =>
   status === 401 || status === 403 ? "auth" : status === 429 || status === 402 ? "limit" : status >= 500 ? "unavailable" : "invalid";
