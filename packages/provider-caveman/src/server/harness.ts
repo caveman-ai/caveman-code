@@ -1,5 +1,5 @@
 /**
- * The Caveman engine is the Caveman harness (`@caveman-ai/harness`, v4; `vendor/`): the loop, surfaces and policy
+ * The Caveman engine is the Caveman harness (`@caveman-ai/harness`; `vendor/`): the loop, surfaces and policy
  * measured against Claude Code and Codex, run in process. The adapter keeps everything a session is in the app (keys
  * and sign-ins, the egress scrub, the journal, approvals, steering, items, Auto); this module is what the harness
  * needs from the app and what the app needs from the harness:

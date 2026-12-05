@@ -8,7 +8,7 @@
  *     [--exec local[:<dir>] | docker:<container>:<dir> | backend:<container>:<dir>] [--max-wall-s 900]
  *
  * The engine is the harness (harness.ts), as adapter.ts builds a coding thread's session: the app loadout for the
- * model (v4's compact surface plus programs on Claude, Codex's exec surface on GPT), the task's MCP servers reached
+ * model (the harness's compact surface plus programs on Claude, Codex's exec surface on GPT), the task's MCP servers reached
  * from programs or exec cells, the runtime text every thread gets (UI_PROOF_INSTRUCTIONS plus the runtime blocks for
  * the tools it has: none here), one HarnessSession across turns with its cache keep-alive, a full-access turn (no
  * approvals), and the app's model registry (credentials.ts cavemanModels: the key store's credential only).
@@ -25,7 +25,7 @@
  *
  * Sessions: `--messages-file` is `{"messages": [...]}` or a JSON array of strings or `{message}` objects. After each
  * turn `--on-turn-end` runs through /bin/sh with HARNESS_TURN=<n> and the turn's final text on stdin, before the next
- * message is sent (the v4 harness's hook contract; the connector bench's session-step.mjs).
+ * message is sent (the harness's hook contract; the connector bench's session-step.mjs).
  *
  * Writes to --logs: events.jsonl (every session event with its turn, without streaming deltas) and result.json
  * ({stop_reason, final_text, usage, cost_usd (the harness's list-price count), turns[]}). Prints one bench.config
