@@ -33,7 +33,7 @@ on the harness).
   word (`exec` cells calling `exec_command`, `apply_patch`, `view_image`;
   `wait`). Every other model gets the compact surface: `read`, `bash`, `wait`,
   `edit`, `write`, plus a `program` tool whenever the thread has MCP tools.
-  Prompts are v4's (2.7k tokens on Claude), with `app.identity` in place of the
+  Prompts are the harness's (2.7k tokens on Claude), with `app.identity` in place of the
   benchmark's "nobody will answer questions", then the app's own text (UI
   proof, the runtime's blocks, the repository's instructions, SessionStart
   hooks, the skills index).
@@ -101,7 +101,7 @@ on the harness).
   `max_tokens: 0` when none starts within 270 s, through long commands and
   while the person reads, at most 12 times a gap; pings between turns are
   billed to the next turn.
-- **Policy**: v4's bounded autonomy (a repeated call nudged at 3 and stopped at
+- **Policy**: the harness's bounded autonomy (a repeated call nudged at 3 and stopped at
   6, three empty answers stop, three output-cap continuations), transient
   provider errors retried with the same request. A stop says why in the chat.
 - **Keys.** API keys live in the runtime's secret store
