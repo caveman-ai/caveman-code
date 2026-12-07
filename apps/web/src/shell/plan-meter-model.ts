@@ -42,7 +42,7 @@ export type PlanMeter =
       readonly rows: ReadonlyArray<UsageRow>;
       /** At the cap with credits on and some left: turns carry on, paid from credits. */
       readonly creditsCarryOn: boolean;
-      /** A free month running: "Free month from Julius · ends Nov 18". */
+      /** A free month running: "Free month from a friend · ends Nov 18". */
       readonly trial: string | undefined;
       /** Free months still to give friends. */
       readonly gifts: number;
