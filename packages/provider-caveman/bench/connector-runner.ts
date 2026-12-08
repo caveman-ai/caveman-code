@@ -25,7 +25,7 @@
  *
  * Sessions: `--messages-file` is `{"messages": [...]}` or a JSON array of strings or `{message}` objects. After each
  * turn `--on-turn-end` runs through /bin/sh with HARNESS_TURN=<n> and the turn's final text on stdin, before the next
- * message is sent (the v4 harness's hook contract; the connector bench's session-step.mjs).
+ * message is sent (the Caveman Harness hook contract; the connector bench's session-step.mjs).
  *
  * Writes to --logs: events.jsonl (every session event with its turn, without streaming deltas) and result.json
  * ({stop_reason, final_text, usage, cost_usd (the harness's list-price count), turns[]}). Prints one bench.config
