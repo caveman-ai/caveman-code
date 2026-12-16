@@ -100,6 +100,10 @@ overrides:
   # onnxruntime-node 1.22 pins adm-zip 0.5.18 (CVE-2026-102282, CVE-2026-39244, CVE-2026-77301);
   # only its install script reads it, and the Cloud computer image's release scan refuses it.
   adm-zip: ^0.6.1
+  # Every cross-spawn 7 (the MCP SDK's stdio transport, pi-mcp, the OpenCode SDK, Expo's spawn-async,
+  # electron-builder) on 7.1.2: 7.0.6 carries GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh and GHSA-w3gc-668g-rf8f
+  # (Windows only), and 7.1.2 runs a batch file found in PATH by its resolved path, as 7.1.0 and 7.1.1 do not.
+  "cross-spawn@7": ^7.1.2
   # LaTeX in markdown (T3 Code's, #18735): remark-math reads the four delimiters models write
   # (`$x$`, `$$x$$`, `\(x\)`, `\[x\]`) with llm-math's tokenizer, which keeps prices and `$HOME` as prose.
   "remark-math>micromark-extension-math": npm:micromark-extension-llm-math@3.1.0
