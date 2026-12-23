@@ -40,7 +40,7 @@ const short = (n: number) => (n >= 10_000 ? `${Math.round(n / 1000)}K` : n >= 10
 const STATE: Record<PrSummary["state"], { icon: IconSvgElement; tone: string; word: string }> = {
   open: { icon: GitPullRequestIcon, tone: "text-success", word: "Open" },
   draft: { icon: GitPullRequestDraftIcon, tone: "text-muted-foreground", word: "Draft" },
-  merged: { icon: GitMergeIcon, tone: "text-foreground/75", word: "Merged" },
+  merged: { icon: GitMergeIcon, tone: "text-merged", word: "Merged" },
   closed: { icon: GitPullRequestClosedIcon, tone: "text-destructive", word: "Closed" },
 };
 
