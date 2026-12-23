@@ -1,24 +1,15 @@
-`caveman-code` drives the same `packages/runtime` daemon that the Caveman Code Desktop app bundles, so workspaces, auth, and sessions are shared.
+`caveman-code` is the command Caveman Code installs from **Settings → General**. It runs the runtime bundled in the desktop app (`packages/runtime`), so the app and the terminal see the same sessions.
 
 ## Install
 
-Download [Caveman Code for macOS](https://caveman.so/download) and install the bundled command-line tool under **Settings → General**. The separate `@caveman-ai/code` npm package is not published yet.
+Download [Caveman Code for macOS](https://caveman.so/download) and install the command-line tool under **Settings → General**. The separate `@caveman-ai/code` npm package is not published yet.
 
 ## Commands
 
 | Command | Action |
 |---|---|
-| `caveman-code chat` | Start or attach to a coding session in the current repository |
-| `caveman-code server` | Start, inspect, or stop the local runtime daemon |
-| `caveman-code project` | List or register project workspaces |
-| `caveman-code auth` | Check configured provider keys and Caveman Cloud sign-in |
-| `caveman-code mcp` | Inspect registered MCP servers and connection status |
-| `caveman-code automation` | Run a `.caveman/automations/<name>.yaml` workflow |
-| `caveman-code trace` | Inspect session event logs and token usage |
-| `caveman-code config` | Print or edit local runtime configuration |
+| `caveman-code` | Connect to the runtime that owns your Caveman Code home. If none is running, open the app, or run the runtime in the foreground until Ctrl-C |
+| `caveman-code attach [session]` | Follow one session as plain text; each line you type sends a turn. Without an ID it follows the most recently updated session |
+| `caveman-code mcp [--name <label>] [--at-most read\|supervised]` | Serve Caveman Code to another agent over MCP |
 
-## Verify
-
-```bash
-caveman-code --version
-```
+Start a chat in the app before you run `attach`.

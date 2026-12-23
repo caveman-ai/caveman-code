@@ -7,9 +7,6 @@ Chief's screen is a plain chat with its agents as a thread and its pixel
 character sitting on the box. What needs you rises as a card you swipe yes
 or no, and the round button calls the Chief.
 
-The spec: `docs/` (the Chief's screen under "The
-Chief"), its sizes and copy in `DECISIONS.md` beside it.
-
 This is a prototype. The morning is scripted (`src/board/script.ts`, its world
 in `src/board/world.ts`) and the mic "hears" canned words, until you sign in to
 Caveman (Settings > Account). Then the board is your own: every chat of yours

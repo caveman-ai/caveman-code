@@ -366,7 +366,7 @@ board and one set of limits, and each item is on one Chief's board
 
 ### Calls
 
-Talking to a Chief (app `docs/chief.md`, "Calls"). The client holds the
+Talking to a Chief. The client holds the
 voice engine's socket and its media; the runtime holds the key and decides
 everything the call says.
 
@@ -415,7 +415,7 @@ everything the call says.
 
 ### Dictation
 
-Talking into a box instead of typing (app `docs/chief.md`, "Dictation"). It
+Talking into a box instead of typing. It
 uses the calls' engine and key. The client holds the engine's socket, its
 media and the words; the runtime only mints the connection and records the
 minutes.

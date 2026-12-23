@@ -1,17 +1,16 @@
 # Caveman Code CLI (`@caveman-ai/code`)
 
-Terminal interface (`caveman-code`) that drives the same local daemon
-(`packages/runtime`), workspaces, git worktrees, MCP servers, and session
-journal as the Caveman Code desktop app.
-
-## Install & run
-
-Download [Caveman Code for macOS](https://caveman.so/download) and install the bundled CLI under **Settings → General** (the standalone `@caveman-ai/code` npm package is not published yet), or run from a source checkout:
+This package holds the `caveman-code` entry point for a standalone npm
+release. Today it parses a command name and reports it; it does not start or
+attach to a runtime. The working `caveman-code` command is the one the Caveman
+Code desktop app installs under **Settings → General**, which runs the bundled
+`packages/runtime` (see [`docs/cli.mdx`](../../docs/cli.mdx)):
 
 ```bash
-caveman-code --help
-caveman-code chat
+caveman-code
+caveman-code attach [session]
+caveman-code mcp [--name <label>] [--at-most read|supervised]
 ```
 
 Entrypoint: `bin/caveman-code.mjs`. Ships `LICENSE`, `NOTICE`, and
-`THIRD_PARTY_NOTICES.md` inside the published npm package.
+`THIRD_PARTY_NOTICES.md` inside the npm package.
