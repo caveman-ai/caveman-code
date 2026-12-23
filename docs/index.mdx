@@ -1,30 +1,17 @@
-Caveman Code is a coding agent client for Desktop, CLI, Web, and Mobile. It runs the open-source [Caveman Harness](/docs/agent/harness) alongside first-class connectors for Claude Agent, Codex, Pi, OpenCode, and ACP agents, all on one structured transcript.
+Caveman Code is a coding agent client for the Mac desktop, the terminal and the web, with a phone app prototype. It runs the open-source [Caveman Harness](/docs/agent/harness) alongside first-class connectors for Claude Agent, Codex, Pi, OpenCode, and ACP agents, all on one structured transcript.
 
 Building a custom non-interactive agent in TypeScript? Use [Agent SDK](/docs/agent/overview).
 
 ## Install the Desktop app and CLI
 
-Download [Caveman Code for macOS](https://caveman.so/download), then enable the bundled `caveman-code` CLI under **Settings → General** (the separate `@caveman-ai/code` npm package is not published yet):
+Download [Caveman Code for macOS](https://caveman.so/download), then install the bundled `caveman-code` command under **Settings → General** (the separate `@caveman-ai/code` npm package is not published yet):
 
 ```bash
-caveman-code --help
+caveman-code                  # connect to the runtime, opening the app if needed
+caveman-code attach           # follow your most recent session as text
 ```
 
-```text
-caveman-code 1.0.0 — Caveman Code CLI (shared runtime with Desktop)
-
-Usage: caveman-code <command> [options]
-
-Commands:
-  chat         Start or attach to an interactive coding session
-  server       Manage the local Caveman Code daemon
-  project      List or open workspaces
-  auth         Inspect or connect model providers & Caveman Cloud
-  mcp          Inspect configured MCP servers
-  automation   Run or inspect .caveman/automations workflows
-  trace        Inspect session traces and usage
-  config       Read or update Caveman Code configuration
-```
+See [CLI](/docs/code/cli) for every command.
 
 ## Key properties
 

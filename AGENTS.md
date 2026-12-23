@@ -1,7 +1,7 @@
 # Caveman Code (`caveman-ai/caveman-code`)
 
-Public Apache-2.0 repository for Caveman Code: Desktop (Electron), CLI
-(`@caveman-ai/code`), Web, and Mobile coding agent built on
+Public Apache-2.0 repository for Caveman Code: Desktop (Electron), CLI, Web,
+and a Mobile prototype, built on
 [`@caveman-ai/harness`](https://github.com/caveman-ai/agent-sdk).
 
 `CLAUDE.md` is a symlink to this file.
@@ -11,7 +11,7 @@ Public Apache-2.0 repository for Caveman Code: Desktop (Electron), CLI
 | Path | Role |
 |---|---|
 | `apps/desktop/` | Electron desktop shell bundling the local runtime ([README](apps/desktop/README.md)) |
-| `apps/cli/` | `@caveman-ai/code` (`caveman-code` CLI) sharing the local runtime ([README](apps/cli/README.md)) |
+| `apps/cli/` | `@caveman-ai/code` entry point for a standalone npm release, not yet published; the app installs the working `caveman-code` command ([README](apps/cli/README.md)) |
 | `apps/web/` | Vite React web client ([README](apps/web/README.md)) |
 | `apps/mobile/` | Expo mobile client ([README](apps/mobile/README.md)) |
 | `packages/runtime/` | Per-computer local daemon: event log, projections, git worktrees, checkpoints, MCP host ([README](packages/runtime/README.md)) |

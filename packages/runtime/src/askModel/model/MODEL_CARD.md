@@ -91,4 +91,4 @@ The daemon re-derives the model's inputs from live traffic. Where it cannot prod
 
 ## Retraining
 
-`docs/research/2026-10-03-ask-classifier/runs/r4-tier0/best/retrain.sh` rebuilds the artifact, then `runs/ship/fit_calib.py` refits `calib.json`. The session data is not in git: the scripts expect it in the research workspace's `data/` folder (`README.md` there gives the record schema and the extraction lanes that produce it).
+The training scripts and session data are not in this repository; this directory ships the trained artifact (`ask_r4.*`) only.
