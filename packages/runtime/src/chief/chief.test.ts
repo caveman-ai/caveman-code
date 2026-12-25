@@ -213,7 +213,11 @@ beforeAll(async () => {
   };
   const registry = ProviderAdapterRegistry.layerFromDrivers({
     drivers: [scripted],
-    configMap: { [ProviderInstanceId.make("caveman")]: { driver: CAVEMAN_PROVIDER, config: { optimization: "off" } } },
+    configMap: {
+      [ProviderInstanceId.make("caveman")]: { driver: CAVEMAN_PROVIDER, config: { optimization: "off" } },
+      // Codex is here but lists no models.
+      [ProviderInstanceId.make("codex")]: { driver: CAVEMAN_PROVIDER, config: { optimization: "off" } },
+    },
   }).pipe(Layer.provide(Layer.mergeAll(host, IdAllocator.layer, NodeServices.layer)), Layer.orDie);
   // Memory as the runtime makes it, with a test key.
   const memoryLayer = Layer.effect(
@@ -485,6 +489,30 @@ describe("with a key", () => {
     // The person sees that wake as one line in the Chief's transcript, not one from the wake and another from its message.
     expect(changeLines() - linesBefore).toBe(1);
     expect(chiefInputs.at(-1)).toContain("<board_changes>");
+  });
+
+  test("chat_start runs on the Chief's own pick when no model is known for the default engine", async () => {
+    const offered = (await client.call("chief.get", { chief_id: appChief })).picker?.find((o) => o.engine === "caveman");
+    const pick = { engine: "caveman", model: offered!.models.at(-1)! };
+    await client.call("chief.update", { request_id: rid(), chief_id: appChief, model: pick });
+    await client.call("settings.set", { request_id: rid(), settings: { default_engine: "codex" } });
+    try {
+      const before = chiefTurnsDone();
+      chiefTurns.push(onNote("rename the build script", (context) => ({
+        tools: [{ name: "chat_start", args: { item_id: noteItem(context), project_ids: [app.id], title: "Rename the build script", brief: "Rename it. Done when the build passes." } }],
+      })));
+      const { item } = await client.call("chief.capture", { request_id: rid(), chief_id: appChief, text: "rename the build script", mode: "decide" });
+      await waitIdle(before + 1);
+      expect(toolAnswer("chat_start")).toContain('"state":"started"');
+      const started = (await items()).find((i) => i.id === item.id)!;
+      const { thread } = await Effect.runPromise(orchestratorOf(runtime).getThreadProjection(ThreadId.make(`caveman:${started.workspace_ids[0]!}`)));
+      expect(thread.modelSelection).toMatchObject({ instanceId: "caveman", model: pick.model });
+      await until(async () => (await items()).find((i) => i.id === item.id)?.state === "done", 30_000);
+    } finally {
+      await client.call("settings.set", { request_id: rid(), settings: { default_engine: "caveman" } });
+      await client.call("chief.update", { request_id: rid(), chief_id: appChief, model: null });
+      await chiefIdle();
+    }
   });
 
   test("a project with two sources: its Projects section names both with their profiles; chat_start with sources [\"cloud\"] makes a chat in cloud's repository alone, and a source it does not have is refused", async () => {

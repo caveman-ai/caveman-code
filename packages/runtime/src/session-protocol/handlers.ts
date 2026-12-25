@@ -366,7 +366,7 @@ import { isComputerAsk, MacDesktop } from "./macDesktop/service.ts";
 import { ClientTools, isToolAsk, type CustomTool } from "./clientTools.ts";
 import { CloudAutomations, makeHeadless, type CloudAutomationStart, type CloudAutomationsService } from "./headless.ts";
 import { projectTurnItemForDetail } from "../orchestration-v2/WireProjection.ts";
-import { type ChiefLogin, chiefModelChoice, makeChief, retireLimitDefaults } from "../chief/Chief.ts";
+import { type ChiefLogin, chiefModelChoice, makeChief, modelsChecked, newChatFallback, retireLimitDefaults } from "../chief/Chief.ts";
 import { makeChiefHandlers } from "../chief/handlers.ts";
 import { ChiefHost } from "../chief/host.ts";
 import { makeVoice } from "../chief/voice/Call.ts";
@@ -12377,6 +12377,45 @@ export const makeHandlers = Effect.gen(function* () {
       }
       return { selection: yield* chiefFallback(choice), dropped: choice.dropped };
     });
+  /** What a Chief's new chat in this project starts on when `engine` has no model for it (newChatFallback). */
+  const chiefChatFallback = (engine: string, projectId: string, pick: ChiefModelPick | null) =>
+    Effect.gen(function* () {
+      if (pick === null) return undefined;
+      // Read before modelFor: a check that ends in between leaves the chat on `engine`.
+      const snapshots = Option.isSome(providers) ? yield* providers.value.getProviders : [];
+      if (yield* modelFor(engine, undefined, projectId).pipe(Effect.as(true), Effect.orElseSucceed(() => false))) return undefined;
+      const active = yield* accounts.instanceOf(engine, instanceForEngine(engine));
+      const snapshot = snapshots.find((p) => p.instanceId === active) ?? snapshots.find((p) => p.instanceId === instanceForEngine(engine));
+      const { connected, logins } = yield* chiefConnected;
+      const found = newChatFallback({ pick, engine, checked: snapshot === undefined || modelsChecked(snapshot), connected, logins });
+      if (found === undefined) return undefined;
+      const on = pick.engine as EngineId;
+      const account_id = found.login?.account_id;
+      let model: string | undefined = pick.model;
+      let direct: string | undefined;
+      if (on === "caveman") {
+        if (model === "auto") model = yield* newChatDefaultModel(on);
+      } else if (isRouterModel(model)) {
+        // Auto where it runs, else that login's own default; only the chat's worktree tells for sure (`direct`).
+        direct = defaultModelSlug(snapshots, [yield* accounts.instanceOfAccount(on, account_id!)]);
+        if ((yield* autoRefusal(on)) !== undefined) model = direct;
+      } else {
+        const listed = logins.find((l) => l.account_id === account_id)?.models ?? [];
+        if (listed.length > 0 && !listed.includes(model)) return undefined;
+      }
+      if (model === undefined) return undefined;
+      const settings = yield* getSettings;
+      // The chat's first message names the model, so it must name the model's saved start too.
+      const optionsOn = (model: string) => {
+        const start = modelStartOf(settings, on, model);
+        return selectionFor(on, model, start, undefined, account_id).pipe(
+          Effect.as(start),
+          Effect.orElseSucceed(() => ({})),
+          Effect.map((offered) => ({ model, ...(account_id === undefined ? {} : { account_id }), ...offered })),
+        );
+      };
+      return { engine: on, options: yield* optionsOn(model), ...(direct === undefined || direct === model ? {} : { direct: yield* optionsOn(direct) }) };
+    }).pipe(Effect.orElseSucceed(() => undefined));
   const chief = yield* makeChief({
     store,
     stateDir: config.stateDir,
@@ -12387,6 +12426,7 @@ export const makeHandlers = Effect.gen(function* () {
     // engine source and no Claude plan; a login on a paid key runs only the Chief that picked it.
     canThink: (pick) =>
       chiefConnected.pipe(Effect.map(({ connected, logins }) => chiefModelChoice({ pick, connected, logins }).choice !== "none")),
+    newChatFallback: chiefChatFallback,
     createThread: (input) =>
       dispatch({
         type: "thread.create",
