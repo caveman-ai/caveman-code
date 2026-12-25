@@ -22,6 +22,7 @@ import {
   type ChiefMoment,
   type ChiefProfile,
   type ChiefUpdates,
+  type EngineId,
   type Params,
   parseThreadReferences,
   type ProjectSource,
@@ -169,6 +170,27 @@ export function chiefModelChoice(input: {
   return plan !== undefined ? { choice: "login", dropped, login: plan } : { choice: "none", dropped };
 }
 
+/** An engine, model and login a new chat starts on, with the effort and speed the person saved for that model. */
+export interface NewChatFallback {
+  readonly engine: EngineId;
+  readonly options: { readonly model: string; readonly account_id?: string; readonly effort?: string; readonly speed?: string };
+}
+
+/** Whether an engine's empty model list is its answer: not still being checked, failed, or slow to list them. */
+export const modelsChecked = (p: { readonly installed: boolean; readonly status: string; readonly auth: { readonly status: string }; readonly probePending?: boolean | undefined }): boolean =>
+  p.probePending !== true && (!p.installed || p.status === "ready" || p.auth.status === "unauthenticated");
+
+/**
+ * Whether a new chat may start on the Chief's pick when no model is known for `engine`, and on which login: only while
+ * the pick is connected. An engine not checked yet, or whose check failed, may still have models: it is not left for another.
+ */
+export function newChatFallback(input: Parameters<typeof chiefModelChoice>[0] & { readonly engine: string; readonly checked: boolean }): { readonly login?: ChiefLogin } | undefined {
+  if (!input.pick || (!input.checked && input.pick.engine !== input.engine)) return undefined;
+  const { choice, login } = chiefModelChoice(input);
+  if (choice !== "pick") return undefined;
+  return login === undefined ? {} : { login };
+}
+
 /** Workspace statuses that hold one of the Chief's chat slots. */
 const HOLDS_SLOT = new Set(["starting", "working", "needs_input", "waiting"]);
 /** How many chats one chat_search reads (the most recently touched): each is one small read of its journal. */
@@ -205,6 +227,8 @@ export interface ChiefDeps {
    * only captures. A login on a paid key counts only for a Chief that picked it.
    */
   readonly canThink: (pick: ChiefModelPick | null) => Effect.Effect<boolean>;
+  /** What a new chat in this project starts on when `engine` has no model of its own: what the Chief's pick runs on (newChatFallback). */
+  readonly newChatFallback: (engine: string, project: { readonly id: string; readonly repo: string }, pick: ChiefModelPick | null) => Effect.Effect<NewChatFallback | undefined>;
   /** thread.create for a Chief's thread, under a command id fixed by its thread: sent again, T3 makes it once. */
   readonly createThread: (input: { readonly threadId: ThreadId; readonly title: string; readonly worktreePath: string; readonly modelSelection: ModelSelection }) => Effect.Effect<void, ProtocolError>;
   /** Whether T3 has this thread (a Chief made before its thread was, by a quit or a failed send in between, has none). */
@@ -1181,7 +1205,7 @@ export const makeChief = (deps: ChiefDeps) =>
     /**
      * Starts the item's chats from its proposal, one per project id (a project its Chief works in, once per chat), as
      * the item's Chief: in its projects only, with its permissions and the crew rules of the shared soul and its own.
-     * Siblings on one engine, model and project wait for the first one's first token, so they read its prompt cache
+     * Siblings on one engine, login, model and project wait for the first one's first token, so they read its prompt cache
      * instead of each writing it.
      */
     const startChats = (item: Board.Item, proposal: Board.Proposal) =>
@@ -1192,8 +1216,6 @@ export const makeChief = (deps: ChiefDeps) =>
         const projects = yield* deps.projects;
         const names = (id: string) => projects.find((p) => p.id === id)?.name ?? id;
         const settings = yield* deps.settings;
-        const engine = settings.default_engine;
-        const model = settings.engines[engine]?.model ?? "";
         const counts = new Map<string, number>();
         // Every Chief's crew rules (Settings.chief_soul), then its own.
         const rules = [settings.chief_soul ?? "", me.profile.soul]
@@ -1218,23 +1240,26 @@ export const makeChief = (deps: ChiefDeps) =>
           const title = `${proposal.title}${proposal.project_ids.filter((id) => id === projectId).length > 1 ? ` ${n}` : ""}`.slice(0, 120);
           // Its images ride with its brief: the chat keeps its own copy (as every chat does its turns' attachments).
           const task = { text: `${proposal.brief.trim()}${rules === "" ? "" : `\n\n<crew_rules>\n${rules}\n</crew_rules>`}\n\n${crewContract(me.profile.name)}`, ...(yield* taskImages(proposal.attachments)) };
-          const key = `${engine}\0${model}\0${projectId}\0${"sources" in where ? where.sources.join(",") : ""}`;
-          const warm = warming.get(key);
           const request = `chief:${item.id}:${i}:${item.workspace_ids.length + started.length}`;
           const effort = proposal.tier === "fast" ? "low" : proposal.tier === "frontier" ? "high" : undefined;
           // Its chats run with the permissions picked for it; with none picked (null), with what a new chat in that
           // project takes (the project's default, else Settings'), as if it passed nothing.
           const access = me.profile.access === null ? {} : { access: me.profile.access };
+          const fallback = yield* deps.newChatFallback(settings.default_engine, { id: projectId, repo: "path" in where.repo ? where.repo.path : project.path }, me.profile.model);
+          const engine = fallback?.engine ?? settings.default_engine;
+          const model = fallback?.options.model ?? settings.engines[engine]?.model ?? "";
+          const key = `${engine}\0${fallback?.options.account_id ?? ""}\0${model}\0${projectId}\0${"sources" in where ? where.sources.join(",") : ""}`;
+          const warm = warming.get(key);
           // The person's words it quotes: in this Chief's transcript, or the one of the Chief that heard the item first.
           const from = { record: me.record, quotes: proposal.quotes, ...(item.heard_in === undefined ? {} : { heardIn: item.heard_in }) };
           const create = (withTask: boolean) =>
             deps
-              .createWorkspace({ request_id: request, ...where, title, engine, from, ...(withTask ? { task } : {}), options: { ...access, ...(effort ? { effort } : {}) } })
+              .createWorkspace({ request_id: request, ...where, title, engine, from, ...(withTask ? { task } : {}), options: { ...fallback?.options, ...access, ...(effort ? { effort } : {}) } })
               .pipe(
                 // A tier the default model has no effort for runs at its default.
                 Effect.catchIf(
                   (error) => effort !== undefined && /effort/.test(error.message),
-                  () => deps.createWorkspace({ request_id: `${request}:default`, ...where, title, engine, from, ...(withTask ? { task } : {}), ...(me.profile.access === null ? {} : { options: access }) }),
+                  () => deps.createWorkspace({ request_id: `${request}:default`, ...where, title, engine, from, ...(withTask ? { task } : {}), options: { ...fallback?.options, ...access } }),
                 ),
               );
           // Each chat is linked the moment it exists, so one that fails later is still counted, watched and never made twice.
