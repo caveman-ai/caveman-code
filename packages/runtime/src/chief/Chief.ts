@@ -65,6 +65,7 @@ import { momentTitle, writeMoment } from "./moments.ts";
 import { makeProofCapture } from "./proof.ts";
 import { NEWS_DECISION } from "@caveman-app/automations";
 import type { RoutineReport } from "../automations/services.ts";
+import { ROUTER_UNAVAILABLE_HERE } from "../router/cavemanRouter.ts";
 
 export const CHIEF_TITLE = "Chief";
 /** A Chief's private home: its working directory, never a repository. */
@@ -173,7 +174,15 @@ export function chiefModelChoice(input: {
 /** An engine, model and login a new chat starts on, with the effort and speed the person saved for that model. */
 export interface NewChatFallback {
   readonly engine: EngineId;
-  readonly options: { readonly model: string; readonly account_id?: string; readonly effort?: string; readonly speed?: string };
+  readonly options: NewChatOptions;
+  /** For Auto: what it starts on where the chat's own Claude settings keep Auto from running. */
+  readonly direct?: NewChatOptions;
+}
+interface NewChatOptions {
+  readonly model: string;
+  readonly account_id?: string;
+  readonly effort?: string;
+  readonly speed?: string;
 }
 
 /** Whether an engine's empty model list is its answer: not still being checked, failed, or slow to list them. */
@@ -228,7 +237,7 @@ export interface ChiefDeps {
    */
   readonly canThink: (pick: ChiefModelPick | null) => Effect.Effect<boolean>;
   /** What a new chat in this project starts on when `engine` has no model of its own: what the Chief's pick runs on (newChatFallback). */
-  readonly newChatFallback: (engine: string, project: { readonly id: string; readonly repo: string }, pick: ChiefModelPick | null) => Effect.Effect<NewChatFallback | undefined>;
+  readonly newChatFallback: (engine: string, projectId: string, pick: ChiefModelPick | null) => Effect.Effect<NewChatFallback | undefined>;
   /** thread.create for a Chief's thread, under a command id fixed by its thread: sent again, T3 makes it once. */
   readonly createThread: (input: { readonly threadId: ThreadId; readonly title: string; readonly worktreePath: string; readonly modelSelection: ModelSelection }) => Effect.Effect<void, ProtocolError>;
   /** Whether T3 has this thread (a Chief made before its thread was, by a quit or a failed send in between, has none). */
@@ -1245,23 +1254,30 @@ export const makeChief = (deps: ChiefDeps) =>
           // Its chats run with the permissions picked for it; with none picked (null), with what a new chat in that
           // project takes (the project's default, else Settings'), as if it passed nothing.
           const access = me.profile.access === null ? {} : { access: me.profile.access };
-          const fallback = yield* deps.newChatFallback(settings.default_engine, { id: projectId, repo: "path" in where.repo ? where.repo.path : project.path }, me.profile.model);
+          const fallback = yield* deps.newChatFallback(settings.default_engine, projectId, me.profile.model);
           const engine = fallback?.engine ?? settings.default_engine;
           const model = fallback?.options.model ?? settings.engines[engine]?.model ?? "";
           const key = `${engine}\0${fallback?.options.account_id ?? ""}\0${model}\0${projectId}\0${"sources" in where ? where.sources.join(",") : ""}`;
           const warm = warming.get(key);
           // The person's words it quotes: in this Chief's transcript, or the one of the Chief that heard the item first.
           const from = { record: me.record, quotes: proposal.quotes, ...(item.heard_in === undefined ? {} : { heardIn: item.heard_in }) };
-          const create = (withTask: boolean) =>
+          const createOn = (withTask: boolean, request: string, on: NewChatFallback["options"] | undefined) =>
             deps
-              .createWorkspace({ request_id: request, ...where, title, engine, from, ...(withTask ? { task } : {}), options: { ...fallback?.options, ...access, ...(effort ? { effort } : {}) } })
+              .createWorkspace({ request_id: request, ...where, title, engine, from, ...(withTask ? { task } : {}), options: { ...on, ...access, ...(effort ? { effort } : {}) } })
               .pipe(
                 // A tier the default model has no effort for runs at its default.
                 Effect.catchIf(
                   (error) => effort !== undefined && /effort/.test(error.message),
-                  () => deps.createWorkspace({ request_id: `${request}:default`, ...where, title, engine, from, ...(withTask ? { task } : {}), options: { ...fallback?.options, ...access } }),
+                  () => deps.createWorkspace({ request_id: `${request}:default`, ...where, title, engine, from, ...(withTask ? { task } : {}), options: { ...on, ...access } }),
                 ),
               );
+          const create = (withTask: boolean) =>
+            createOn(withTask, request, fallback?.options).pipe(
+              Effect.catchIf(
+                (error) => fallback?.direct !== undefined && error.message === ROUTER_UNAVAILABLE_HERE,
+                () => createOn(withTask, `${request}:direct`, fallback?.direct),
+              ),
+            );
           // Each chat is linked the moment it exists, so one that fails later is still counted, watched and never made twice.
           const made = yield* Effect.result(
             warm === undefined

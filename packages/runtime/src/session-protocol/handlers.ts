@@ -12377,13 +12377,13 @@ export const makeHandlers = Effect.gen(function* () {
       }
       return { selection: yield* chiefFallback(choice), dropped: choice.dropped };
     });
-  /** What a Chief's new chat in `project` (`repo`: where it opens) starts on when `engine` has no model for it (newChatFallback). */
-  const chiefChatFallback = (engine: string, project: { readonly id: string; readonly repo: string }, pick: ChiefModelPick | null) =>
+  /** What a Chief's new chat in this project starts on when `engine` has no model for it (newChatFallback). */
+  const chiefChatFallback = (engine: string, projectId: string, pick: ChiefModelPick | null) =>
     Effect.gen(function* () {
       if (pick === null) return undefined;
       // Read before modelFor: a check that ends in between leaves the chat on `engine`.
       const snapshots = Option.isSome(providers) ? yield* providers.value.getProviders : [];
-      if (yield* modelFor(engine, undefined, project.id, project.repo).pipe(Effect.as(true), Effect.orElseSucceed(() => false))) return undefined;
+      if (yield* modelFor(engine, undefined, projectId).pipe(Effect.as(true), Effect.orElseSucceed(() => false))) return undefined;
       const active = yield* accounts.instanceOf(engine, instanceForEngine(engine));
       const snapshot = snapshots.find((p) => p.instanceId === active) ?? snapshots.find((p) => p.instanceId === instanceForEngine(engine));
       const { connected, logins } = yield* chiefConnected;
@@ -12392,21 +12392,29 @@ export const makeHandlers = Effect.gen(function* () {
       const on = pick.engine as EngineId;
       const account_id = found.login?.account_id;
       let model: string | undefined = pick.model;
+      let direct: string | undefined;
       if (on === "caveman") {
         if (model === "auto") model = yield* newChatDefaultModel(on);
       } else if (isRouterModel(model)) {
-        // Auto where it runs, else that login's own default.
-        if ((yield* autoRefusal(on, project.repo)) !== undefined) model = defaultModelSlug(snapshots, [yield* accounts.instanceOfAccount(on, account_id!)]);
+        // Auto where it runs, else that login's own default; only the chat's worktree tells for sure (`direct`).
+        direct = defaultModelSlug(snapshots, [yield* accounts.instanceOfAccount(on, account_id!)]);
+        if ((yield* autoRefusal(on)) !== undefined) model = direct;
       } else {
         const listed = logins.find((l) => l.account_id === account_id)?.models ?? [];
         if (listed.length > 0 && !listed.includes(model)) return undefined;
       }
       if (model === undefined) return undefined;
-      const options = { model, ...(account_id === undefined ? {} : { account_id }) };
+      const settings = yield* getSettings;
       // The chat's first message names the model, so it must name the model's saved start too.
-      const start = modelStartOf(yield* getSettings, on, model);
-      const offered = yield* selectionFor(on, model, start, undefined, account_id).pipe(Effect.as(true), Effect.orElseSucceed(() => false));
-      return { engine: on, options: { ...options, ...(offered ? start : {}) } };
+      const optionsOn = (model: string) => {
+        const start = modelStartOf(settings, on, model);
+        return selectionFor(on, model, start, undefined, account_id).pipe(
+          Effect.as(start),
+          Effect.orElseSucceed(() => ({})),
+          Effect.map((offered) => ({ model, ...(account_id === undefined ? {} : { account_id }), ...offered })),
+        );
+      };
+      return { engine: on, options: yield* optionsOn(model), ...(direct === undefined || direct === model ? {} : { direct: yield* optionsOn(direct) }) };
     }).pipe(Effect.orElseSucceed(() => undefined));
   const chief = yield* makeChief({
     store,
