@@ -2,6 +2,7 @@
 // Proves caveman-code contains zero private internal memos, design drafts,
 // debug screenshots, internal .claude skills, vendored tarballs, or private
 // repo/user path leaks before any public push.
+import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 
@@ -59,6 +60,18 @@ const FORBIDDEN_CONTENT = [
   ['competitor-eval-obs', /\b(Headroom|Braintrust|LangSmith|Helicone|Portkey|PromptLayer|Humanloop|Daytona|E2B|Martian|Promptfoo|DeepEval|Ragas|langevals|Runloop|Blaxel|boat\.dev)\b/i],
 ];
 
+// Implementation terms public text leaves out: it says what a sandbox does, not what it is built
+// on. Kept as SHA-256 of the lowercase singular word, and reported by line only.
+const WITHHELD = new Set(['c2d872a13438b3768c94bc023684e6dc78a5fe5fe4c629a9eee8396aa6cba742']);
+const withheldWords = new Map();
+function namesWithheldTerm(text) {
+  return (text.match(/[A-Z]?[a-z]+|[A-Z]+/g) ?? []).some((raw) => {
+    const word = raw.toLowerCase().replace(/s$/, '');
+    if (!withheldWords.has(word)) withheldWords.set(word, WITHHELD.has(createHash('sha256').update(word).digest('hex')));
+    return withheldWords.get(word);
+  });
+}
+
 function scan(dir) {
   for (const ent of readdirSync(dir, { withFileTypes: true })) {
     if (SKIP_DIRS.has(ent.name)) continue;
@@ -78,6 +91,7 @@ function scan(dir) {
     for (const [label, re] of FORBIDDEN_CONTENT) {
       if (re.test(text)) failures.push(`Forbidden ${label} reference in ${rel}`);
     }
+    if (namesWithheldTerm(text)) failures.push(`Withheld implementation term in ${rel}`);
   }
 }
 scan(root);

@@ -5,8 +5,8 @@
 // machine's; the test Cloud's moves with it). It reconnects its relay on a fresh token, never the expired one,
 // heartbeats and answers a call through the relay within 3 s, and repeats nothing: Cloud's copy is the journal, one turn.
 //
-// What only a runtime inside a real guest proves (its timers frozen by the restore, not late) waits for guests with a
-// network (compute track H); the Firecracker lab proves the guest's half (Caveman Cloud Sandboxes TestLab).
+// What only a runtime inside a real guest proves (its timers frozen by the restore, not late) is
+// outside this test.
 //
 // With CAVEMAN_E2E_CLOUD_URL (and CAVEMAN_E2E_EMAIL / CAVEMAN_E2E_PASSWORD, as realCloud.e2e.test.ts), the same against a
 // real local Cloud (control-api and its relay): frozen 16 min with no clock offset, past the runtime token's 15 min and
