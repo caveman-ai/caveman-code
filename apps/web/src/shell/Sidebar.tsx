@@ -2319,6 +2319,8 @@ function TopicList({
     }
     const id = payload.workspaceId;
     const dragged = chatKey(id);
+    // A pinned chat sits in Pinned, not in this list: dropped here, it leaves Pinned, or the drop would not show.
+    if (inbox && chats.find((w) => w.id === id)?.inbox?.pinnedAt) void inbox(id, { do: "unpin" }).then(refresh).catch(say);
     if (place === "into" && spot.chat) {
       // Onto a loose chat: the two start a group, named (with its emoji) for the topic either already has, else for the
       // chat dropped on.

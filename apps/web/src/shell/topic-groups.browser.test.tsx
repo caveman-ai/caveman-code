@@ -194,6 +194,42 @@ test("a chat dragged out of a closed group leaves its group", async () => {
   expect(peer.workspace("ws-b1").topic).toBe("Billing Redesign");
 });
 
+test("a pinned chat dragged into a group joins it and leaves Pinned", async () => {
+  const { peer } = await mountApp(
+    "/new",
+    runtimeFixture({
+      workspaces: [
+        workspace("ws-pinned", { title: "Seat math", status: "working", inbox: { pinned_at: "2026-12-01T09:00:00Z" } }),
+        workspace("ws-b1", { title: "Pricing page copy", status: "working", topic: "Billing Redesign" }),
+        workspace("ws-b2", { title: "Invoice layout", status: "working", topic: "Billing Redesign" }),
+      ],
+    }),
+  );
+  await byTopic();
+  const list = sidebar().getByRole("region", { name: "Chats" });
+  // Pinned, it sits above the list, not in it.
+  const row = sidebar().getByRole("button", { name: /^Seat math/ }).first();
+  await expect.element(row).toBeVisible();
+  expect(list.getByRole("button", { name: /^Seat math/ }).query()).toBeNull();
+  const pointer = (target: EventTarget, type: string, x: number, y: number) =>
+    target.dispatchEvent(
+      new PointerEvent(type, { bubbles: true, cancelable: true, pointerId: 7, pointerType: "mouse", isPrimary: true, button: 0, buttons: 1, clientX: x, clientY: y }),
+    );
+  const frame = () => new Promise((resolve) => requestAnimationFrame(resolve));
+  const from = row.element().getBoundingClientRect();
+  pointer(row.element(), "pointerdown", from.x + 20, from.y + from.height / 2);
+  pointer(window, "pointermove", from.x + 20, from.y - 20);
+  await frame();
+  await frame();
+  const to = list.getByRole("button", { name: /^Billing Redesign/ }).first().element().getBoundingClientRect();
+  pointer(window, "pointermove", to.x + 20, to.y + to.height * 0.6);
+  await frame();
+  pointer(window, "pointerup", to.x + 20, to.y + to.height * 0.6);
+  await expect.poll(() => peer.workspace("ws-pinned").topic).toBe("Billing Redesign");
+  await expect.poll(() => peer.workspace("ws-pinned").inbox?.pinned_at).toBeUndefined();
+  await expect.element(list.getByRole("button", { name: /^Seat math/ }).first()).toBeVisible();
+});
+
 test("a pinned group renamed stays pinned and open under its new name", async () => {
   const done = new Date(Date.now() - 3_600_000).toISOString();
   const { peer } = await mountApp(

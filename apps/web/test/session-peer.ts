@@ -451,6 +451,15 @@ export class SessionPeer implements SocketPeer {
         this.notify("workspace.changed", next);
         return next;
       }
+      if (p.action.do === "pin" || p.action.do === "unpin") {
+        const { pinned_at: _, ...rest } = w.inbox ?? {};
+        const inbox = p.action.do === "pin" ? { ...rest, pinned_at: new Date().toISOString() } : rest;
+        const { inbox: __, ...bare } = w;
+        const next = (Object.keys(inbox).length > 0 ? { ...bare, inbox } : bare) as Workspace;
+        this.workspaces.set(w.id, next);
+        this.notify("workspace.changed", next);
+        return next;
+      }
       if (p.action.do !== "seen") return w;
       const next = { ...w, inbox: { ...w.inbox, visited_at: p.action.through } } as Workspace;
       this.workspaces.set(w.id, next);
