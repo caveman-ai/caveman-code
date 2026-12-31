@@ -239,7 +239,7 @@ export function perplexityCall(apiKey: string, request: WebSearchRequest): Provi
     url: "https://api.perplexity.ai/search",
     init: {
       method: "POST",
-      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json", Accept: "application/json" },
+      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json", Accept: "application/json", "X-Pplx-Integration": "caveman-code" },
       body: JSON.stringify(body),
     },
     parse: (raw) => ({
