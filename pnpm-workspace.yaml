@@ -100,6 +100,9 @@ overrides:
   # onnxruntime-node 1.22 pins adm-zip 0.5.18 (CVE-2026-102282, CVE-2026-39244, CVE-2026-77301);
   # only its install script reads it, and the Cloud computer image's release scan refuses it.
   adm-zip: ^0.6.1
+  # electron-builder 26 and node-gyp 12 (through @electron/rebuild) read tar 7, whose last release 7.5.24
+  # resolves GHSA-ph3c-p786-j4rp; the tar advisories fixed only in 8.x wait for electron-builder 27 and node-gyp 13.
+  "tar@7": ^7.5.24
   # LaTeX in markdown (T3 Code's, #18735): remark-math reads the four delimiters models write
   # (`$x$`, `$$x$$`, `\(x\)`, `\[x\]`) with llm-math's tokenizer, which keeps prices and `$HOME` as prose.
   "remark-math>micromark-extension-math": npm:micromark-extension-llm-math@3.1.0
