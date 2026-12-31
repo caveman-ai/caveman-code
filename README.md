@@ -31,7 +31,7 @@ The first command opens the app and connects to the runtime. `attach` follows yo
 
 ## Keep a job running after you close the lid
 
-Run the chat on a [Cloud computer](./docs/cloud-computers.mdx) when a build or test suite needs to outlast your laptop. It runs in a Firecracker VM. Caveman Cloud handles provider and GitHub credentials outside the VM and restricts Git pushes to `caveman/*` branches.
+Run the chat on a [Cloud computer](./docs/cloud-computers.mdx) when a build or test suite needs to outlast your laptop. It runs in an isolated VM. Caveman Cloud handles provider and GitHub credentials outside the VM and restricts Git pushes to `caveman/*` branches.
 
 The [phone app prototype](./apps/mobile/README.md) can follow your chats, send a message or stop a run after you sign in. A Mac asks you to approve the phone before it can open chats on that Mac.
 

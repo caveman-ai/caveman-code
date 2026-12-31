@@ -1,19 +1,17 @@
-// The founder's story, end to end, on Firecracker: "I work on my Mac, close the lid, the chat continues on a Cloud
+// The founder's story, end to end: "I work on my Mac, close the lid, the chat continues on a Cloud
 // computer, I open the lid and it comes back; my other Mac and my phone see and steer it; the Cloud computer sleeps and
 // wakes with its processes alive; a new release reaches it without losing work."
 //
-// Against the stack Caveman Cloud's scripts/tests/fc-story-lab.sh builds and names in its story.env: a real local
-// Cloud (control-api, relay, the computers service with driver firecracker and the runtime link) on the GCE control
-// box, two jailed Firecracker hosts whose computers boot the real computer image with a runtime packed from this repo,
-// and here two real runtimes as the desktop app starts them (Mac A and Mac B, each its own state, link key, desktop
-// key and agents key), a phone's WebCrypto key, and one scripted model every engine reaches (this file serves it on
-// CAVEMAN_E2E_STORY_MODEL_PORT, which the lab reverse-tunnels to the control box: the computers reach it there).
+// Against a real local Cloud whose computers boot the real computer image with a runtime packed from this repo, and
+// two real runtimes as the desktop app starts them (Mac A and Mac B, each its own state, link key, desktop key and
+// agents key), a phone's WebCrypto key, and one scripted model every engine reaches (this file serves it on
+// CAVEMAN_E2E_STORY_MODEL_PORT). The stack's setup names everything it needs in a story.env.
 // GitHub is the lab's stand-in (git over http behind the same front). Asleep is SIGSTOP on a Mac; the lid is the
 // desktop's own onLidClose.
 //
 // Steps, each asserted and timed (lab-only, with the Mac's and the hosts' load):
 //   1. On Mac A a chat makes uncommitted changes and starts a dev server.
-//   2. The lid closes: the chat moves to Cloud with its work, a Firecracker computer adopts it and runs the next turn.
+//   2. The lid closes: the chat moves to Cloud with its work, a Cloud computer adopts it and runs the next turn.
 //   3. Mac B and the phone see the chat and send it a message.
 //   4. The computer sleeps (its memory kept) and wakes on a message with the dev server still serving, same pid.
 //   5. A release roll: N+1 reaches the computer at its next cold boot, its files kept and setup run again.
@@ -296,7 +294,7 @@ const timed = async <T>(f: () => Promise<T>) => {
 };
 
 test.skipIf(!live)(
-  "the founder's story on Firecracker: lid closed, the chat on a Cloud computer, seen and steered from Mac B and a phone, asleep and awake with its processes, rolled to a release, home again, pulled, and mail between Macs",
+  "the founder's story: lid closed, the chat on a Cloud computer, seen and steered from Mac B and a phone, asleep and awake with its processes, rolled to a release, home again, pulled, and mail between Macs",
   async () => {
     storyRan = true;
     await serveModel();
@@ -368,7 +366,7 @@ test.skipIf(!live)(
     // CAVEMAN_E2E_STORY_MACS_ONLY=1: the Macs' steps alone (1, 7, 8), on a Cloud with no computers (the lab's cloud
     // stage), while the harness itself is being proven.
     if (env.CAVEMAN_E2E_STORY_MACS_ONLY !== "1") {
-    // --- 2. The lid closes: the chat moves to a Firecracker computer, which runs its next turn -----------------------
+    // --- 2. The lid closes: the chat moves to a Cloud computer, which runs its next turn -----------------------
     const macA = sql(`SELECT id FROM code_computers WHERE id = (SELECT computer_id FROM code_runtimes WHERE id = '${a.runtimeId}')`);
     await a.client.call("turn.submit", { request_id: "slow-a", session_id: session, kind: "followup", input: { text: "SLOW 45 still working at the lid" } });
     await waitFor(async () => (await a.client.call("workspace.list", {})).workspaces.find((x) => x.session_id === session)?.status === "working", 60_000);
@@ -379,13 +377,13 @@ test.skipIf(!live)(
     let computer = "";
     await waitFor(() => (computer = owner(session)) !== "" && computer !== macA, 180_000);
     const ownedMs = Date.now() - lidAt;
-    expect.soft(computerRow(computer).driver, "the computer Cloud made for the lid's move is a Firecracker one").toBe("firecracker");
+    expect.soft(computerRow(computer).driver, "the computer made for the lid's move is Cloud's").not.toBe("local");
     await waitFor(() => computerRow(computer).observed === "running", 300_000).catch(() => undefined);
     const runningMs = Date.now() - lidAt;
     let computerRuntime = "";
     await waitFor(() => (computerRuntime = sql(`SELECT id FROM code_runtimes WHERE computer_id = '${computer}' AND status = 'active' AND last_seen_at IS NOT NULL`)) !== "", 300_000).catch(() => undefined);
     const linkedMs = Date.now() - lidAt;
-    expect.soft(computerRuntime, "the Firecracker computer's runtime links to Cloud").not.toBe("");
+    expect.soft(computerRuntime, "the Cloud computer's runtime links to Cloud").not.toBe("");
     // The turn the lid interrupted carries on on the computer once it adopted the chat (its session.resumed): what it
     // did, as Cloud's copy says.
     let adopted = 0;
@@ -639,7 +637,7 @@ test.skipIf(!live || env.CAVEMAN_E2E_STORY_MACS_ONLY === "1" || LAST < 9)(
     const first = live[0];
     const token = live.find(({ event }) => isAnswer(event));
     const done = live.find(({ event }) => event.type === "turn.done")?.event.payload as { status?: string; error?: string } | undefined;
-    expect.soft(computerRow(computer).driver, "the computer Cloud made for the new chat is a Firecracker one").toBe("firecracker");
+    expect.soft(computerRow(computer).driver, "the computer made for the new chat is Cloud's").not.toBe("local");
     expect.soft(at.linked, "the new computer's runtime links to Cloud").toBeDefined();
     expect.soft(at.start_done, "the computer ran the start Cloud queued").toBeDefined();
     expect.soft(first, "the chat's first event reaches a device through the relay").toBeDefined();

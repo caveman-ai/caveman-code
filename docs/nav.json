@@ -29,7 +29,7 @@
           "slug": "code/cloud-computers",
           "title": "Cloud Computers",
           "file": "cloud-computers.mdx",
-          "blurb": "Persistent Firecracker computers that keep running with your laptop closed."
+          "blurb": "Persistent cloud computers that keep running with your laptop closed."
         },
         {
           "slug": "code/mcp-plugins",
