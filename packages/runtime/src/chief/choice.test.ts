@@ -2,7 +2,7 @@
 // plan, and nothing (capture only) otherwise. A paid key, or Codex, runs a Chief only when it picked them.
 import { expect, test } from "vitest";
 
-import { type ChiefLogin, chiefModelChoice } from "./Chief.ts";
+import { type ChiefLogin, chiefModelChoice, newChatFallback } from "./Chief.ts";
 
 const plan = ["chatgpt/openai/gpt-6-luna"];
 const deepseek = ["deepseek/deepseek-v4"];
@@ -59,4 +59,16 @@ test("a pick on one of several Claude logins runs on that login, a plan or a key
   expect(chiefModelChoice({ pick: opus, connected: [], logins: [claudeKey, work] })).toEqual({ choice: "pick", dropped: false, login: work });
   // Its engine's one login, a key: the picker names no login then.
   expect(chiefModelChoice({ pick: opus, connected: [], logins: [claudeKey] })).toEqual({ choice: "pick", dropped: false, login: claudeKey });
+});
+
+test("a new chat follows the pick when the default engine has no model: on the Chief's login, and off an unchecked engine never", () => {
+  const on = { connected: plan, logins: [claudeKey, work, chatgpt], engine: "codex", checked: true };
+  expect(newChatFallback({ ...on, pick: opus })).toEqual({ login: work });
+  expect(newChatFallback({ ...on, pick: { engine: "caveman", model: plan[0]! } })).toEqual({});
+  // Nothing picked, or the pick is gone.
+  expect(newChatFallback({ ...on, pick: null })).toBeUndefined();
+  expect(newChatFallback({ ...on, pick: { ...opus, account_id: own.account_id } })).toBeUndefined();
+  // Not checked yet: only a pick on that same engine.
+  expect(newChatFallback({ ...on, checked: false, pick: opus })).toBeUndefined();
+  expect(newChatFallback({ ...on, checked: false, pick: astra })).toEqual({ login: chatgpt });
 });
