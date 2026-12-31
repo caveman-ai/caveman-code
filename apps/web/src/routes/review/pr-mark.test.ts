@@ -12,7 +12,7 @@ test("a pull request shows its state's icon alone, named by number and state", (
   for (const [state, tone] of [
     ["open", "text-success"],
     ["draft", "text-muted-foreground"],
-    ["merged", "text-foreground/75"],
+    ["merged", "text-merged"],
     ["closed", "text-destructive"],
   ] as const) {
     const html = mark(state);

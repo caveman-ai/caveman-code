@@ -70,6 +70,7 @@
 
     --success: 145 63% 34%;
     --success-foreground: 210 30% 99%;
+    --merged: 262 52% 47%;
     --info: 217 91% 42%;
     --info-foreground: 210 30% 99%;
 
@@ -126,6 +127,7 @@
 
     --success: 142 69% 55%;       /* = primary green (fused) */
     --success-foreground: 210 11% 4%;
+    --merged: 262 83% 74%;
     --info: 213 94% 68%;          /* sky blue #60a5fa */
     --info-foreground: 210 11% 4%;
 
@@ -189,6 +191,7 @@
 
     --success: 145 60% 32%;
     --success-foreground: 0 0% 100%;
+    --merged: 262 52% 47%;
     --info: 212.41 63.13% 42.55%; /* #2867b1 */
     --info-foreground: 0 0% 100%;
 
@@ -270,6 +273,7 @@
 
     --success: 145 60% 53%;       /* #3ecf7a — live/verified state only */
     --success-foreground: 0 0% 7%;
+    --merged: 262 83% 74%;
 
     --warning: 34 87% 56%;        /* #f0a12e */
     --warning-foreground: 0 0% 7%;
