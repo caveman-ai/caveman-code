@@ -1,14 +1,52 @@
-// Real git commits through the runtime's hooks directory, as an engine's tool processes make them.
-import { execFileSync, spawn, spawnSync, type ChildProcess } from "node:child_process";
+// Consolidated test suite: coAuthor.test, coAuthorHooks.test
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { TOOLS_EXEC, toolsRun } from "../cloudLink/tools.ts";
+import { CAVEMAN_CO_AUTHOR, CAVEMAN_PR_FOOTER, coAuthorOn, withCoAuthor, withPrFooter } from "./coAuthor.ts";
+import { SECRET_NAMES_ENV, TOOLS_HOOKS_DIR, coAuthorGitEnv, setCoAuthorFlag, setToolsCoAuthorFlag, writeCoAuthorHooks, writeToolsCoAuthorHooks } from "./coAuthorHooks.ts";
+import { type ChildProcess, execFileSync, spawn, spawnSync } from "node:child_process";
 import * as fs from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";
-import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
 
-import { TOOLS_EXEC, toolsRun } from "../cloudLink/tools.ts";
-import { CAVEMAN_CO_AUTHOR } from "./coAuthor.ts";
-import { coAuthorGitEnv, SECRET_NAMES_ENV, setCoAuthorFlag, setToolsCoAuthorFlag, TOOLS_HOOKS_DIR, writeCoAuthorHooks, writeToolsCoAuthorHooks } from "./coAuthorHooks.ts";
+describe("coAuthor", () => {
+describe("withCoAuthor", () => {
+  it("adds the trailer after a blank line, once", () => {
+    const once = withCoAuthor("fix: retry storms\n");
+    expect(once).toBe(`fix: retry storms\n\n${CAVEMAN_CO_AUTHOR}`);
+    expect(withCoAuthor(once)).toBe(once);
+  });
 
+  it("joins an existing trailer block and keeps the user's own trailers", () => {
+    const message = "feat: x\n\nWhy it matters.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>";
+    expect(withCoAuthor(message)).toBe(`${message}\n${CAVEMAN_CO_AUTHOR}`);
+  });
+
+  it("never mistakes a subject or a prose paragraph for trailers", () => {
+    expect(withCoAuthor("docs: note: this")).toBe(`docs: note: this\n\n${CAVEMAN_CO_AUTHOR}`);
+    expect(withCoAuthor("feat: x\n\nSee the issue.")).toBe(`feat: x\n\nSee the issue.\n\n${CAVEMAN_CO_AUTHOR}`);
+  });
+});
+
+describe("withPrFooter", () => {
+  it("appends the footer once, or stands alone in an empty body", () => {
+    expect(withPrFooter(undefined)).toBe(CAVEMAN_PR_FOOTER);
+    const body = withPrFooter("Summary\n");
+    expect(body).toBe(`Summary\n\n${CAVEMAN_PR_FOOTER}`);
+    expect(withPrFooter(body)).toBe(body);
+  });
+});
+
+describe("coAuthorOn", () => {
+  it("is on unless the setting says false", () => {
+    expect(coAuthorOn(undefined)).toBe(true);
+    expect(coAuthorOn("{}")).toBe(true);
+    expect(coAuthorOn('{"git_co_author":true}')).toBe(true);
+    expect(coAuthorOn('{"git_co_author":false}')).toBe(false);
+  });
+});
+});
+
+describe("coAuthorHooks", () => {
 const CLAUDE = "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>";
 let root: string;
 let repo: string;
@@ -302,4 +340,5 @@ describe.skipIf(process.platform === "win32")("on a Cloud computer, the hooks in
     expect((await toolsCommit("feat: on again")).code).toBe(0);
     expect(lastMessage(repo)).toBe(`feat: on again\n\n${CAVEMAN_CO_AUTHOR}\nHook-Ran: repo`);
   });
+});
 });

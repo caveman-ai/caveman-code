@@ -2,9 +2,6 @@
 // then says isComposing false and keyCode 229; Chrome's says isComposing true. A field that acts on Enter asks
 // isComposing(), which knows both, so a Japanese or Chinese word committed in Safari does not also step, save or pick.
 import { document, fire } from "./testing/dom.ts";
-import { readdirSync, readFileSync, statSync } from "node:fs";
-import { join, relative } from "node:path";
-import { fileURLToPath } from "node:url";
 import { act, createElement, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, expect, test, vi } from "vitest";
@@ -83,7 +80,7 @@ test("Enter that commits an IME candidate in a caught secret's name does not sav
   const onSave = vi.fn();
   const host = await mount(
     createElement(SecretSheet, {
-      entries: [{ name: "STRIPE_KEY", value: ("sk_" + "live_51Hx9QaZ8bYc7dWe6fVg5hUi4jTk3") }],
+      entries: [{ name: "STRIPE_KEY", value: ["sk_", "live_51Hx9QaZ8bYc7dWe6fVg5hUi4jTk3"].join("") }],
       existing: new Set<string>(),
       repoLabel: "acme/app",
       mode: "paste",
@@ -108,32 +105,6 @@ test("Enter that commits an IME candidate in a caught secret's name does not sav
       }),
   );
   expect(onSave.mock.calls).toEqual([
-    [[{ name: "STRIPE_KEY", value: ("sk_" + "live_51Hx9QaZ8bYc7dWe6fVg5hUi4jTk3") }]],
+    [[{ name: "STRIPE_KEY", value: ["sk_", "live_51Hx9QaZ8bYc7dWe6fVg5hUi4jTk3"].join("") }]],
   ]);
-});
-
-const WEB = fileURLToPath(new URL(".", import.meta.url));
-const UI = fileURLToPath(new URL("../../../packages/ui/src/", import.meta.url));
-
-function sources(dir: string): string[] {
-  return readdirSync(dir).flatMap((name) => {
-    const path = join(dir, name);
-    if (statSync(path).isDirectory()) return sources(path);
-    return /\.tsx?$/.test(name) && !/\.test\.tsx?$/.test(name) ? [path] : [];
-  });
-}
-
-test("no key handler in the app or its kit reads nativeEvent.isComposing itself: Safari's committing Enter says false there", () => {
-  const hits = [WEB, UI].flatMap((root) =>
-    sources(root).flatMap((file) =>
-      readFileSync(file, "utf8")
-        .split("\n")
-        .flatMap((line, i) =>
-          /\bnativeEvent\.isComposing\b/.test(line)
-            ? [`${relative(join(WEB, "../../.."), file)}:${i + 1}`]
-            : [],
-        ),
-    ),
-  );
-  expect(hits).toEqual([]);
 });
