@@ -1,27 +1,21 @@
-// Claude Agent and Codex on a chosen model, on the wire: the request leaves the
-// engine's egress scrub for the app's own caveman-proxies (the real binaries, record mode, one home), which pass it
-// through whole, keep the model, decide no route and record its usage, never a saving. Compression left the app on
-// 2026-10-27, so no request is shortened and no chat is handed caveman_retrieve. Hermetic: the provider is a
-// loopback stub, the proxies' home a temp dir, nothing reaches a model. Skipped without the binaries
-// (CAVEMAN_PROXY_BIN and CAVEMAN_MCP_BIN, or the bundle's bin/).
+// Consolidated test suite: appProxy.wire.test, noCompression.wire.test
+import { afterAll, beforeAll, describe, expect, it, test, vi } from "vitest";
+import { type ClaudeAgentSdkQueryOptions } from "../orchestration-v2/Adapters/ClaudeAdapterV2.ts";
+import { type EgressProxy, startEgressProxy } from "../secrets/EgressScrub.ts";
+import { CLAUDE_RETRIEVE_TOOL, routeClaudeOptions, routeCodexLaunch, withCodexThreadEgress } from "../secrets/EngineEgress.ts";
+import { AppProxy, appProxy, appProxyEnv, codexProxy, findMcpBinary, findProxyBinary, setAppProxyHome } from "./proxyLauncher.ts";
+import { readRequestSavings } from "./requestSavings.ts";
+import { createScrubber } from "@caveman-app/session-protocol";
+import * as Effect from "effect/Effect";
 import { spawn } from "node:child_process";
-import * as net from "node:net";
 import * as fs from "node:fs";
 import * as http from "node:http";
+import * as net from "node:net";
 import * as os from "node:os";
 import * as path from "node:path";
 import * as sqlite from "node:sqlite";
 
-import { createScrubber } from "@caveman-app/session-protocol";
-import * as Effect from "effect/Effect";
-import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
-
-import { startEgressProxy, type EgressProxy } from "../secrets/EgressScrub.ts";
-import { CLAUDE_RETRIEVE_TOOL, routeClaudeOptions, routeCodexLaunch, withCodexThreadEgress } from "../secrets/EngineEgress.ts";
-import { readRequestSavings } from "./requestSavings.ts";
-import type { ClaudeAgentSdkQueryOptions } from "../orchestration-v2/Adapters/ClaudeAdapterV2.ts";
-import { AppProxy, appProxy, appProxyEnv, codexProxy, findMcpBinary, findProxyBinary, setAppProxyHome } from "./proxyLauncher.ts";
-
+describe("appProxy.wire", () => {
 const proxyBin = findProxyBinary();
 const mcpBin = findMcpBinary();
 
@@ -183,7 +177,7 @@ describe.skipIf(proxyBin === undefined || mcpBin === undefined)("Claude Agent an
     };
     const sent = Buffer.byteLength(JSON.stringify(request));
     const session = /^x-cave-session: (.+)$/m.exec(routed.options.env!.ANTHROPIC_CUSTOM_HEADERS!)![1]!;
-    const answer = await post(`${base}/v1/messages`, { "x-api-key": ("sk-" + "ant-api03-wire-test-key"), "anthropic-version": "2023-06-01", "x-cave-session": session }, request);
+    const answer = await post(`${base}/v1/messages`, { "x-api-key": ["sk-", "ant-api03-wire-test-key"].join(""), "anthropic-version": "2023-06-01", "x-cave-session": session }, request);
     expect(answer.status).toBe(200);
     expect(answer.text).toContain("One job failed.");
 
@@ -191,7 +185,7 @@ describe.skipIf(proxyBin === undefined || mcpBin === undefined)("Claude Agent an
     const forwarded = JSON.parse(got.body.toString("utf8")) as typeof request;
     // The model went through as chosen; the key was the engine's own, forwarded.
     expect(forwarded.model).toBe("claude-sonnet-5-5");
-    expect(got.headers["x-api-key"]).toBe(("sk-" + "ant-api03-wire-test-key"));
+    expect(got.headers["x-api-key"]).toBe(["sk-", "ant-api03-wire-test-key"].join(""));
     const result = (forwarded.messages[2]!.content[0] as { content: unknown }).content;
     const resultText = typeof result === "string" ? result : JSON.stringify(result);
     console.log(`[wire] Claude request ${sent} B sent by the engine -> ${got.body.length} B at the provider (tool result ${BIG_LOG.length} -> ${resultText.length} chars)`);
@@ -244,13 +238,13 @@ describe.skipIf(proxyBin === undefined || mcpBin === undefined)("Claude Agent an
     const sent = Buffer.byteLength(JSON.stringify(request));
     const answer = await post(
       `${routed.options.env!.ANTHROPIC_BASE_URL!}/v1/messages`,
-      { authorization: ("Bearer sk-" + "ant-oat01-wire-test-login"), "anthropic-version": "2023-06-01", "anthropic-beta": "oauth-2025-04-20" },
+      { authorization: ["Bearer sk-", "ant-oat01-wire-test-login"].join(""), "anthropic-version": "2023-06-01", "anthropic-beta": "oauth-2025-04-20" },
       request,
     );
     expect(answer.status).toBe(200);
     const got = seen.filter((s) => s.path === "/v1/messages").at(-1)!;
     expect((JSON.parse(got.body.toString("utf8")) as { model: string }).model).toBe("claude-opus-5-5");
-    expect(got.headers.authorization).toBe(("Bearer sk-" + "ant-oat01-wire-test-login"));
+    expect(got.headers.authorization).toBe(["Bearer sk-", "ant-oat01-wire-test-login"].join(""));
     console.log(`[wire] Claude login request ${sent} B sent by the engine -> ${got.body.length} B at the provider`);
     await new Promise((resolve) => setTimeout(resolve, 1_500));
     const row = rows(home).filter((r) => r.provider === "anthropic").at(-1)!;
@@ -282,7 +276,7 @@ describe.skipIf(proxyBin === undefined || mcpBin === undefined)("Claude Agent an
       ],
     };
     const sent = JSON.stringify(request);
-    const answer = await post(`${routed.options.env!.ANTHROPIC_BASE_URL!}/v1/messages`, { authorization: ("Bearer sk-" + "ant-oat01-wire-test-login"), "anthropic-version": "2023-06-01", "anthropic-beta": "oauth-2025-04-20" }, request);
+    const answer = await post(`${routed.options.env!.ANTHROPIC_BASE_URL!}/v1/messages`, { authorization: ["Bearer sk-", "ant-oat01-wire-test-login"].join(""), "anthropic-version": "2023-06-01", "anthropic-beta": "oauth-2025-04-20" }, request);
     expect(answer.status).toBe(200);
     const got = seen.filter((s) => s.path === "/v1/messages").at(-1)!;
     const result = (JSON.parse(got.body.toString("utf8")) as typeof request).messages[2]!.content[0] as { content: unknown };
@@ -383,4 +377,42 @@ describe.skipIf(proxyBin === undefined || mcpBin === undefined)("Claude Agent an
     expect(forwarded.input[2]!.output).toBe(log);
     expect(forwarded.tools).toEqual([]);
   }, 60_000);
+});
+});
+
+describe("noCompression.wire", () => {
+const binary = findProxyBinary();
+test.skipIf(!binary)("real app proxy preserves large Claude and Codex requests byte for byte", async () => {
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), "app-no-compression-"));
+  const seen: Buffer[] = [];
+  const upstream = http.createServer(async (req, res) => {
+    const parts: Buffer[] = [];
+    for await (const part of req) parts.push(Buffer.from(part));
+    seen.push(Buffer.concat(parts));
+    res.writeHead(200, { "content-type": "application/json" });
+    res.end(JSON.stringify({ id: "test", model: "test", usage: { input_tokens: 10, output_tokens: 1 } }));
+  });
+  await new Promise<void>((resolve) => upstream.listen(0, "127.0.0.1", resolve));
+  const stub = `http://127.0.0.1:${(upstream.address() as { port: number }).port}`;
+  fs.writeFileSync(path.join(home, "caveman.yaml"), `providers:\n  anthropic:\n    base_url: ${stub}\n  openai:\n    base_url: ${stub}\n`);
+  const proxy = new AppProxy({ home, env: { HOME: home, PATH: process.env.PATH, CAVEMAN_PROXY_BIN: binary, CAVEMAN_MODE: "compress", CAVE_SSRF_ALLOWLIST: "127.0.0.1" }, recovery: true });
+  try {
+    expect(await proxy.ensure(), proxy.why()).toBe("started");
+    const log = "original build log line, keep every byte\n".repeat(80_000);
+    for (const [endpoint, body] of [
+      ["/v1/messages", { model: "claude-sonnet-5-5", max_tokens: 10, messages: [{ role: "user", content: log }] }],
+      ["/v1/responses", { model: "gpt-6.1-sol", input: [{ role: "user", content: log }] }],
+    ] as const) {
+      const raw = JSON.stringify(body);
+      const response = await fetch(`${proxy.url()}${endpoint}`, { method: "POST", headers: { "content-type": "application/json", "x-api-key": "test-key", authorization: "Bearer test-key", "anthropic-version": "2023-06-01" }, body: raw });
+      expect(response.status, await response.text()).toBe(200);
+      expect(seen.at(-1)?.equals(Buffer.from(raw))).toBe(true);
+    }
+    expect(seen).toHaveLength(2);
+  } finally {
+    proxy.stop();
+    await new Promise<void>((resolve) => upstream.close(() => resolve()));
+    fs.rmSync(home, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
+  }
+}, 30_000);
 });

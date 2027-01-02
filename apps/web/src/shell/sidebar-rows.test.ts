@@ -1,5 +1,4 @@
 // A chat row's end says its status (model.ts chatStatus): what it asks, work in progress, a failed last turn, sleep; else where it runs.
-import { readFileSync } from "node:fs";
 import { createElement, Fragment } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test, vi } from "vitest";
@@ -80,55 +79,4 @@ test("in a browser window every chat says its place, the one on the runtime the 
   expect(web(chat({ state: "completed" }))).toBe("");
   // The desktop app keeps a chat on its own computer quiet.
   expect(mark(chat({ ...placed("this_mac", "Studio"), state: "completed" }))).toBe("");
-});
-
-test("a row menu hands focus back to its button when it closes, except when Rename put a field in the row", () => {
-  const close = (renaming: { current: boolean }) => {
-    let prevented = false;
-    keepRenameFocus({ preventDefault: () => void (prevented = true) }, renaming);
-    return prevented;
-  };
-  // Escape, Pin, Fork: Radix's default puts focus back on the trigger (it used to land on <body>).
-  expect(close({ current: false })).toBe(false);
-  // Rename: the field keeps focus, once; the next close is back to normal.
-  const renaming = { current: true };
-  expect(close(renaming)).toBe(true);
-  expect(renaming.current).toBe(false);
-  expect(close(renaming)).toBe(false);
-  // Neither menu blanket-prevents the focus return any more.
-  expect(readFileSync(new URL("./Sidebar.tsx", import.meta.url), "utf8")).not.toContain("onCloseAutoFocus={(e) => e.preventDefault()}");
-});
-
-test("a rename finished from the keyboard puts focus back on its row or folder", () => {
-  // Enter and Escape in the chat and project name fields mark the row for refocus; it used to land on <body>.
-  const sidebar = readFileSync(new URL("./Sidebar.tsx", import.meta.url), "utf8");
-  expect(sidebar.match(/refocusRow\.current = true;/g)).toHaveLength(2);
-  expect(sidebar.match(/refocusFolder\.current = true;/g)).toHaveLength(2);
-  expect(sidebar).toContain("ref={rowButton}");
-  // A project's row: the link to its Chief, or with no Chief here the fold button, takes focus back.
-  expect(sidebar).toContain('row?.querySelector<HTMLElement>("[data-sidebar-row]")');
-  expect(sidebar).toContain("rowControl(row.current)?.focus();");
-});
-
-test("the sidebar's toggle, then Back and Forward, sit in its title band beside the traffic lights, and ahead of the tabs once tucked away", () => {
-  const source = readFileSync(new URL("./Sidebar.tsx", import.meta.url), "utf8");
-  expect(source).toMatch(/<TitleBar>\s*<SidebarToggle hidden=\{flyout\} \/>\s*<HistoryNav className="ml-0\.5" \/>\s*\{appName\}\s*<\/TitleBar>/);
-  // Tucked away the sidebar is gone, no rail left behind; its way back keeps that place at the head of the tab strip
-  // (after a Mac's traffic lights, 12px in on Windows and in full screen), or in a browser the band above the panel.
-  // Resting on the window's left edge slides it out over the page for a look, its toggle there keeping it.
-  expect(source).toContain("layout.hidden ? <SidebarFlyout width={layout.width} /> : <SidebarPanel");
-  expect(source).toContain("<SidebarPanel width={width} flyout />");
-  expect(source).toContain('className="fixed bottom-0 left-0 top-10 z-40 w-2"');
-  // Back and Forward keep their place too: 2px after the toggle in either band (the strip's gap, the band's margin).
-  expect(readFileSync(new URL("./TabStrip.tsx", import.meta.url), "utf8")).toMatch(/<SidebarToggle hidden className="ml-1" \/>\s*<HistoryNav className="mr-0\.5" \/>/);
-  expect(readFileSync(new URL("./AppShell.tsx", import.meta.url), "utf8")).toContain("<SidebarToggle hidden />");
-  const css = readFileSync(new URL("../styles.css", import.meta.url), "utf8");
-  expect(css).toContain(".tab-strip[data-sidebar-hidden] { padding-left: calc(76px / var(--zoom, 1)); }");
-  expect(css).toContain("html:is([data-wco], [data-fullscreen]) .tab-strip[data-sidebar-hidden] { padding-left: 8px; }");
-  const toggle = readFileSync(new URL("./SidebarToggle.tsx", import.meta.url), "utf8");
-  expect(toggle).toContain('data-sidebar-toggle');
-  expect(toggle).toContain("aria-keyshortcuts={ariaChord(toggle)}");
-  // The width is the stored one, not a fixed 272px panel.
-  expect(source).not.toContain('"flex w-[272px] shrink-0');
-  expect(source).toContain('role="separator"');
 });

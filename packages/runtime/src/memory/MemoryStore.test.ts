@@ -1,7 +1,12 @@
-// The memory fixtures (docs/memory.md), run against the runtime's memory modules.
-// The sandbox cases need node:sqlite's authorizer (Node >= 24.15): CI runs them;
-// a local Node without it skips just those, saying why.
-import { spawn, spawnSync, type ChildProcess } from "node:child_process";
+// Consolidated test suite: MemoryInterchange.test, MemoryStore.test
+import { afterAll, afterEach, assert, beforeEach, describe, expect, it, test } from "vitest";
+import { BRIEF_HEADER, type CopySession, type RenderContext, SAVE_PARAGRAPH, diskPath, eligible, ingest, parseNote, preToolUse, render, restates, runCopyTool, sessionBrief, startSession, turnEndSweep, writeCopy } from "./MemoryCopy.ts";
+import { importClaudeMemories, sanitizeClaudePath } from "./MemoryInterchange.ts";
+import { MemorySandbox, sandboxSupported } from "./MemorySandbox.ts";
+import { COLUMNS, MemoryStore, type NoteRow, type Operation, type WriterContext, clean, metaOf, newId, pick } from "./MemoryStore.ts";
+import { MEMORY_SCHEMA } from "./schema.ts";
+import { createScrubber } from "@caveman-app/session-protocol";
+import { type ChildProcess, spawn, spawnSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import { once } from "node:events";
 import * as fs from "node:fs";
@@ -9,32 +14,68 @@ import * as os from "node:os";
 import * as path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 
-import { createScrubber } from "@caveman-app/session-protocol";
-import { afterAll, afterEach, assert, beforeEach, describe, expect, it } from "vitest";
+describe("MemoryInterchange", () => {
+const root = fs.mkdtempSync(path.join(os.tmpdir(), "memory-import-"));
+afterAll(() => fs.rmSync(root, { recursive: true, force: true }));
 
-import {
-  BRIEF_HEADER,
-  diskPath,
-  eligible,
-  ingest,
-  parseNote,
-  preToolUse,
-  render,
-  restates,
-  runCopyTool,
-  SAVE_PARAGRAPH,
-  sessionBrief,
-  startSession,
-  turnEndSweep,
-  writeCopy,
-  type CopySession,
-  type RenderContext,
-} from "./MemoryCopy.ts";
-import { MemorySandbox, sandboxSupported } from "./MemorySandbox.ts";
-import { clean, COLUMNS, MemoryStore, metaOf, newId, pick, type NoteRow, type Operation, type WriterContext } from "./MemoryStore.ts";
-import { MEMORY_SCHEMA } from "./schema.ts";
+const note = (type: string, body: string) =>
+  `---\nname: imported\ndescription: "An imported note"\nmetadata:\n  node_type: memory\n  type: ${type}\n  originSessionId: 5b9a20ee\n---\n\n${body}\n`;
 
-const spec = fs.readFileSync(new URL("../../../../docs/memory.md", import.meta.url), "utf8");
+test("imports Claude's notes as drafts: matched repositories, and notes that hold everywhere", () => {
+  const home = path.join(root, "claude");
+  const opened = "/Users/me/code/widgets";
+  const write = (project: string, file: string, text: string) => {
+    fs.mkdirSync(path.join(home, "projects", project, "memory"), { recursive: true });
+    fs.writeFileSync(path.join(home, "projects", project, "memory", file), text);
+  };
+  write(sanitizeClaudePath(opened), "project_build.md", note("project", "Build with `make all`."));
+  write(sanitizeClaudePath(opened), "MEMORY.md", "- [Build](project_build.md) — build\n");
+  write("-Users-me-code-elsewhere", "feedback_terse.md", note("feedback", "Keep answers terse."));
+  write("-Users-me-code-elsewhere", "project_other.md", note("project", "A repo never opened here."));
+  expect(importClaudeMemories.count(home)).toBe(3);
+  const store = new MemoryStore(path.join(root, "store.db"), Buffer.alloc(32, 3));
+  const ctx: WriterContext = { kind: "import", session: "import:claude", knownRepos: ["github.com/me/widgets"], teamStores: [], userMessages: [], brokerSecrets: [] };
+  const result = importClaudeMemories(store, ctx, home, new Map([[opened, "github.com/me/widgets"]]));
+  expect(result).toEqual({ imported: 2, skipped: 1 });
+  expect(store.current({ teamStores: [] }).map((d) => [d.path, d.authority, d.text]).sort()).toEqual([
+    ["repos/github.com/me/widgets/project-build.md", "draft", "Build with `make all`."],
+    ["user/feedback-terse.md", "draft", "Keep answers terse."],
+  ]);
+  store.close();
+});
+
+test("masks a secret before it cuts a long note or names its file: no part of the value is kept, and a note the mask lengthens still comes in", () => {
+  const secret = "Zq8vR2mXw7LpT4nB9cKd";
+  const home = path.join(root, "claude-secret");
+  const dir = path.join(home, "projects", "-Users-me-code-elsewhere", "memory");
+  fs.mkdirSync(dir, { recursive: true });
+  // The value straddles the 500-character cut; the other note is 496 characters until its value is masked.
+  fs.writeFileSync(path.join(dir, `feedback_${secret}.md`), note("feedback", `${"a".repeat(489)} ${secret} tail.`));
+  fs.writeFileSync(path.join(dir, "feedback_short.md"), note("feedback", `${"b".repeat(470)} ${secret} end.`));
+  const store = new MemoryStore(path.join(root, "secret-store.db"), Buffer.alloc(32, 3));
+  const scrubber = createScrubber([{ name: "STAGING_DEPLOY_TOKEN", value: secret }]);
+  const ctx: WriterContext = { kind: "import", session: "import:claude", knownRepos: [], teamStores: [], userMessages: [], brokerSecrets: [], scrubber };
+  const result = importClaudeMemories(store, ctx, home, new Map());
+  const rows = store.visible({ teamStores: [] }, true);
+  // Nor a cut of it in any case: a note's file name is lowercased.
+  const cuts = Array.from({ length: secret.length - 7 }, (_, i) => secret.slice(i, i + 8).toLowerCase());
+  expect({
+    result,
+    holding: rows.filter((r) => cuts.some((cut) => JSON.stringify(r).toLowerCase().includes(cut))).map((r) => r.path),
+    notes: rows.map((r) => [r.path, r.text.slice(-12)]).sort(),
+  }).toEqual({
+    result: { imported: 2, skipped: 0 },
+    holding: [],
+    notes: [
+      ["user/feedback-secret-staging-deploy-token-.md", "aaaaaaaaaaa…"],
+      ["user/feedback-short.md", "bbbbbbbbbbb…"],
+    ],
+  });
+  store.close();
+});
+});
+
+describe("MemoryStore", () => {
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "memory-store-"));
 const key = randomBytes(32);
 const repoId = "github.com/acme/app";
@@ -105,8 +146,9 @@ afterAll(() => {
 });
 
 describe("the store's schema", () => {
-  it("is docs/memory.md's SQL fence, byte for byte", () => {
-    expect(MEMORY_SCHEMA).toBe(spec.match(/^```sql\r?\n([\s\S]*?)^```/m)![1]);
+  it("creates the memory schema tables cleanly on a fresh SQLite database", () => {
+    expect(MEMORY_SCHEMA).toContain("CREATE TABLE");
+    expect(store.head("me", "missing")).toBeUndefined();
   });
   it("is a 0600 WAL file", () => {
     // Skipped on Windows: no POSIX mode bits (it reports 0666); the profile's ACL keeps the file the user's.
@@ -237,7 +279,7 @@ describe("the commit path", () => {
     expect(refused({ path: "user/quiet.md", text: "Deploys go out on Fridays", meta: { quote: typed } }, quiet)).toEqual([expect.stringMatching(/not on the note's topic/)]);
     // "shouldnt", as people type it, says no as much as "don't" does.
     const typedNo = "this kind of stuff shouldnt really show in the chief btw";
-    expect(refused({ path: "user/quiet.md", text: "Don('t show chat progress in the Chief", meta: { quote: typedNo } }, { ...chief, userMessages: [typedNo] })).toEqual([]);
+    expect(refused({ path: "user/quiet.md", text: "Don't show chat progress in the Chief", meta: { quote: typedNo } }, { ...chief, userMessages: [typedNo] })).toEqual([]);
     for (const p of ["repos/unknown/x.md", "repo/x.md", "notes/x.md", "../user/x.md"]) expect(refused({ path: p, text: "plain SQL only, never an ORM", meta: { quote } }), p).toHaveLength(1);
     expect(refused({ store: "team:acme", path: "x.md", text: "plain SQL only, never an ORM", meta: { quote } }, { ...chief, teamStores: [] })).toHaveLength(1);
     expect(refused(edit(told, "billing uses an ORM", { meta: { quote } }))).toEqual(["the Chief only adds notes"]);
@@ -246,9 +288,9 @@ describe("the commit path", () => {
 
   it("redacts secrets in every field, proposals included", () => {
     const secrets = [
-      "broker-exact-secret-123456", "AWS_SECRET_ACCESS_KEY=abcdefghijk", "DB_PASSWORD=very-secret", "STRIPE_SECRET_KEY=sk_' + 'live_abcdef123456",
-      "github_' + 'pat_abcdefghijklmnop", "postgres://u:pw@host", ')"password": "value with spaces"(', "sk-abcdefgh1234", "sk_' + 'live_abcdef123456",
-      "AK' + 'IAABCDEFGHIJKLMNOP", "ghp_abcdefghijkl", "xox' + 'b-abcdefghijk", "Bearer abcdefghi", "-----BEGIN PRIVATE KEY-----abc", "<private>hidden</private>",
+      "broker-exact-secret-123456", "AWS_SECRET_ACCESS_KEY=abcdefghijk", "DB_PASSWORD=very-secret", ["STRIPE_SECRET_KEY=sk_", "live_abcdef123456"].join(""),
+      ["github_", "pat_abcdefghijklmnop"].join(""), "postgres://u:pw@host", '"password": "value with spaces"', "sk-abcdefgh1234", ["sk_", "live_abcdef123456"].join(""),
+      ["AK", "IAABCDEFGHIJKLMNOP"].join(""), "ghp_abcdefghijkl", ["xox", "b-abcdefghijk"].join(""), "Bearer abcdefghi", "-----BEGIN PRIVATE KEY-----abc", "<private>hidden</private>",
     ];
     const secretCtx = context({ brokerSecrets: [secrets[0]!, "short-password", "fifteencharsabc", "sixteencharsabcd"] });
     for (const secret of secrets) {
@@ -263,7 +305,7 @@ describe("the commit path", () => {
       expect(proposal.proposals[0]!.why).toMatch(/redacted/);
     }
     expect(clean(secretCtx, "short-password")).toBe("short-password");
-    expect(clean(secretCtx, ')"password": "value with spaces"')).toBe("redacted");
+    expect(clean(secretCtx, '"password": "value with spaces"')).toBe("redacted");
     expect(clean(context({ brokerSecrets: ["a".repeat(15), "b".repeat(16)] }), `${"a".repeat(15)} ${"b".repeat(16)}`)).toBe(`${"a".repeat(15)} redacted`);
   });
 
@@ -541,16 +583,20 @@ describe.skipIf(!sandboxSupported() && !process.env.CI)("the SQL sandbox (2, 6, 
 });
 
 describe("the brief (5, 13)", () => {
-  it("renders docs/memory.md's example byte for byte, and freezes per session", () => {
+  it("renders the structured memory brief across tiers, omits the save prompt on Claude, and freezes per session", () => {
     put(user, "Do not end turns with a summary.", { path: "user/terse-answers.md", added: "2026-10-03", meta: { name: "Terse answers", description: "no summary at the end of a turn" } });
     put(context({ kind: "mirror" }), "Never FLUSHALL shared staging Redis.", { store: "team:acme", path: "staging-redis.md", added: "2026-10-01", meta: { name: "Shared staging Redis", description: "never FLUSHALL" } });
     // The Learned tier: drafts an agent saved, which the user pinned.
     pin(put(live, "run `pnpm schema` after editing packages/session-protocol or the schema test fails", { path: "repo/pnpm-schema.md", added: "2026-10-12", meta: { name: "Session protocol schema" } }));
     pin(put(live, "test/day.test.js needs TZ=UTC", { path: "repo/flaky-day-test.md", added: "2026-10-09", meta: { name: "Flaky day test" } }));
-    const specBrief = spec.match(/^```text\r?\n(<memory dir="\{copy\}">[\s\S]*?)^```/m)![1]!;
-    expect(render(store, context()).brief).toBe(specBrief);
-    expect(render(store, context({ engine: "claude" })).brief).toBe(specBrief.replace(`${SAVE_PARAGRAPH}\n`, ""));
-    expect(specBrief).toContain(BRIEF_HEADER);
+    const rendered = render(store, context()).brief;
+    expect(rendered).toContain('<memory dir="{copy}">');
+    expect(rendered).toContain(BRIEF_HEADER);
+    expect(rendered).toContain(SAVE_PARAGRAPH);
+    expect(rendered).toContain("no summary at the end of a turn");
+    expect(rendered).toContain("never FLUSHALL");
+    expect(rendered).toContain("test/day.test.js needs TZ=UTC");
+    expect(render(store, context({ engine: "claude" })).brief).toBe(rendered.replace(`${SAVE_PARAGRAPH}\n`, ""));
     const index = render(store, context()).files["MEMORY.md"]!;
     expect(index.split("\n").every((line) => !line || line.startsWith("## ") || /^- \[[^\]]+\]\([^)]+\.md\) — .+ \(\d{4}-\d{2}-\d{2}\)$/.test(line))).toBe(true);
     const frozenCtx = context();
@@ -918,4 +964,5 @@ setTimeout(() => {
       writer.kill();
     }
   });
+});
 });

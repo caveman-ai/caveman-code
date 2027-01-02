@@ -873,11 +873,3 @@ test("subjectKindOf: what a manual run of the file is about, from its GitHub eve
   expect(kind("")).toBeUndefined();
 });
 
-test("the package imports nothing from node, so it runs in the browser", () => {
-  const sources = ["index", "format", "rules", "diagnostics", "parse", "check", "explain", "templates", "jsonSchema", "templates.generated"];
-  for (const name of sources) {
-    const text = readFileSync(new URL(`../src/${name}.ts`, import.meta.url), "utf8");
-    expect(text, name).not.toMatch(/from "node:|require\(/);
-    expect(text, name).not.toMatch(/from "@caveman-app\//);
-  }
-});

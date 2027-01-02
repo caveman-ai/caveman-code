@@ -245,3 +245,113 @@ it.effect("indexes batched Codex native turns without discarding duplicate candi
     assert.isFalse(plan.some(({ detail }) => /SCAN turn\b/.test(detail)));
   }).pipe(Effect.provide(NodeSqliteClient.layer({ filename: ":memory:" }))),
 );
+
+it.layer(Layer.fresh(NodeSqliteClient.layer({ filename: ":memory:" })))(
+  "055_OrchestrationV2 application event source",
+  (it) => {
+    it.effect("baselines current V1 project state in the shared event log", () =>
+      Effect.gen(function* () {
+        const sql = yield* SqlClient.SqlClient;
+        yield* runMigrations({ toMigrationInclusive: 49 });
+        yield* sql`
+        INSERT INTO projection_projects (
+          project_id,
+          title,
+          workspace_root,
+          default_model_selection_json,
+          scripts_json,
+          created_at,
+          updated_at,
+          deleted_at
+        ) VALUES (
+          'project:existing',
+          'Existing project',
+          '/work/existing',
+          '{"instanceId":"codex","model":"gpt-5.4"}',
+          '[]',
+          '2026-06-19T00:00:00.000Z',
+          '2026-06-20T00:00:00.000Z',
+          NULL
+        )
+      `;
+
+        yield* runMigrations();
+
+        const events = yield* sql<{
+          readonly aggregate_kind: string;
+          readonly stream_id: string;
+          readonly event_type: string;
+          readonly application_event_version: number;
+        }>`
+        SELECT aggregate_kind, stream_id, event_type, application_event_version
+        FROM orchestration_events
+        WHERE stream_id = 'project:existing'
+        ORDER BY sequence ASC
+      `;
+        assert.deepStrictEqual(events, [
+          {
+            aggregate_kind: "project",
+            stream_id: "project:existing",
+            event_type: "project.created",
+            application_event_version: 2,
+          },
+        ]);
+      }),
+    );
+  },
+);
+
+it.layer(Layer.fresh(NodeSqliteClient.layer({ filename: ":memory:" })))(
+  "055_OrchestrationV2 effect cancellation",
+  (it) => {
+    it.effect("creates the effect outbox with the cancelled terminal status", () =>
+      Effect.gen(function* () {
+        const sql = yield* SqlClient.SqlClient;
+        yield* runMigrations();
+        yield* sql`
+        INSERT INTO orchestration_v2_effect_outbox (
+          effect_id,
+          command_id,
+          thread_id,
+          effect_type,
+          payload_json,
+          status,
+          attempt_count,
+          available_at,
+          created_at,
+          updated_at,
+          completed_at
+        ) VALUES (
+          'effect:cancelled',
+          'command:cancelled',
+          'thread:cancelled',
+          'provider-turn.start',
+          '{"type":"provider-turn.start","runId":"run:cancelled"}',
+          'cancelled',
+          1,
+          '2026-06-20T00:00:00.000Z',
+          '2026-06-20T00:00:00.000Z',
+          '2026-06-20T00:01:00.000Z',
+          '2026-06-20T00:01:00.000Z'
+        )
+      `;
+
+        const rows = yield* sql<{
+          readonly effect_id: string;
+          readonly status: string;
+          readonly attempt_count: number;
+        }>`
+        SELECT effect_id, status, attempt_count
+        FROM orchestration_v2_effect_outbox
+      `;
+        assert.deepStrictEqual(rows, [
+          {
+            effect_id: "effect:cancelled",
+            status: "cancelled",
+            attempt_count: 1,
+          },
+        ]);
+      }),
+    );
+  },
+);
